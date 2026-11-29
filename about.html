@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Quick Flags — Free Online Flag Design Studio</title>
+  <meta name="description" content="Quick Flags is a free, browser-based flag design studio built for vexillologists, game designers, writers, and anyone who wants to create a custom flag. No sign-up, no downloads.">
+  <meta name="keywords" content="about quick flags, flag maker, flag design studio, vexillology tool, free flag creator, SVG flag maker, custom flag design">
+  <meta property="og:title" content="About Quick Flags — Free Online Flag Design Studio">
+  <meta property="og:description" content="Learn about Quick Flags: how it works, what makes it different, and who it's built for.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quickflags.app/about">
+  <meta property="og:image" content="https://quickflags.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://quickflags.app/about">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4069101395475946" crossorigin="anonymous"></script>
+  <style>
+    html, body {
+      overflow: auto;
+      background: var(--canvas-bg);
+    }
+
+    /* ---- Nav ---- */
+    #site-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 32px;
+      height: 52px;
+      background: var(--panel-bg);
+      border-bottom: 2px solid var(--near-black);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    #site-nav .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: var(--near-black);
+      text-decoration: none;
+    }
+    .nav-link {
+      color: var(--near-black);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: background 0.12s;
+    }
+    .nav-link:hover  { background: var(--hover); }
+    .nav-link.active { background: var(--active); font-weight: 700; }
+    .nav-spacer { flex: 1; }
+    .nav-cta {
+      padding: 7px 16px;
+      background: var(--near-black);
+      color: var(--panel-bg);
+      border: 2px solid var(--near-black);
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all 0.12s;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ---- Layout ---- */
+    .page-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ---- Hero ---- */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 2px solid var(--near-black);
+      margin-bottom: 56px;
+    }
+    .hero-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--text-2);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 8vw, 72px);
+      letter-spacing: 1px;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .hero-title span { color: var(--accent); }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text-2);
+      line-height: 1.65;
+      max-width: 620px;
+    }
+
+    /* ---- Section headings ---- */
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--text-2);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 1px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.65;
+      margin-bottom: 36px;
+      max-width: 600px;
+    }
+    .section-block { margin-bottom: 72px; }
+
+    /* ---- Prose body ---- */
+    .prose {
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.75;
+      max-width: 680px;
+    }
+    .prose p { margin-bottom: 20px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { color: var(--text); font-weight: 600; }
+    .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---- Feature grid ---- */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 8px;
+    }
+    .feature-card {
+      background: var(--panel-bg);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 20px;
+    }
+    .feature-icon {
+      font-size: 26px;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+    .feature-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .feature-desc {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+
+    /* ---- Principles ---- */
+    .principle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-top: 8px;
+    }
+    .principle {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .principle-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: var(--accent);
+      line-height: 1;
+      min-width: 36px;
+    }
+    .principle-body {}
+    .principle-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .principle-text {
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+
+    /* ---- Tech stack ---- */
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      background: var(--panel-bg);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .tech-pill span { color: var(--text-2); font-weight: 400; }
+
+    /* ---- FAQ ---- */
+    .faq-list { margin-top: 8px; }
+    .faq-item {
+      border-top: 1px solid var(--border);
+    }
+    .faq-item:last-child { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 0;
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      gap: 12px;
+    }
+    .faq-q .arrow {
+      flex-shrink: 0;
+      font-size: 18px;
+      color: var(--text-2);
+      transition: transform 0.2s;
+    }
+    .faq-item.open .faq-q .arrow { transform: rotate(45deg); }
+    .faq-a {
+      display: none;
+      padding: 0 0 20px;
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.7;
+      max-width: 680px;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ---- CTA block ---- */
+    .cta-block {
+      background: var(--near-black);
+      border-radius: 12px;
+      padding: 48px 40px;
+      text-align: center;
+      margin-bottom: 72px;
+    }
+    .cta-block .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40px;
+      letter-spacing: 1px;
+      color: var(--panel-bg);
+      margin-bottom: 10px;
+    }
+    .cta-block .cta-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 28px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 2px solid var(--accent);
+      box-shadow: 3px 3px 0 rgba(0,0,0,0.25);
+      transition: all 0.12s;
+    }
+    .btn-primary:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 rgba(0,0,0,0.3); }
+
+    /* ---- Footer ---- */
+    .page-footer {
+      margin-top: 72px;
+      padding: 28px 0;
+      border-top: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 13px; color: var(--text-2); text-decoration: none; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy { font-size: 12px; color: var(--text-3); width: 100%; }
+
+    @media (max-width: 600px) {
+      #site-nav { padding: 0 16px; gap: 12px; }
+      .cta-block { padding: 36px 24px; }
+      .principle { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="site-nav">
+  <a href="index.html" class="logo">QUICK FLAGS</a>
+  <a href="index.html"   class="nav-link">Editor</a>
+  <a href="inspire.html" class="nav-link">Inspire</a>
+  <a href="learn.html"   class="nav-link">Learn</a>
+  <a href="blog.html"    class="nav-link">Gallery</a>
+  <div class="nav-spacer"></div>
+  <a href="about.html"   class="nav-link active">About</a>
+  <a href="index.html"   class="nav-cta">Open Editor →</a>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-label">About Quick Flags</p>
+    <h1 class="hero-title">A flag maker<br>built for <span>everyone</span></h1>
+    <p class="hero-sub">Quick Flags is a free, browser-based flag design studio. It runs entirely in your browser — no account, no downloads, no data sent anywhere. Design a flag in seconds, export it as a lossless SVG vector or crisp PNG, and use it however you like.</p>
+  </section>
+
+  <!-- WHAT IT IS -->
+  <section class="section-block">
+    <p class="section-label">The Tool</p>
+    <h2 class="section-title">What is Quick Flags?</h2>
+    <div class="prose">
+      <p>Quick Flags is an online vector flag editor. It gives you a layered canvas — the same concept as professional design software — tuned specifically for the conventions of flag design. You stack stripes, overlays, emblems, and charges, adjust proportions, pick any colour, and export a finished file.</p>
+      <p>The editor ships with <strong>over 2,400 heraldic charges</strong> sourced from Game-Icons.net (CC BY 3.0), organised into categories from animals and crowns to celestial bodies and mythological figures. These are the same kinds of symbols you see on real-world national, regional, and historical flags. Every one of them can be resized, repositioned, recoloured, and layered freely.</p>
+      <p>Beyond emblems, the editor gives you horizontal, vertical, and diagonal stripe systems; fimbriations (thin dividing lines); chevrons, cantons, and quarter divisions; gradient fills; and a full overlay library of common flag patterns. The canvas itself can be set to any standard flag proportion — 3:2, 2:1, 1:1, pennant, swallowtail, and more.</p>
+      <p>Everything runs locally in your browser. No flag you design is ever uploaded or stored on a server. When you export, the SVG or PNG is generated on your device and saved directly to your downloads folder.</p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section-block">
+    <p class="section-label">Features</p>
+    <h2 class="section-title">What you can do</h2>
+    <p class="section-sub">Every feature is free. There are no paywalls on file export, no watermarks, and no limits on how many designs you create.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🏳️</div>
+        <div class="feature-name">Layered Canvas</div>
+        <div class="feature-desc">Build flags from stacked layers — stripes, overlays, shapes, and emblems — in any order. Reorder, hide, duplicate, or delete any layer at any time.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚜️</div>
+        <div class="feature-name">2,400+ Heraldic Charges</div>
+        <div class="feature-desc">A searchable library of heraldic and symbolic icons. Each charge can be tinted to any colour, scaled freely, and placed anywhere on the canvas.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <div class="feature-name">Full Colour Freedom</div>
+        <div class="feature-desc">Pick any colour via palette chips, shade grid, or hex input. No colour is off-limits — use heraldically correct tinctures or any custom shade you need.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📐</div>
+        <div class="feature-name">Multiple Flag Shapes</div>
+        <div class="feature-desc">Rectangle 3:2, wide 2:1, square, pennant, swallowtail, and more. Swap proportions at any time without losing your design layers.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">↗️</div>
+        <div class="feature-name">SVG & PNG Export</div>
+        <div class="feature-desc">Export lossless SVG for print or web, or crisp PNG at any resolution. Both formats are generated entirely in your browser — nothing is sent to a server.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎲</div>
+        <div class="feature-name">Random Flag Generator</div>
+        <div class="feature-desc">Hit the dice button to generate a random flag design. Great for inspiration, rapid prototyping, or just seeing what combinations look good together.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💾</div>
+        <div class="feature-name">Save & Load Designs</div>
+        <div class="feature-desc">Save your flag as a compact JSON file and reload it later. Share the file with others — anyone with Quick Flags can open it and continue editing.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-name">Canvas Lock</div>
+        <div class="feature-desc">Lock the canvas to prevent accidental edits while you review or screenshot your design. Useful when you want to zoom in without moving layers.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section class="section-block">
+    <p class="section-label">Who it's for</p>
+    <h2 class="section-title">Built for a wide audience</h2>
+    <div class="prose">
+      <p><strong>Vexillologists and flag enthusiasts</strong> use Quick Flags to prototype historical recreations, design flags for fictional nations, or explore how subtle changes in proportion or colour shift the feeling of a composition. The heraldic charge library is deep enough to handle most traditional blazon-style designs.</p>
+      <p><strong>Writers and worldbuilders</strong> reach for it when they need a flag for a country, faction, house, or organisation in a novel, tabletop game, or screenplay. Because every export is a vector SVG, the flag can scale to any size — a postage stamp in a book or a banner in a game scene — without losing sharpness.</p>
+      <p><strong>Game designers and developers</strong> use it to rapidly generate flag assets for strategy games, RPGs, and simulators. The JSON save format makes it straightforward to design a set of flags, export them, and drop them into a project.</p>
+      <p><strong>Teachers and students</strong> find it useful in geography, history, and social studies contexts — designing flags for imaginary countries teaches proportion, colour theory, and the symbolism conventions real-world nations use. The tool is simple enough for classroom use and requires no account.</p>
+      <p><strong>Clubs, teams, and communities</strong> sometimes use it to design a flag or banner before commissioning a physical print. The SVG export is production-ready and can be handed directly to a printer.</p>
+    </div>
+  </section>
+
+  <!-- DESIGN PRINCIPLES -->
+  <section class="section-block">
+    <p class="section-label">Philosophy</p>
+    <h2 class="section-title">Design principles behind the editor</h2>
+    <p class="section-sub">Flag design has centuries of convention behind it. The editor is built to respect those conventions while staying completely open to experimentation.</p>
+    <div class="principle-list">
+      <div class="principle">
+        <div class="principle-num">01</div>
+        <div class="principle-body">
+          <div class="principle-title">Simplicity first</div>
+          <div class="principle-text">The best flags are recognisable at a distance and simple enough to be drawn from memory. The editor pushes you toward that by making clean, geometric designs the natural default. Complex photo-realistic imagery is not a goal — bold, symbolic design is.</div>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num">02</div>
+        <div class="principle-body">
+          <div class="principle-title">No sign-up, ever</div>
+          <div class="principle-text">Creating an account to design a flag is unnecessary friction. Quick Flags works instantly in any modern browser. If you want to save your design, you save a file to your own device — your work is yours, stored locally, not locked in a cloud account.</div>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num">03</div>
+        <div class="principle-body">
+          <div class="principle-title">Vector output by default</div>
+          <div class="principle-text">Flags need to work at multiple scales. SVG is the right format for that — a flag exported from Quick Flags can be printed at a metre wide or displayed as a 16×10 pixel favicon without any quality loss. PNG is offered as a convenience, not the primary format.</div>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num">04</div>
+        <div class="principle-body">
+          <div class="principle-title">Respect heraldic convention</div>
+          <div class="principle-text">The charge library draws on centuries of heraldic art. The editor makes it easy to use charges correctly — proper scaling, correct placement, and tincture-based colouring that follows the rule of tincture (colour on metal, metal on colour). None of this is enforced, but the defaults make good heraldry the path of least resistance.</div>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num">05</div>
+        <div class="principle-body">
+          <div class="principle-title">Privacy by architecture</div>
+          <div class="principle-text">The entire application runs client-side. The editor, the charge library, the renderer, and the exporter are all JavaScript that runs in your browser tab. No design data, no colour choices, and no exported files are ever sent to a server. The only network requests the page makes are to load its own assets on first visit.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section class="section-block">
+    <p class="section-label">Under the hood</p>
+    <h2 class="section-title">How the editor works</h2>
+    <p class="section-sub">Quick Flags is built entirely with web standards — no frameworks, no dependencies, no build step. It runs as a single HTML page with vanilla JavaScript.</p>
+    <div class="prose">
+      <p>The flag canvas is a live SVG element. Every layer you add — a stripe, an overlay, a charge — becomes an SVG group that the renderer assembles in real time. Because the canvas is native SVG, the export step is trivial: the SVG element is serialised directly and offered as a download. What you see on screen is exactly what you export, with no rasterisation or re-rendering required.</p>
+      <p>Heraldic charges are stored as compact SVG path strings, bundled into the page at build time. Each charge is a normalised 100×100 viewBox path that the renderer scales and positions inside a container group. Colour tinting uses an SVG <code>feColorMatrix</code> filter that maps the original luminance of the charge to any target colour while preserving the detail and shading in the original artwork.</p>
+      <p>The undo/redo system tracks the full layer state as a JSON snapshot on every edit, up to 50 steps. The save format is the same JSON — a plain object describing every layer and its properties, human-readable and future-proof.</p>
+    </div>
+    <div class="tech-row" style="margin-top:28px;">
+      <div class="tech-pill">HTML5 <span>structure</span></div>
+      <div class="tech-pill">CSS3 / Custom Properties <span>styling</span></div>
+      <div class="tech-pill">Vanilla JavaScript <span>no frameworks</span></div>
+      <div class="tech-pill">SVG <span>canvas & export</span></div>
+      <div class="tech-pill">SVG Filters <span>colour tinting</span></div>
+      <div class="tech-pill">Cloudflare Pages <span>hosting</span></div>
+      <div class="tech-pill">Game-Icons.net (CC BY 3.0) <span>charge library</span></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-block">
+    <p class="section-label">Common questions</p>
+    <h2 class="section-title">FAQ</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Is Quick Flags really free? <span class="arrow">+</span></button>
+        <div class="faq-a">Yes — completely free. There is no premium tier, no watermark on exports, and no limit on how many designs you make. The editor is funded by unobtrusive display ads on the gallery and information pages.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do I need an account? <span class="arrow">+</span></button>
+        <div class="faq-a">No. The editor works immediately in any modern browser. If you want to save your work, use the Save button to download a .json file to your device. Load it again at any time by clicking Load and selecting that file.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I use my exported flags commercially? <span class="arrow">+</span></button>
+        <div class="faq-a">The flag designs you create are yours. The heraldic charges bundled in the editor come from Game-Icons.net under the Creative Commons CC BY 3.0 licence, which permits commercial use with attribution. If you use a charge in a commercial context, credit the original artist at game-icons.net.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What browsers are supported? <span class="arrow">+</span></button>
+        <div class="faq-a">Quick Flags works in any modern browser with JavaScript enabled — Chrome, Firefox, Safari, Edge, and their mobile equivalents. Internet Explorer is not supported. The editor uses standard SVG APIs that have been stable across browsers since 2016.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Does the editor work offline? <span class="arrow">+</span></button>
+        <div class="faq-a">Once the page has loaded fully, the editor itself will continue to work if your connection drops, because all of the application code and the charge library are loaded up front. However, you need an active connection for the initial page load.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What data does Quick Flags collect? <span class="arrow">+</span></button>
+        <div class="faq-a">Quick Flags does not collect any personal data. Flag designs are never sent to a server. Standard web server access logs (IP address, browser type, page requested) are retained by Cloudflare as part of hosting infrastructure, in line with Cloudflare's privacy policy. Google AdSense serves ads on information pages and uses cookies as described in Google's privacy policy.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I use an image as an emblem? <span class="arrow">+</span></button>
+        <div class="faq-a">Yes — the editor includes an image upload layer type. Upload any PNG, JPG, or SVG from your device and place it on the canvas. Uploaded images are processed locally in your browser and are not sent anywhere.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How large can I export? <span class="arrow">+</span></button>
+        <div class="faq-a">SVG exports are resolution-independent — they scale to any size with no quality loss. For PNG exports, you can choose from several preset dimensions or enter a custom width. Because the renderer uses pure vector SVG internally, even very large PNG exports remain sharp.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">I found a bug — how do I report it? <span class="arrow">+</span></button>
+        <div class="faq-a">The best way to report a bug is to open an issue on the project's GitHub repository. Include your browser, operating system, and a description of what you were doing when the problem occurred. Screenshots are very helpful.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <div class="cta-title">Ready to design?</div>
+    <p class="cta-sub">No sign-up. No watermark. Just open the editor and start designing.</p>
+    <a href="index.html" class="btn-primary">Open the Editor →</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    <a href="index.html" class="footer-logo">QUICK FLAGS</a>
+    <div class="footer-links">
+      <a href="index.html">Editor</a>
+      <a href="inspire.html">Inspire</a>
+      <a href="learn.html">Learn</a>
+      <a href="blog.html">Gallery</a>
+      <a href="about.html">About</a>
+    </div>
+    <p class="footer-copy">Flag design studio — free to use, yours to keep.</p>
+    <p class="footer-copy" style="font-size:11px;opacity:0.6;margin-top:4px;">Icons by <a href="https://game-icons.net" target="_blank" rel="noopener" style="color:inherit;">game-icons.net</a> (CC BY 3.0)</p>
+  </footer>
+
+</div><!-- /page-wrap -->
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
