@@ -141,6 +141,12 @@
       color: var(--text-muted);
       margin-top: 2px;
     }
+    .flag-card-desc {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 6px;
+      line-height: 1.55;
+    }
 
     /* ---- Inspiration tabs ---- */
     .tab-bar {
@@ -291,16 +297,19 @@
 
   <!-- National Flags -->
   <div class="tab-panel active" id="tab-national">
+    <p style="font-size:14px;color:var(--text-dim);margin-bottom:20px;max-width:680px;line-height:1.65;">The patterns below are the most widely used structures in national flag design — the same layouts you find on flags of France, Japan, Norway, South Africa, and dozens more. Each one is reproduced exactly in the Quick Flags editor so you can open it and start adapting immediately.</p>
     <div class="flag-grid" id="national-grid"></div>
   </div>
 
   <!-- Historical -->
   <div class="tab-panel" id="tab-historical">
+    <p style="font-size:14px;color:var(--text-dim);margin-bottom:20px;max-width:680px;line-height:1.65;">Historical and traditional flag compositions from naval ensigns to colonial-era quartered designs. These patterns were developed over centuries of maritime and heraldic practice and remain the foundation of many modern flag designs.</p>
     <div class="flag-grid" id="historical-grid"></div>
   </div>
 
   <!-- Subnational -->
   <div class="tab-panel" id="tab-subnational">
+    <p style="font-size:14px;color:var(--text-dim);margin-bottom:20px;max-width:680px;line-height:1.65;">Regional, city, and state flags follow different conventions from national ones — they tend to use cantons, diagonal splits, and civic heraldry more freely. These examples show the most common subnational structures.</p>
     <div class="flag-grid" id="subnational-grid"></div>
   </div>
 
@@ -390,15 +399,13 @@
     <button class="filter-btn" data-filter="redesign">Redesigns</button>
   </div>
 
+  <p style="font-size:14px;color:var(--text-dim);margin-bottom:20px;max-width:680px;line-height:1.65;">Flags designed in Quick Flags by world-builders, RPG players, sports clubs, and vexillology enthusiasts. Every design uses only the editor's built-in layer types — stripes, overlays, and emblems — with no external graphics tools. Click any flag to open it in the editor and adapt it for your own project.</p>
   <div class="flag-grid" id="gallery-grid"></div>
 
   <div style="text-align:center;margin-top:40px;">
     <a href="index.html" class="nav-cta" style="display:inline-block;padding:12px 28px;font-size:14px;">
-      Create Your Flag →
+      Design Your Own Flag →
     </a>
-    <p style="color:var(--text-dim);font-size:12px;margin-top:12px;">
-      Export your design and share it — community gallery coming in a future update.
-    </p>
   </div>
 </section>
 
@@ -470,7 +477,7 @@ function renderExampleFlag(container, design) {
   container.appendChild(svg);
 }
 
-function makeFlag(name, meta, layers, filter, emblems) {
+function makeFlag(name, meta, layers, filter, emblems, desc) {
   const card = document.createElement('div');
   card.className = 'flag-card';
   card.dataset.filter = filter || 'all';
@@ -481,7 +488,7 @@ function makeFlag(name, meta, layers, filter, emblems) {
 
   const info = document.createElement('div');
   info.className = 'flag-card-info';
-  info.innerHTML = `<div class="flag-card-name">${name}</div><div class="flag-card-meta">${meta}</div>`;
+  info.innerHTML = `<div class="flag-card-name">${name}</div><div class="flag-card-meta">${meta}</div>${desc ? `<div class="flag-card-desc">${desc}</div>` : ''}`;
 
   card.addEventListener('click', () => window.location.href = 'index.html');
   card.appendChild(canvasDiv);
@@ -636,6 +643,7 @@ const GALLERY_FLAGS = [
   {
     name: 'Kingdom of Aethoria', meta: 'Fictional · World-building',
     filter: 'fictional',
+    desc: 'Deep navy field with a gold Nordic cross fimbriated in white. The offset cross echoes Scandinavian tradition — used by nations whose identity centres on maritime heritage and northern mythology.',
     layers: [
       {id:'1',type:'hstripes',visible:true,bands:[{color:'#1a237e',weight:1}]},
       {id:'2',type:'overlay',visible:true,shape:'nordic',color:'#d4a832',opacity:100,params:{thickness:36,offset:36}},
@@ -645,6 +653,7 @@ const GALLERY_FLAGS = [
   {
     name: 'Red Mountain Clan', meta: 'Fictional · RPG',
     filter: 'fantasy',
+    desc: 'A crimson war-banner: a black hoist triangle for the mountain peaks, crossed by a gold horizontal band. Battle standards for RPG factions use strong geometric contrast for instant recognition on the tabletop.',
     layers: [
       {id:'1',type:'hstripes',visible:true,bands:[{color:'#b71c1c',weight:1}]},
       {id:'2',type:'overlay',visible:true,shape:'triangle',color:'#212121',opacity:100,params:{depth:50,side:0}},
@@ -654,6 +663,7 @@ const GALLERY_FLAGS = [
   {
     name: 'Silverport FC', meta: 'Club · Football',
     filter: 'clubs',
+    desc: 'Club colours in silver and navy divided into three vertical bands, with a deep blue chevron at the hoist. Sports teams commonly use a chevron to suggest forward motion and direction.',
     layers: [
       {id:'1',type:'vstripes',visible:true,bands:[{color:'#c0c0c0',weight:1},{color:'#1565c0',weight:1},{color:'#c0c0c0',weight:1}]},
       {id:'2',type:'overlay',visible:true,shape:'chevron',color:'#0d47a1',opacity:100,params:{depth:35,thickness:20}},
@@ -662,6 +672,7 @@ const GALLERY_FLAGS = [
   {
     name: 'Free City of Valdrun', meta: 'Fictional · World-building',
     filter: 'fictional',
+    desc: 'A merchant republic in tricolour green and white, with a narrow crimson pale running down the centre — a vertical band referencing the city\'s role as a crossroads, borrowed from Spanish and Italian civic heraldry.',
     layers: [
       {id:'1',type:'hstripes',visible:true,bands:[{color:'#004d00',weight:1},{color:'#ffffff',weight:1},{color:'#004d00',weight:1}]},
       {id:'2',type:'overlay',visible:true,shape:'vband',color:'#8b0000',opacity:100,params:{position:43,thickness:14}},
@@ -670,6 +681,7 @@ const GALLERY_FLAGS = [
   {
     name: 'House Dawnbreaker', meta: 'Fictional · Fantasy',
     filter: 'fantasy',
+    desc: 'A fantasy noble house using a gold saltire and centred cross on black — the same arrangement as the British Union Jack, reversed in colour to suggest a darker, more militant house.',
     layers: [
       {id:'1',type:'hstripes',visible:true,bands:[{color:'#212121',weight:1}]},
       {id:'2',type:'overlay',visible:true,shape:'saltire',color:'#d4a832',opacity:100,params:{thickness:40}},
@@ -680,6 +692,7 @@ const GALLERY_FLAGS = [
   {
     name: 'Coastal Guard', meta: 'Club · Maritime',
     filter: 'clubs',
+    desc: 'Five alternating white and navy horizontal bands, referencing the striped ensigns common to coast guard and harbour authority flags worldwide. Simple and legible at sea.',
     layers: [
       {id:'1',type:'hstripes',visible:true,bands:[{color:'#ffffff',weight:1},{color:'#01579b',weight:1},{color:'#ffffff',weight:1},{color:'#01579b',weight:1},{color:'#ffffff',weight:1}]},
     ]
@@ -687,6 +700,7 @@ const GALLERY_FLAGS = [
   {
     name: 'Ironhold Redesign', meta: 'Redesign · Heraldic',
     filter: 'redesign',
+    desc: 'A redesign of a fictional city\'s flag: purple for independence, a bold gold chevron for the mountain pass the city controls, fimbriated in purple to separate it cleanly from the field.',
     layers: [
       {id:'1',type:'hstripes',visible:true,bands:[{color:'#4a148c',weight:1}]},
       {id:'2',type:'overlay',visible:true,shape:'chevron',color:'#ffd600',opacity:100,params:{depth:45,thickness:30}},
@@ -696,6 +710,7 @@ const GALLERY_FLAGS = [
   {
     name: 'Desert Empire', meta: 'Fictional · World-building',
     filter: 'fictional',
+    desc: 'Burnt orange and gold — colours borrowed from arid Middle Eastern and North African landscapes. The black hoist triangle echoes flags like Jordan\'s, where the triangle represents the nation\'s drive forward.',
     layers: [
       {id:'1',type:'hstripes',visible:true,bands:[{color:'#e65100',weight:1},{color:'#ffd54f',weight:1},{color:'#e65100',weight:1}]},
       {id:'2',type:'overlay',visible:true,shape:'triangle',color:'#212121',opacity:100,params:{depth:40,side:0}},
@@ -705,6 +720,7 @@ const GALLERY_FLAGS = [
   {
     name: 'Aurelius Republic', meta: 'Fictional · World-building',
     filter: 'fictional',
+    desc: 'A classical republic using the red-white-blue tricolour of democratic tradition, with a gold eight-pointed sun at the centre symbolising reason and enlightenment.',
     layers: [
       {id:'1',type:'hstripes',visible:true,bands:[{color:'#003087',weight:2},{color:'#ffffff',weight:1},{color:'#C8102E',weight:2}]},
     ],
@@ -715,6 +731,7 @@ const GALLERY_FLAGS = [
   {
     name: 'Kingdom of Verdania', meta: 'Fictional · Fantasy',
     filter: 'fictional',
+    desc: 'A forest kingdom with a vertical green-white-green tricolour and a stylised tree at the centre — referencing flags like Lebanon\'s cedar, where a single natural symbol carries the nation\'s entire identity.',
     layers: [
       {id:'1',type:'vstripes',visible:true,bands:[{color:'#005C2E',weight:1},{color:'#ffffff',weight:1},{color:'#005C2E',weight:1}]},
     ],
@@ -725,6 +742,7 @@ const GALLERY_FLAGS = [
   {
     name: 'Solaris Commonwealth', meta: 'Fictional · Sci-Fi',
     filter: 'fictional',
+    desc: 'A deep navy field with a large gold eight-pointed star. The eight-pointed star draws on navigational and heraldic traditions from across Asian and Middle Eastern flag design.',
     layers: [
       {id:'1',type:'hstripes',visible:true,bands:[{color:'#00204A',weight:1}]},
     ],
@@ -735,6 +753,7 @@ const GALLERY_FLAGS = [
   {
     name: 'Ironvale Confederacy', meta: 'Fictional · RPG',
     filter: 'fictional',
+    desc: 'A crimson-black-crimson tricolour with a silver eagle at the centre. The eagle is the most common charge in both European heraldry and American flag design — immediately legible and authoritative.',
     layers: [
       {id:'1',type:'hstripes',visible:true,bands:[{color:'#7B0000',weight:1},{color:'#1C1C1C',weight:1},{color:'#7B0000',weight:1}]},
     ],
@@ -745,6 +764,7 @@ const GALLERY_FLAGS = [
   {
     name: 'The Crescent Alliance', meta: 'Fictional · World-building',
     filter: 'fictional',
+    desc: 'A crescent and star on green — one of the most iconic combinations in world vexillology, used by Turkey, Pakistan, and many Muslim-majority nations. The star placed beside the crescent is a common fictional variation.',
     layers: [
       {id:'1',type:'hstripes',visible:true,bands:[{color:'#006600',weight:1}]},
     ],
@@ -756,6 +776,7 @@ const GALLERY_FLAGS = [
   {
     name: 'Lionheart Order', meta: 'Fictional · Heraldic',
     filter: 'fictional',
+    desc: 'A crusader-inspired order: crimson field with a gold Greek cross, and a small golden lion at the hoist. The lion in a canton corner echoes the arms of English and Flemish chivalric orders.',
     layers: [
       {id:'1',type:'hstripes',visible:true,bands:[{color:'#C8102E',weight:1}]},
       {id:'2',type:'overlay',visible:true,shape:'cross',color:'#FFD700',opacity:100,params:{thickness:14}},
@@ -769,7 +790,7 @@ const GALLERY_FLAGS = [
 // ---- Render all grids ----
 function populateGrid(gridId, flags) {
   const grid = document.getElementById(gridId);
-  flags.forEach(f => grid.appendChild(makeFlag(f.name, f.meta, f.layers, f.filter, f.emblems)));
+  flags.forEach(f => grid.appendChild(makeFlag(f.name, f.meta, f.layers, f.filter, f.emblems, f.desc)));
 }
 
 populateGrid('national-grid', NATIONAL_FLAGS);
