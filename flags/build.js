@@ -33,7 +33,19 @@ function prose(paragraphs) {
   return paragraphs.map(p => `<p>${p}</p>`).join('\n      ');
 }
 
-function generatePage(flag) {
+function relatedCards(slugs, allFlags) {
+  return slugs.map(slug => {
+    const rel = allFlags.find(f => f.slug === slug);
+    if (!rel) return '';
+    return `
+        <a href="${rel.slug}.html" class="flag-card">
+          <div class="flag-card-thumb"><img src="https://flagcdn.com/w320/${rel.isoCode}.png" alt="${rel.name} flag" loading="lazy"></div>
+          <div class="flag-card-name">${rel.name}</div>
+        </a>`;
+  }).join('');
+}
+
+function generatePage(flag, allFlags) {
   const baseColor = flag.colors[0].hex;
   const starterDesign = {
     name: flag.name,
@@ -45,17 +57,19 @@ function generatePage(flag) {
   const remixHash = encodeDesign(starterDesign);
   const remixUrl  = `../index.html#d=${remixHash}`;
   const canonical = `https://quickflags.app/flags/${flag.slug}`;
+  const hexList   = flag.colors.map(c => c.hex).join(', ');
+  const metaDesc  = `${flag.name} flag: official colors (${hexList}), ${flag.designType ? flag.designType.toLowerCase() + ', ' : ''}proportions ${flag.proportion || ''}. Free remix tool — no account needed.`;
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${flag.name} Flag — Colors, Design &amp; History | Quick Flags</title>
-  <meta name="description" content="${flag.metaDescription}">
+  <title>${flag.name} Flag — Official Colors, Meaning &amp; History | Quick Flags</title>
+  <meta name="description" content="${metaDesc}">
   <meta name="keywords" content="${flag.keywords}">
-  <meta property="og:title" content="${flag.name} Flag — Colors, Design &amp; History | Quick Flags">
-  <meta property="og:description" content="${flag.metaDescription}">
+  <meta property="og:title" content="${flag.name} Flag — Official Colors, Meaning &amp; History | Quick Flags">
+  <meta property="og:description" content="${metaDesc}">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://quickflags.app/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -64,17 +78,19 @@ function generatePage(flag) {
   <link rel="preload" as="image" href="https://flagcdn.com/w640/${flag.isoCode}.png" fetchpriority="high">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4069101395475946" crossorigin="anonymous"></script>
   <style>
     html, body { overflow: auto; background: var(--canvas-bg); }
-    #site-nav { display: flex; align-items: center; gap: 20px; padding: 0 32px; height: 52px; background: var(--panel-bg); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
-    #site-nav .logo { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; color: var(--text); text-decoration: none; }
-    .nav-link { color: var(--text-2); text-decoration: none; font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 6px; transition: background 0.12s; }
+    #site-nav { display: flex; align-items: center; gap: 16px; padding: 0 32px; height: 52px; background: var(--panel-bg); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    #site-nav .logo { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; color: var(--text); text-decoration: none; margin-right: 4px; }
+    .nav-link { color: var(--text-2); text-decoration: none; font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 6px; transition: background 0.12s; white-space: nowrap; }
     .nav-link:hover { background: var(--hover); color: var(--text); }
+    .nav-link.active { background: var(--hover); color: var(--text); font-weight: 700; }
     .nav-spacer { flex: 1; }
-    .nav-cta { padding: 7px 16px; background: var(--accent); color: var(--accent-fg); border-radius: 6px; font-weight: 700; font-size: 13px; text-decoration: none; transition: background 0.12s; }
+    .nav-cta { padding: 7px 16px; background: var(--accent); color: var(--accent-fg); border-radius: 6px; font-weight: 700; font-size: 13px; text-decoration: none; transition: background 0.12s; white-space: nowrap; }
     .nav-cta:hover { background: var(--accent-h); }
     .page-wrap { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
-    .breadcrumb { font-size: 13px; color: var(--text-2); padding: 20px 0 0; display: flex; align-items: center; gap: 8px; }
+    .breadcrumb { font-size: 13px; color: var(--text-2); padding: 20px 0 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .breadcrumb a { color: var(--text-2); text-decoration: none; } .breadcrumb a:hover { color: var(--text); }
     .breadcrumb span { opacity: 0.5; }
     .hero { padding: 40px 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
@@ -102,29 +118,47 @@ function generatePage(flag) {
     .prose p { font-size: 15px; color: var(--text-2); line-height: 1.75; margin-bottom: 14px; }
     .prose p:last-child { margin-bottom: 0; }
     .prose strong { color: var(--text); }
+    .prose em { font-style: italic; }
+    .prose code { font-family: 'Courier New', monospace; font-size: 13px; background: var(--canvas-bg); padding: 2px 6px; border-radius: 3px; color: var(--text); border: 1px solid var(--border); }
+    .recreate-steps { margin: 0 0 20px; padding-left: 24px; }
+    .recreate-steps li { font-size: 15px; color: var(--text-2); line-height: 1.75; margin-bottom: 10px; }
+    .recreate-steps li strong { color: var(--text); }
+    .recreate-steps li code { font-family: 'Courier New', monospace; font-size: 13px; background: var(--canvas-bg); padding: 2px 6px; border-radius: 3px; color: var(--text); border: 1px solid var(--border); }
     .cta-band { background: var(--accent); color: var(--accent-fg); border-radius: 12px; padding: 44px 36px; text-align: center; margin-top: 56px; }
     .cta-band h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
     .cta-band p { font-size: 15px; opacity: 0.85; margin-bottom: 24px; }
     .btn-white { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; background: white; color: var(--accent); font-weight: 800; font-size: 14px; border-radius: 8px; text-decoration: none; transition: opacity 0.12s; }
     .btn-white:hover { opacity: 0.9; }
-    .flags-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-top: 24px; }
+    .flags-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-top: 8px; }
     .flag-card { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-sm); text-decoration: none; color: var(--text); transition: box-shadow 0.15s, transform 0.15s; }
     .flag-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
     .flag-card-thumb { width: 100%; aspect-ratio: 3/2; overflow: hidden; background: var(--canvas-bg); display: flex; align-items: center; justify-content: center; }
     .flag-card-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .flag-card-name { padding: 8px 12px; font-size: 13px; font-weight: 600; }
-    @media (max-width: 650px) { .hero { grid-template-columns: 1fr; gap: 24px; } #site-nav { padding: 0 16px; gap: 12px; } .page-wrap { padding: 0 16px 60px; } .cta-band { padding: 28px 18px; } }
+    @media (max-width: 650px) {
+      .hero { grid-template-columns: 1fr; gap: 24px; }
+      #site-nav { padding: 0 16px; gap: 8px; }
+      #site-nav .nav-link:not(.active):not(.nav-cta) { display: none; }
+      .page-wrap { padding: 0 16px 60px; }
+      .cta-band { padding: 28px 18px; }
+    }
   </style>
 </head>
 <body>
 <nav id="site-nav">
   <a href="../index.html" class="logo">Quick Flags</a>
-  <a href="index.html" class="nav-link">All Flags</a>
+  <a href="../inspire.html" class="nav-link">Inspire</a>
+  <a href="../learn.html" class="nav-link">Learn</a>
+  <a href="../blog.html" class="nav-link">Gallery</a>
+  <a href="index.html" class="nav-link active">Flags</a>
   <span class="nav-spacer"></span>
-  <a href="../index.html" class="nav-cta">Design a Flag →</a>
+  <a href="../about.html" class="nav-link">About</a>
+  <a href="${remixUrl}" class="nav-cta">Design a Flag →</a>
 </nav>
 <main class="page-wrap">
   <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a>
+    <span>/</span>
     <a href="index.html">Flags</a>
     <span>/</span>
     <span>${flag.name}</span>
@@ -150,7 +184,7 @@ function generatePage(flag) {
       </div>
       <a href="${remixUrl}" class="design-btn" title="Start designing in Quick Flags">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        Design your own flag
+        Remix this flag
       </a>
     </div>
   </section>
@@ -176,6 +210,38 @@ function generatePage(flag) {
     </div>
   </section>
 
+  ${flag.symbolism && flag.symbolism.length ? `<section class="section">
+    <h2 class="section-heading">Colour Symbolism</h2>
+    <div class="prose">
+      ${prose(flag.symbolism)}
+    </div>
+  </section>` : ''}
+
+  ${flag.howToRecreate && flag.howToRecreate.length ? `<section class="section">
+    <h2 class="section-heading">How to Recreate in Quick Flags</h2>
+    <p style="font-size:15px;color:var(--text-2);line-height:1.75;margin-bottom:16px;">Quick Flags is a free, in-browser flag design tool — no download or account required. Here is how to build the ${flag.name} flag from scratch:</p>
+    <ol class="recreate-steps">
+      ${flag.howToRecreate.map(step => `<li>${step}</li>`).join('\n      ')}
+    </ol>
+    <a href="${remixUrl}" class="design-btn" style="display:inline-flex;margin-top:4px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Open in Quick Flags
+    </a>
+  </section>` : ''}
+
+  ${flag.similar && flag.similar.length ? `<section class="section">
+    <h2 class="section-heading">Related Flags</h2>
+    <div class="flags-grid">
+      ${relatedCards(flag.similar, allFlags)}
+    </div>
+  </section>` : ''}
+
+  <div class="cta-band">
+    <h2>${flag.ctaHeadline}</h2>
+    <p>${flag.ctaBody}</p>
+    <a href="${remixUrl}" class="btn-white">Open in Quick Flags →</a>
+  </div>
+
 </main>
 </body>
 </html>`;
@@ -184,7 +250,7 @@ function generatePage(flag) {
 // Generate individual flag pages
 let generated = 0;
 flags.forEach(flag => {
-  const html = generatePage(flag);
+  const html = generatePage(flag, flags);
   const outPath = path.join(OUT_DIR, `${flag.slug}.html`);
   fs.writeFileSync(outPath, html, 'utf8');
   generated++;
@@ -220,20 +286,21 @@ function generateIndex(flags) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Flag Directory — Colors, History &amp; Design | Quick Flags</title>
-  <meta name="description" content="Explore flags from around the world — official colors, history, and design breakdowns. Click any flag to remix it in the Quick Flags editor.">
+  <meta name="description" content="Explore flags from around the world — official colors, history, symbolism, and design breakdowns. Click any flag to remix it free in the Quick Flags editor.">
   <meta property="og:title" content="Flag Directory | Quick Flags">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://quickflags.app/flags/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4069101395475946" crossorigin="anonymous"></script>
   <style>
     html, body { overflow: auto; background: var(--canvas-bg); }
-    #site-nav { display:flex; align-items:center; gap:20px; padding:0 32px; height:52px; background:var(--panel-bg); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
-    #site-nav .logo { font-size:16px; font-weight:800; color:var(--text); text-decoration:none; }
-    .nav-link { color:var(--text-2); text-decoration:none; font-size:13px; font-weight:500; padding:4px 10px; border-radius:6px; }
+    #site-nav { display:flex; align-items:center; gap:16px; padding:0 32px; height:52px; background:var(--panel-bg); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+    #site-nav .logo { font-size:16px; font-weight:800; color:var(--text); text-decoration:none; margin-right:4px; }
+    .nav-link { color:var(--text-2); text-decoration:none; font-size:13px; font-weight:500; padding:4px 10px; border-radius:6px; white-space:nowrap; }
     .nav-link:hover, .nav-link.active { background:var(--hover); color:var(--text); }
     .nav-spacer { flex:1; }
-    .nav-cta { padding:7px 16px; background:var(--accent); color:var(--accent-fg); border-radius:6px; font-weight:700; font-size:13px; text-decoration:none; }
+    .nav-cta { padding:7px 16px; background:var(--accent); color:var(--accent-fg); border-radius:6px; font-weight:700; font-size:13px; text-decoration:none; white-space:nowrap; }
     .nav-cta:hover { background:var(--accent-h); }
     .page-wrap { max-width:1020px; margin:0 auto; padding:0 24px 80px; }
     .page-hero { padding:48px 0 32px; border-bottom:1px solid var(--border); margin-bottom:40px; }
@@ -253,14 +320,18 @@ function generateIndex(flags) {
 <body>
 <nav id="site-nav">
   <a href="../index.html" class="logo">Quick Flags</a>
-  <a href="index.html" class="nav-link active">All Flags</a>
+  <a href="../inspire.html" class="nav-link">Inspire</a>
+  <a href="../learn.html" class="nav-link">Learn</a>
+  <a href="../blog.html" class="nav-link">Gallery</a>
+  <a href="index.html" class="nav-link active">Flags</a>
   <span class="nav-spacer"></span>
+  <a href="../about.html" class="nav-link">About</a>
   <a href="../index.html" class="nav-cta">Design a Flag →</a>
 </nav>
 <main class="page-wrap">
   <div class="page-hero">
     <h1>World Flag Directory</h1>
-    <p>Official colors, design breakdowns, and history for flags from every continent. Click any flag to remix it instantly in the editor.</p>
+    <p>Official colors, design breakdowns, symbolism, and history for flags from every continent. Click any flag to remix it instantly — free, no account needed.</p>
   </div>
   ${byContinent}
 </main>
