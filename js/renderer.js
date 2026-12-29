@@ -1279,11 +1279,10 @@ function renderEmblemEl(svgEl, emblem, selected, multiSelected) {
       // Heraldic: preserve aspect ratio so proportions aren't distorted
       icon.setAttribute('preserveAspectRatio', emblem.heraldic ? 'xMidYMid meet' : 'none');
       icon.setAttribute('overflow', 'visible');
-      icon.innerHTML = inner.innerHTML;
+      icon.innerHTML = emblem.heraldic ? inner.innerHTML : _stripFills(inner.innerHTML);
       if (emblem.heraldic && emblem.tintColor) {
         const tc = /^#[0-9a-fA-F]{6}$/.test(emblem.tintColor) ? emblem.tintColor : '#c8960c';
-        const r = parseInt(tc.slice(1,3),16)/255, g2 = parseInt(tc.slice(3,5),16)/255, b = parseInt(tc.slice(5,7),16)/255;
-        const m = `${.299*r} ${.587*r} ${.114*r} 0 0  ${.299*g2} ${.587*g2} ${.114*g2} 0 0  ${.299*b} ${.587*b} ${.114*b} 0 0  0 0 0 1 0`;
+        const m = _tintFilterMatrix(tc, emblem.tintDetail);
         const fid = `ht${emblem.id.replace(/-/g,'')}`;
         const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
         defs.innerHTML = `<filter id="${fid}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${m}"/></filter>`;
@@ -1346,6 +1345,24 @@ function _makeHitbox(halfW, halfH) {
   return h;
 }
 
+// Remove baked-in fills so the emblem's own colour (fg) is what you see. Keeps fill="none" (line art).
+function _stripFills(markup) {
+  return markup
+    .replace(/\sfill="(?!none")[^"]*"/gi, '')
+    .replace(/\sfill='(?!none')[^']*'/gi, '')
+    .replace(/(style="[^"]*?)fill\s*:\s*(?!none)[^;"]*;?/gi, '$1')
+    .replace(/\sfill-opacity="[^"]*"/gi, '');
+}
+
+// Heraldic charges are multi-coloured artwork. Default tint = flat exact colour (alpha kept);
+// "keep detail" maps luminance onto the tint with extra gain so light areas reach the full colour.
+function _tintFilterMatrix(hex, detail) {
+  const r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
+  if (!detail) return `0 0 0 0 ${r}  0 0 0 0 ${g}  0 0 0 0 ${b}  0 0 0 1 0`;
+  const k = 1.5;
+  return `${.299*r*k} ${.587*r*k} ${.114*r*k} 0 0  ${.299*g*k} ${.587*g*k} ${.114*g*k} 0 0  ${.299*b*k} ${.587*b*k} ${.114*b*k} 0 0  0 0 0 1 0`;
+}
+
 // ---- Render a single emblem as a group child (no data-emblem-id, no handles) ----
 function _renderGroupChild(parentG, child) {
   if (child.hidden) return;
@@ -1397,11 +1414,10 @@ function _renderGroupChild(parentG, child) {
           `0 0 ${inner.getAttribute('width')||512} ${inner.getAttribute('height')||512}`;
         icon.setAttribute('viewBox', vb);
         icon.setAttribute('preserveAspectRatio', child.heraldic ? 'xMidYMid meet' : 'none');
-        icon.innerHTML = inner.innerHTML;
+        icon.innerHTML = child.heraldic ? inner.innerHTML : _stripFills(inner.innerHTML);
         if (child.heraldic && child.tintColor) {
-          const tc = child.tintColor.length === 7 ? child.tintColor : '#c8960c';
-          const r = parseInt(tc.slice(1,3),16)/255, g2 = parseInt(tc.slice(3,5),16)/255, b = parseInt(tc.slice(5,7),16)/255;
-          const m = `${.299*r} ${.587*r} ${.114*r} 0 0  ${.299*g2} ${.587*g2} ${.114*g2} 0 0  ${.299*b} ${.587*b} ${.114*b} 0 0  0 0 0 1 0`;
+          const tc = /^#[0-9a-fA-F]{6}$/.test(child.tintColor) ? child.tintColor : '#c8960c';
+          const m = _tintFilterMatrix(tc, child.tintDetail);
           const fid = `ht${child.id.replace(/-/g,'')}`;
           const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
           defs.innerHTML = `<filter id="${fid}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${m}"/></filter>`;
