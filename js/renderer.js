@@ -1355,10 +1355,10 @@ function _stripFills(markup) {
 }
 
 // Heraldic charges are multi-coloured artwork. Default tint = flat exact colour (alpha kept);
-// "keep detail" maps luminance onto the tint with extra gain so light areas reach the full colour.
+// "keep detail" (the default) maps luminance onto the tint with extra gain so light areas reach the full colour.
 function _tintFilterMatrix(hex, detail) {
   const r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
-  if (!detail) return `0 0 0 0 ${r}  0 0 0 0 ${g}  0 0 0 0 ${b}  0 0 0 1 0`;
+  if (detail === false) return `0 0 0 0 ${r}  0 0 0 0 ${g}  0 0 0 0 ${b}  0 0 0 1 0`;
   const k = 1.5;
   return `${.299*r*k} ${.587*r*k} ${.114*r*k} 0 0  ${.299*g*k} ${.587*g*k} ${.114*g*k} 0 0  ${.299*b*k} ${.587*b*k} ${.114*b*k} 0 0  0 0 0 1 0`;
 }

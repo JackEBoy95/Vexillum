@@ -2337,11 +2337,11 @@ function buildHeraldSwatches(emblem) {
 
   // Flat exact colour by default; optionally keep the artwork's internal shading
   const detailLbl = document.createElement('label');
-  detailLbl.title = 'Keep the original shading and line detail instead of one flat colour';
+  detailLbl.title = 'Keep the original shading and line detail (untick for one flat exact colour)';
   detailLbl.style.cssText = 'display:flex;align-items:center;gap:3px;font-size:10px;margin-left:4px;cursor:pointer;white-space:nowrap;';
   const detailCb = document.createElement('input');
   detailCb.type = 'checkbox';
-  detailCb.checked = !!emblem.tintDetail;
+  detailCb.checked = emblem.tintDetail !== false;
   detailCb.addEventListener('change', () => { emblem.tintDetail = detailCb.checked; renderAll(); });
   detailLbl.append(detailCb, 'Keep detail');
   container.appendChild(detailLbl);
