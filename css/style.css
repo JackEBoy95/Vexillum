@@ -1563,7 +1563,9 @@ body.dark-mode .icon-cell:hover svg {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 14px;
-  width: min(280px, 90vw);
+  width: min(300px, 90vw);
+  max-height: 70vh;
+  overflow-y: auto;
   box-shadow: var(--shadow-lg);
 }
 .shape-picker-pop.hidden { display: none; }

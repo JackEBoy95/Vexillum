@@ -192,6 +192,65 @@ const FLAG_SHAPES = {
   },
 };
 
+// ---- Extra shapes (flag-type chart: pennons, burgees, gonfalons, bunting, banners...) ----
+// Defined as a polygon ('pts') or path ('d') on a w x h canvas; display size and picker icon are derived.
+(function () {
+  const teeth = (n, w, h, depth) => { // zamora: sawtooth right edge
+    const pts = ['0,0']; const step = h / n;
+    for (let i = 0; i < n; i++) { pts.push(`${w},${(i * step).toFixed(1)}`, `${w - depth},${((i + 0.5) * step).toFixed(1)}`); }
+    pts.push(`${w},${h}`, `0,${h}`); return pts.join(' ');
+  };
+  const S = [
+    ['arc',          'Arc',               480, 320, { d: 'M0,0 Q240,40 480,10 L480,290 Q240,300 0,320 Z' }],
+    ['burgee',       'Burgee',            480, 300, { pts: '0,0 480,60 240,150 480,240 0,300' }],
+    ['curvy',        'Curvy',             480, 320, { d: 'M0,0 L300,0 Q480,20 480,320 L0,320 Z' }],
+    ['curvyarc',     'Curvy\nArc',        480, 320, { d: 'M0,0 C150,0 380,60 480,320 L0,320 Z' }],
+    ['vimpel',       'Vimpel',            240, 480, { pts: '0,0 240,0 120,480' }],
+    ['windsock',     'Wind\nsock',        480, 260, { d: 'M0,0 L470,60 Q490,130 470,200 L0,260 Z' }],
+    ['bunting',      'Bunting',           480, 280, { d: 'M0,0 L160,0 L80,280 Z M160,0 L320,0 L240,280 Z M320,0 L480,0 L400,280 Z' }],
+    ['halfbunting',  'Half-circle\nBunting', 480, 160, { d: 'M0,0 L480,0 A80,160 0 0 1 320,0 A80,160 0 0 1 160,0 A80,160 0 0 1 0,0 Z' }],
+    ['swallowtongue','Swallow-tail\n+ tongue', 480, 320, { pts: '0,0 480,0 280,106 480,160 280,214 480,320 0,320' }],
+    ['swallow2tongue','Swallow-tail\n+ 2 tongues', 480, 320, { pts: '0,0 480,0 300,64 480,107 300,160 480,213 300,256 480,320 0,320' }],
+    ['baronet',      'Scottish\nBaronet',  600, 200, { d: 'M0,0 L590,40 Q610,100 590,160 L0,200 Z' }],
+    ['slanted',      'Slanted',           480, 320, { pts: '0,0 480,30 440,320 0,320' }],
+    ['ribbon',       'Ribbon',            600, 60,  { pts: '0,0 600,0 600,60 0,60' }],
+    ['vertical',     'Vertical',          240, 480, { pts: '0,0 240,0 240,480 0,480' }],
+    ['curvedvertical','Curved\nVertical', 240, 480, { d: 'M0,480 L0,80 C0,20 60,0 120,0 C200,0 240,60 240,150 L240,480 Z' }],
+    ['feathervertical','Feather\nVertical', 300, 480, { d: 'M0,480 C0,200 120,40 300,0 C300,200 200,420 0,480 Z' }],
+    ['slantedvertical','Slanted\nVertical', 240, 480, { pts: '0,60 240,0 240,480 0,480' }],
+    ['flatvertical', 'Flat\nVertical',    240, 480, { d: 'M0,480 L0,40 Q0,0 40,0 L200,0 Q240,0 240,40 L240,480 Z' }],
+    ['teutonic',     'Teutonic',          480, 320, { pts: '0,0 480,0 480,100 220,120 480,140 480,180 220,200 480,220 480,320 0,320' }],
+    ['mamluk',       'Mamluk',            480, 320, { pts: '0,0 480,0 480,70 300,70 300,250 480,250 480,320 0,320' }],
+    ['dshape',       'D-Shape',           480, 320, { d: 'M0,0 L240,0 C400,0 480,80 480,160 C480,240 400,320 240,320 L0,320 Z' }],
+    ['streamer',     'Streamer',          480, 320, { d: 'M0,0 H480 V90 H200 V130 H480 V190 H200 V230 H480 V320 H0 Z' }],
+    ['roundcorners', 'Round\nCorners',    480, 320, { d: 'M0,0 L400,0 Q480,0 480,80 L480,240 Q480,320 400,320 L0,320 Z' }],
+    ['raven',        'Raven\nBanner',     480, 320, { d: 'M0,0 C300,0 480,100 480,170 C400,260 200,320 0,320 Z' }],
+    ['pennon',       'Pennon',            480, 300, { pts: '0,0 480,300 0,300' }],
+    ['upsidepennon', 'Upside-down\nPennon', 480, 300, { pts: '0,0 480,0 0,300' }],
+    ['doublepennon', 'Double\nPennon',    480, 320, { pts: '0,0 480,140 300,170 480,320 0,320' }],
+    ['schwenkel',    'Schwenkel',         600, 200, { pts: '0,0 600,0 600,24 320,24 320,200 0,200' }],
+    ['abnormalpennon','Abnormal\nPennon', 480, 150, { pts: '0,0 480,70 260,95 480,115 0,150' }],
+    ['tampo',        'Tampo',             480, 160, { pts: '0,0 450,20 480,60 440,110 480,150 0,160' }],
+    ['fanion',       'Fanion',            480, 220, { pts: '0,0 480,110 0,220' }],
+    ['swing',        'Swing',             480, 320, { d: 'M0,0 L200,0 C380,0 480,120 480,320 L320,320 C320,230 250,170 0,160 Z' }],
+    ['earlybanner',  'Early\nBanner',     480, 260, { pts: '0,0 480,0 480,60 320,60 320,100 480,100 480,160 320,160 320,200 480,200 480,260 0,260' }],
+    ['guidon',       'Guidon',            480, 320, { pts: '0,0 480,0 480,110 380,160 480,210 480,320 0,320' }],
+    ['hole',         'Flag with\na hole', 480, 320, { d: 'M0,0 H480 V320 H0 Z M240,90 A70,70 0 1 0 240,230 A70,70 0 1 0 240,90 Z' }],
+    ['zamora',       'Zamora',            480, 320, { pts: teeth(8, 480, 320, 40) }],
+    ['gonfalon',     'Horizontal\nGonfalon', 480, 260, { pts: '0,0 380,0 480,130 380,260 0,260' }],
+  ];
+  S.forEach(([id, label, w, h, g]) => {
+    const k = Math.min(1, 480 / w, 480 / h);
+    const ic = Math.min(34 / w, 34 / h), ox = (40 - w * ic) / 2, oy = (40 - h * ic) / 2;
+    const shape = g.pts ? `<polygon points="${g.pts}"/>` : `<path d="${g.d}"/>`;
+    FLAG_SHAPES[id] = {
+      label, w, h, dispW: Math.round(w * k), dispH: Math.round(h * k),
+      clip: g.pts || null, clipD: g.d || undefined,
+      icon: `<g transform="translate(${ox.toFixed(1)},${oy.toFixed(1)}) scale(${ic.toFixed(4)})">${shape}</g>`,
+    };
+  });
+})();
+
 // ---- Geometry helpers for overlays ----
 // Angles are degrees, 0 = straight up, increasing clockwise.
 function _pol(cx, cy, r, deg) {

@@ -190,6 +190,13 @@ function renderAll() {
 // ============================================================
 
 function renderLayerList() {
+  // Rebuilding the list collapses its height, which resets scroll to the top. Remember and restore it.
+  const scrollers = [layerList, layerList.parentElement].filter(Boolean);
+  const saved = scrollers.map(el => el.scrollTop);
+  _buildLayerList();
+  scrollers.forEach((el, i) => { el.scrollTop = saved[i]; });
+}
+function _buildLayerList() {
   layerList.innerHTML = '';
   const order = ensureOrder(design);
   // Reverse: highest z (top of visual stack) appears first in list
