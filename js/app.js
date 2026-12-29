@@ -28,6 +28,7 @@ let _handleCenterY     = 0;
 
 // ---- Multi-select & group drag ----
 let _multiSelect = new Set();
+let freePlacement = (() => { try { return localStorage.getItem('vexillum_free_place') === '1'; } catch (e) { return false; } })();
 let _prevDragX   = 0;
 let _prevDragY   = 0;
 
@@ -76,6 +77,7 @@ const _NEUTRALS = ['#FFFFFF','#C8C8C8','#888888','#3C3C3C','#000000'];
 function newDesign() {
   return {
     id: uuid(),
+    ver: DESIGN_VER,
     name: 'Untitled Flag',
     canvasRatio: '3:2',
     layers: [
@@ -325,7 +327,7 @@ function buildLayerCard(layer) {
   // Thumbnail
   const thumb = document.createElement('div');
   thumb.className = 'layer-thumb';
-  const thumbSvg = makeThumbnail({ layers: [layer], emblems: [] });
+  const thumbSvg = makeThumbnail({ layers: [layer], emblems: [], ver: design.ver, flagShape: design.flagShape });
   thumb.appendChild(thumbSvg);
 
   // Label
@@ -354,8 +356,20 @@ function buildLayerCard(layer) {
   header.appendChild(drag);
   header.appendChild(thumb);
   header.appendChild(label);
+  // Bin (delete) — lives in the header so it is reachable without expanding the layer
+  const bin = document.createElement('button');
+  bin.className = 'icon-btn layer-bin';
+  bin.title = 'Remove layer';
+  bin.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>`;
+  bin.addEventListener('click', e => {
+    e.stopPropagation();
+    if (layer.locked) { showToast('Unlock this layer first'); return; }
+    deleteLayer(layer.id);
+  });
+
   header.appendChild(vis);
   header.appendChild(lock);
+  header.appendChild(bin);
   header.addEventListener('click', () => { if (!layer.locked) toggleLayerExpanded(layer.id); });
 
   // Body
@@ -363,19 +377,18 @@ function buildLayerCard(layer) {
   body.className = 'layer-body';
   body.appendChild(buildLayerBody(layer));
 
-  // Delete
-  const delBtn = document.createElement('button');
-  delBtn.className = 'layer-delete';
-  delBtn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg> Remove layer`;
-  delBtn.addEventListener('click', () => { if (!layer.locked) deleteLayer(layer.id); else showToast('Unlock this layer first'); });
-  body.appendChild(delBtn);
-
   card.appendChild(header);
   card.appendChild(body);
   return card;
 }
 
+const STRIPE_TYPES = ['hstripes','vstripes','wstripes','zstripes','vwstripes','vzstripes','sstripes','vsstripes'];
+const WAVE_TYPES   = ['wstripes','zstripes','vwstripes','vzstripes','sstripes','vsstripes'];
+
 function layerLabel(layer) {
+  if (layer.type === 'sstripes')  return `Scallop Stripes (${layer.bands.length})`;
+  if (layer.type === 'vsstripes') return `V Scallop Stripes (${layer.bands.length})`;
+  if (layer.type === 'rays')      return `Rays (${layer.bands.length})`;
   if (layer.type === 'hstripes')  return `Horizontal Stripes (${layer.bands.length})`;
   if (layer.type === 'vstripes')  return `Vertical Stripes (${layer.bands.length})`;
   if (layer.type === 'wstripes')  return `Wave Stripes (${layer.bands.length})`;
@@ -391,13 +404,16 @@ function layerLabel(layer) {
 
 function buildLayerBody(layer) {
   const frag = document.createDocumentFragment();
-  if (['hstripes','vstripes','wstripes','zstripes','vwstripes','vzstripes'].includes(layer.type)) {
+  if (layer.type === 'rays') {
+    frag.appendChild(buildStripesBody(layer, true));
+    frag.appendChild(buildRaysControls(layer));
+  } else if (STRIPE_TYPES.includes(layer.type)) {
     frag.appendChild(buildStripesBody(layer));
-    // Wave/zigzag extra controls
-    if (['wstripes','zstripes','vwstripes','vzstripes'].includes(layer.type)) {
+    // Wave/zigzag/scallop extra controls
+    if (WAVE_TYPES.includes(layer.type)) {
       const wavesRow = document.createElement('div');
       wavesRow.className = 'control-row';
-      wavesRow.innerHTML = `<span class="control-label">Waves</span>`;
+      wavesRow.innerHTML = `<span class="control-label">${layer.type.includes('sstripes') ? 'Scallops' : 'Waves'}</span>`;
       wavesRow.appendChild(buildSliderWithVal(
         { min: 1, max: 12, step: 1, value: layer.params?.waves ?? 4, title: 'Wave count' },
         v => { if (!layer.params) layer.params = {}; layer.params.waves = v; renderFlagOnly(); },
@@ -632,7 +648,7 @@ function buildSliderWithVal({ min, max, step = 1, value, title, className, suffi
   return wrap;
 }
 
-function buildStripesBody(layer) {
+function buildStripesBody(layer, simple = false) {
   const wrap = document.createElement('div');
   const bandsList = document.createElement('div');
   bandsList.className = 'bands-list';
@@ -726,10 +742,12 @@ function buildStripesBody(layer) {
       const topRow = document.createElement('div');
       topRow.className = 'band-row-top';
       topRow.appendChild(colorWrap);
-      topRow.appendChild(gradBtn);
-      if (gradEndWrap) topRow.appendChild(gradEndWrap);
-      if (patternSelect) topRow.appendChild(patternSelect);
-      if (patternBgWrap) topRow.appendChild(patternBgWrap);
+      if (!simple) {
+        topRow.appendChild(gradBtn);
+        if (gradEndWrap) topRow.appendChild(gradEndWrap);
+        if (patternSelect) topRow.appendChild(patternSelect);
+        if (patternBgWrap) topRow.appendChild(patternBgWrap);
+      }
       topRow.appendChild(removeBtn);
 
       // Slider row: width + opacity, each with a tiny label
@@ -744,6 +762,7 @@ function buildStripesBody(layer) {
       oLabel.className = 'band-slider-label';
       oLabel.textContent = 'Opacity';
 
+      if (simple) wLabel.textContent = 'Ray width';
       sliderRow.appendChild(wLabel);
       sliderRow.appendChild(weightWrap);
       sliderRow.appendChild(oLabel);
@@ -768,6 +787,45 @@ function buildStripesBody(layer) {
 
   wrap.appendChild(bandsList);
   wrap.appendChild(addBtn);
+  return wrap;
+}
+
+// ---- Rays (radiating bands) controls ----
+function buildRaysControls(layer) {
+  const wrap = document.createElement('div');
+  if (!layer.params) layer.params = {};
+  const P = layer.params;
+  const addRow = (label, el) => {
+    const r = document.createElement('div');
+    r.className = 'control-row';
+    r.innerHTML = `<span class="control-label">${label}</span>`;
+    r.appendChild(el);
+    wrap.appendChild(r);
+  };
+  const slider = (label, key, min, max, def, step = 1) => addRow(label, buildSliderWithVal(
+    { min, max, step, value: P[key] ?? def, title: label },
+    v => { P[key] = v; renderFlagOnly(); },
+    () => onChange()
+  ));
+
+  const sel = document.createElement('select');
+  sel.className = 'band-pattern-select';
+  [['0','Centre'],['1','Top-left corner'],['2','Top-right corner'],['3','Bottom-left corner'],['4','Bottom-right corner'],['5','Custom point']].forEach(([v, l]) => {
+    const o = document.createElement('option');
+    o.value = v; o.textContent = l;
+    if (String(P.origin ?? 0) === v) o.selected = true;
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', e => { P.origin = +e.target.value; onChange(); renderLayerList(); });
+  addRow('Origin', sel);
+  if ((P.origin ?? 0) === 5) {
+    slider('Origin X %', 'originX', -20, 120, 50);
+    slider('Origin Y %', 'originY', -20, 120, 50);
+  }
+  slider('Start angle °', 'start', -180, 360, 0);
+  slider('Total sweep °', 'sweep', 5, 360, 360);
+  slider('Repeat pattern', 'repeat', 1, 24, 1);
+  slider('Gap between rays °', 'gap', 0, 30, 0, 0.5);
   return wrap;
 }
 
@@ -883,6 +941,11 @@ function shapeIcon(key) {
     crescent: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18,5 A9,9 0 1,0 18,19 A7,7 0 1,1 18,5 Z"/></svg>`,
     star:     `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 14.5,9 22,9 16,14 18.5,21 12,17 5.5,21 8,14 2,9 9.5,9"/></svg>`,
     sash:     `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="0,0 24,0 24,8 0,16"/><polygon points="0,8 24,16 24,24 0,24"/></svg>`,
+    raggedsaltire: `<svg viewBox="0 0 24 24" fill="currentColor"><line x1="2" y1="2" x2="22" y2="22" stroke="currentColor" stroke-width="3"/><line x1="22" y1="2" x2="2" y2="22" stroke="currentColor" stroke-width="3"/><line x1="7" y1="7" x2="11" y2="5" stroke="currentColor" stroke-width="2"/><line x1="17" y1="17" x2="13" y2="19" stroke="currentColor" stroke-width="2"/><line x1="17" y1="7" x2="19" y2="11" stroke="currentColor" stroke-width="2"/><line x1="7" y1="17" x2="5" y2="13" stroke="currentColor" stroke-width="2"/></svg>`,
+    box:      `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="6" width="14" height="12" rx="1"/></svg>`,
+    polygon:  `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="4,6 20,3 22,17 8,21"/></svg>`,
+    arc:      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M3,17 A9,9 0 0,1 21,17"/></svg>`,
+    scallop:  `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2,6 H22 V12 A2.5,2.5 0 0,1 17,12 A2.5,2.5 0 0,1 12,12 A2.5,2.5 0 0,1 7,12 A2.5,2.5 0 0,1 2,12 Z"/></svg>`,
     dstripes: `<svg viewBox="0 0 24 24" fill="currentColor"><line x1="2" y1="0" x2="10" y2="24" stroke="currentColor" stroke-width="3"/><line x1="10" y1="0" x2="18" y2="24" stroke="currentColor" stroke-width="3"/><line x1="18" y1="0" x2="26" y2="24" stroke="currentColor" stroke-width="3"/></svg>`,
   };
   return icons[key] || `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>`;
@@ -911,7 +974,10 @@ function addLayer(type) {
   const layer = {
     id: uuid(), type, visible: true, expanded: true,
   };
-  if (['hstripes','vstripes','wstripes','zstripes','vwstripes','vzstripes'].includes(type)) {
+  if (type === 'rays') {
+    layer.bands = [{ color: '#d4a832', weight: 1 }, { color: '#2c3e50', weight: 1 }];
+    layer.params = { origin: 0, start: 0, sweep: 360, repeat: 4, gap: 0 };
+  } else if (STRIPE_TYPES.includes(type)) {
     layer.bands = [{ color: '#d4a832', weight: 1 }, { color: '#2c3e50', weight: 1 }];
     layer.params = {};
   } else {
@@ -2043,11 +2109,11 @@ function onEmblemDragMove(e) {
     }
   }
 
-  const rx = snapToTargets(x, targetsX);
-  const ry = snapToTargets(y, targetsY);
+  const rx = freePlacement ? { v: x, hit: false } : snapToTargets(x, targetsX);
+  const ry = freePlacement ? { v: y, hit: false } : snapToTargets(y, targetsY);
   let rxEq = { v: x, hit: false }, ryEq = { v: y, hit: false };
-  if (!rx.hit) rxEq = snapToTargets(x, equalX, 2.0);
-  if (!ry.hit) ryEq = snapToTargets(y, equalY, 2.0);
+  if (!freePlacement && !rx.hit) rxEq = snapToTargets(x, equalX, 2.0);
+  if (!freePlacement && !ry.hit) ryEq = snapToTargets(y, equalY, 2.0);
 
   x = Math.max(0, Math.min(100, rx.hit ? rx.v : (rxEq.hit ? rxEq.v : x)));
   y = Math.max(0, Math.min(100, ry.hit ? ry.v : (ryEq.hit ? ryEq.v : y)));
@@ -2140,6 +2206,11 @@ function updateEmblemControls() {
     return;
   }
   emblemControls.classList.add('visible');
+
+  ['x', 'y'].forEach(axis => {
+    const el = document.getElementById('ec-pos-' + axis);
+    if (el && document.activeElement !== el) el.value = Math.round(emblem[axis] * 10) / 10;
+  });
 
   const sizeEl = document.getElementById('ec-size');
   const rotEl  = document.getElementById('ec-rotate');
@@ -2258,7 +2329,37 @@ function buildHeraldSwatches(emblem) {
   container.appendChild(resetBtn);
 }
 
+function _setEmblemPos(em, x, y) {
+  const clamp = v => Math.max(0, Math.min(100, v));
+  x = clamp(x); y = clamp(y);
+  if (em.type === 'group' && Array.isArray(em.children)) {
+    const dx = x - em.x, dy = y - em.y;
+    em.children.forEach(ch => { ch.x = clamp(ch.x + dx); ch.y = clamp(ch.y + dy); });
+  }
+  em.x = x; em.y = y;
+}
+
 function bindEmblemControls() {
+  ['x', 'y'].forEach(axis => {
+    const el = document.getElementById('ec-pos-' + axis);
+    if (!el) return;
+    el.addEventListener('input', e => {
+      const em = design.emblems.find(x => x.id === selectedEmblemId);
+      const v = parseFloat(e.target.value);
+      if (!em || isNaN(v)) return;
+      _setEmblemPos(em, axis === 'x' ? v : em.x, axis === 'y' ? v : em.y);
+      onChange();
+    });
+    el.addEventListener('change', e => {
+      const em = design.emblems.find(x => x.id === selectedEmblemId);
+      if (!em) return;
+      const v = Math.max(0, Math.min(100, parseFloat(e.target.value) || 0));
+      e.target.value = v;
+      _setEmblemPos(em, axis === 'x' ? v : em.x, axis === 'y' ? v : em.y);
+      _commitChange();
+    });
+  });
+
   const ecSize = document.getElementById('ec-size');
   const ecSizeVal = document.getElementById('ec-size-val');
   const ecRotate = document.getElementById('ec-rotate');
@@ -2550,7 +2651,21 @@ function bindHeaderButtons() {
   document.getElementById('btn-add-zstripes').addEventListener('click',  () => addLayer('zstripes'));
   document.getElementById('btn-add-vwstripes').addEventListener('click', () => addLayer('vwstripes'));
   document.getElementById('btn-add-vzstripes').addEventListener('click', () => addLayer('vzstripes'));
+  document.getElementById('btn-add-sstripes').addEventListener('click',  () => addLayer('sstripes'));
+  document.getElementById('btn-add-vsstripes').addEventListener('click', () => addLayer('vsstripes'));
+  document.getElementById('btn-add-rays').addEventListener('click',      () => addLayer('rays'));
   document.getElementById('btn-add-overlay').addEventListener('click',   () => addLayer('overlay'));
+
+  const freeBtn = document.getElementById('btn-toggle-free');
+  if (freeBtn) {
+    freeBtn.classList.toggle('active', freePlacement);
+    freeBtn.addEventListener('click', () => {
+      freePlacement = !freePlacement;
+      freeBtn.classList.toggle('active', freePlacement);
+      try { localStorage.setItem('vexillum_free_place', freePlacement ? '1' : '0'); } catch (e) {}
+      showToast(freePlacement ? 'Free placement on — no snapping' : 'Snapping on', 'success');
+    });
+  }
 
   document.getElementById('btn-toggle-grid').addEventListener('click', function () {
     gridEnabled = !gridEnabled;
@@ -3428,6 +3543,7 @@ function _loadDesignFromUrl() {
     const parsed = JSON.parse(json);
     if (!parsed || !parsed.layers) return false;
     Object.assign(design, parsed);
+    design.ver = parsed.ver || 1; // links made before v2 carry old thickness units
     // Re-fetch any heraldic SVG content that was stripped
     design.emblems.forEach(em => {
       if (em.heraldic && !em._svgContent) {
@@ -3578,6 +3694,9 @@ function loadDesign(saved) {
   // Restore inline SVG content
   const heraldicPromises = [];
   design.emblems.forEach(em => {
+    if (em._svgContent && (em.heraldic || String(em.slug || '').startsWith('custom:'))) {
+      return; // embedded artwork (custom upload / template file) — keep exactly as saved
+    }
     if (em.heraldic && em.heraldCat && em.heraldSlug) {
       // Heraldic emblem — fetch from GitHub
       heraldicPromises.push(
@@ -3599,11 +3718,134 @@ function loadDesign(saved) {
   }
 }
 
+// ============================================================
+// TEMPLATE FILES — save / restore a flag with no backend
+// The file holds the exact design plus every piece of artwork it uses
+// (uploaded SVGs, heraldic charges), so it restores identically anywhere.
+// ============================================================
+const TEMPLATE_FORMAT = 'quickflags-template';
+
+function _sanitizeUploadedSvg(svgStr) {
+  if (typeof svgStr !== 'string' || svgStr.length > 2000000) return null;
+  const doc = new DOMParser().parseFromString(svgStr, 'image/svg+xml');
+  const root = doc.documentElement;
+  if (!root || root.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) return null;
+  doc.querySelectorAll('script, foreignObject, iframe, object, embed, audio, video, animate, set').forEach(n => n.remove());
+  doc.querySelectorAll('*').forEach(n => {
+    [...n.attributes].forEach(a => {
+      const name = a.name.toLowerCase(), val = a.value.trim().toLowerCase();
+      if (name.startsWith('on')) n.removeAttribute(a.name);
+      else if ((name === 'href' || name === 'xlink:href') && !val.startsWith('#') && !val.startsWith('data:image/')) n.removeAttribute(a.name);
+      else if (val.startsWith('javascript:')) n.removeAttribute(a.name);
+    });
+  });
+  return new XMLSerializer().serializeToString(root);
+}
+
+function _collectTemplateAssets(emblems, out) {
+  (emblems || []).forEach(em => {
+    if (em.type === 'group') { _collectTemplateAssets(em.children, out); return; }
+    if (String(em.slug || '').startsWith('custom:')) {
+      const id = em.slug.slice(7);
+      const lib = getCustomIcons().find(i => i.id === id);
+      const svg = em._svgContent || (lib && lib.svg);
+      if (svg) out.customIcons[id] = { id, name: (lib && lib.name) || em.label || 'Custom', svg };
+    }
+  });
+}
+
+function buildTemplateFile() {
+  const d = JSON.parse(JSON.stringify(design, (k, v) => (k === '_svgContent' ? undefined : v)));
+  d.ver = design.ver || DESIGN_VER;
+  // Re-attach artwork that is not bundled with the site (uploads + heraldic charges)
+  const attach = (src, dst) => (src || []).forEach((em, i) => {
+    if (em.type === 'group') { attach(em.children, dst[i].children); return; }
+    if (em._svgContent && (em.heraldic || String(em.slug || '').startsWith('custom:'))) dst[i]._svgContent = em._svgContent;
+  });
+  attach(design.emblems, d.emblems);
+  const assets = { customIcons: {} };
+  _collectTemplateAssets(design.emblems, assets);
+  return {
+    format: TEMPLATE_FORMAT,
+    formatVersion: 1,
+    app: 'quickflags.app',
+    exportedAt: new Date().toISOString(),
+    design: d,
+    assets: { customIcons: Object.values(assets.customIcons) },
+  };
+}
+
+function downloadTemplateFile() {
+  const file = buildTemplateFile();
+  const blob = new Blob([JSON.stringify(file)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${sanitizeFilename(design.name || 'flag')}.qflag.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  showToast('Template file downloaded', 'success');
+}
+
+function _cleanImportedEmblems(list) {
+  (list || []).forEach(em => {
+    if (!em || typeof em !== 'object') return;
+    if (em.type === 'group') { _cleanImportedEmblems(em.children); return; }
+    if (em._svgContent) em._svgContent = _sanitizeUploadedSvg(em._svgContent);
+  });
+}
+
+function importTemplateData(data) {
+  if (!data || data.format !== TEMPLATE_FORMAT || !data.design || !Array.isArray(data.design.layers)) {
+    showToast('That is not a Quick Flags template file', 'error');
+    return false;
+  }
+  const d = data.design;
+  d.emblems = Array.isArray(d.emblems) ? d.emblems : [];
+  d.ver = d.ver || 1;
+  d.id = uuid(); // imported copy is a new design, never overwrites a saved one
+  _cleanImportedEmblems(d.emblems);
+
+  // Restore uploaded artwork into the user's custom icon library
+  const lib = getCustomIcons();
+  ((data.assets && data.assets.customIcons) || []).forEach(ic => {
+    const svg = ic && _sanitizeUploadedSvg(ic.svg);
+    if (!svg || !ic.id || lib.some(x => x.id === ic.id)) return;
+    lib.unshift({ id: String(ic.id), name: String(ic.name || 'Custom').slice(0, 60), svg, addedAt: Date.now() });
+  });
+  saveCustomIcons(lib.slice(0, 30));
+  renderCustomIconSection();
+
+  loadDesign(d);
+  _commitChange();
+  closeSaveModal();
+  showToast(`"${d.name || 'Flag'}" restored from template`, 'success');
+  return true;
+}
+
+function openTemplateFile(file) {
+  if (!file) return;
+  if (file.size > 8 * 1024 * 1024) { showToast('Template file is too large', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try { importTemplateData(JSON.parse(ev.target.result)); }
+    catch (e) { showToast('Could not read that file', 'error'); }
+  };
+  reader.readAsText(file);
+}
+
 // ---- Save Modal ----
 function bindSaveModal() {
   const mc = document.getElementById('modal-close');
   if (mc) mc.addEventListener('click', closeSaveModal);
   if (saveModal) saveModal.addEventListener('click', e => { if (e.target === saveModal) closeSaveModal(); });
+  const dl = document.getElementById('btn-template-download');
+  const up = document.getElementById('btn-template-upload');
+  const inp = document.getElementById('template-file-input');
+  if (dl) dl.addEventListener('click', downloadTemplateFile);
+  if (up && inp) {
+    up.addEventListener('click', () => inp.click());
+    inp.addEventListener('change', e => { openTemplateFile(e.target.files[0]); e.target.value = ''; });
+  }
 }
 
 function openSaveModal() {
@@ -3921,6 +4163,8 @@ const FLAG_TEMPLATES = [
     ], emblems: [] })
   }
 ];
+// Template parameters were authored before overlay thickness was unified (v1); migrateDesign converts them.
+FLAG_TEMPLATES.forEach(t => { const make = t.design; t.design = () => ({ ...make(), ver: 1 }); });
 
 function buildTemplatesGrid() {
   const grid = document.getElementById('templates-grid');
@@ -4066,10 +4310,10 @@ function randomFlag() {
 
   if (Math.random() < 0.65) {
     const opts = [
-      { shape: 'cross',    params: { thickness: 10 + Math.floor(Math.random() * 25) } },
-      { shape: 'nordic',   params: { thickness: 25 + Math.floor(Math.random() * 20), offset: 30 + Math.floor(Math.random() * 20) } },
-      { shape: 'saltire',  params: { thickness: 10 + Math.floor(Math.random() * 20) } },
-      { shape: 'chevron',  params: { depth: 30 + Math.floor(Math.random() * 30), thickness: 20 + Math.floor(Math.random() * 25) } },
+      { shape: 'cross',    params: { thickness: 4 + Math.floor(Math.random() * 9) } },
+      { shape: 'nordic',   params: { thickness: 7 + Math.floor(Math.random() * 7), offset: 30 + Math.floor(Math.random() * 20) } },
+      { shape: 'saltire',  params: { thickness: 3 + Math.floor(Math.random() * 7) } },
+      { shape: 'chevron',  params: { depth: 30 + Math.floor(Math.random() * 30), thickness: 30 + Math.floor(Math.random() * 35) } },
       { shape: 'triangle', params: { depth: 30 + Math.floor(Math.random() * 50), side: 0 } },
       { shape: 'canton',   params: { width: 28 + Math.floor(Math.random() * 15), height: 40 + Math.floor(Math.random() * 20) } },
       { shape: 'hband',    params: { thickness: 15 + Math.floor(Math.random() * 20) } },

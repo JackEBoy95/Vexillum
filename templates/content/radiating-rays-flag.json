@@ -1,0 +1,84 @@
+{
+ "slug": "radiating-rays-flag",
+ "title": "Radiating Rays Flag",
+ "category": "Flag templates",
+ "description": "A free editable radiating-rays flag template in the style of the Seychelles flag. Pick how many colour bands and how wide they fan.",
+ "intro": [
+  "Radiating stripes fan out from a corner, a design used by several national flags.",
+  "This template uses five equal bands starting in the bottom-left corner."
+ ],
+ "howTo": [
+  "Add a Rays layer.",
+  "Set the origin to the bottom-left corner.",
+  "Set the total sweep to 90 degrees.",
+  "Add or remove colour bands."
+ ],
+ "posts": [
+  {
+   "date": "2026-12-29",
+   "title": "Why radiating flags work",
+   "body": [
+    "Bands that fan from one point guide the eye across the whole field."
+   ]
+  }
+ ],
+ "updated": "2026-12-29",
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"240\" viewBox=\"0 0 480 240\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"240\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"rays\"><polygon points=\"0,240 0,-629.35 268.64,-586.8\" fill=\"#003F87\" opacity=\"1\"/><polygon points=\"0,240 268.64,-586.8 510.99,-463.32\" fill=\"#FCD856\" opacity=\"1\"/><polygon points=\"0,240 510.99,-463.32 703.32,-270.99\" fill=\"#D62828\" opacity=\"1\"/><polygon points=\"0,240 703.32,-270.99 826.8,-28.64\" fill=\"#FFFFFF\" opacity=\"1\"/><polygon points=\"0,240 826.8,-28.64 869.35,240\" fill=\"#007A3D\" opacity=\"1\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-29T14:58:32.645Z",
+  "design": {
+   "id": "demo-radiating",
+   "ver": 2,
+   "name": "Radiating Rays Flag",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "l1",
+     "visible": true,
+     "expanded": false,
+     "type": "rays",
+     "bands": [
+      {
+       "color": "#003F87",
+       "weight": 1
+      },
+      {
+       "color": "#FCD856",
+       "weight": 1
+      },
+      {
+       "color": "#D62828",
+       "weight": 1
+      },
+      {
+       "color": "#FFFFFF",
+       "weight": 1
+      },
+      {
+       "color": "#007A3D",
+       "weight": 1
+      }
+     ],
+     "params": {
+      "origin": 3,
+      "start": 0,
+      "sweep": 90,
+      "repeat": 1,
+      "gap": 0
+     }
+    }
+   ],
+   "emblems": [],
+   "flagShape": "rect21",
+   "stackOrder": [
+    "l1"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

@@ -2743,3 +2743,21 @@ body.dark-mode .icon-cell:hover svg {
   }
 }
 
+
+
+/* ---- Layer header bin button ---- */
+.layer-bin { opacity: 0.35; margin-left: 1px; }
+.layer-bin:hover { opacity: 1; color: var(--red); }
+.layer-card.locked .layer-bin { opacity: 0.15; }
+
+/* ---- Emblem X / Y coordinate inputs ---- */
+input.ec-num-input.ec-pos-input { width: 46px; }
+
+/* Canvas toolbar can now hold several tool buttons */
+.canvas-toolbar { flex-wrap: wrap; gap: 6px; }
+
+/* ---- Template file box (save modal) ---- */
+.template-file-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border, #e3e3e3); }
+.template-file-box h3 { margin: 0 0 4px; font-size: 13px; }
+.template-file-box p { margin: 0 0 8px; font-size: 11px; color: var(--text-dim); line-height: 1.45; }
+.template-file-actions { display: flex; gap: 8px; flex-wrap: wrap; }

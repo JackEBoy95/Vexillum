@@ -10,6 +10,46 @@ let CANVAS_H = 320;
 // Each returns an SVG path/shape string that fills the flag canvas.
 // All shapes accept: color, color2, opacity, params
 
+// ---- Design versioning ----
+// v2: every overlay "thickness" is a % of the SHORTER canvas side, so the same slider
+// value gives the same visual thickness on every overlay. v1 designs are converted on load.
+const DESIGN_VER = 2;
+function _u() { return Math.min(CANVAS_W, CANVAS_H) / 100; }
+
+const _V1_DEFAULTS = { cross: 20, nordic: 30, saltire: 15, hband: 20, vband: 20, wavyh: 15, zigzagh: 15, chevron: 30 };
+
+function migrateDesign(d) {
+  if (!d || (d.ver || 1) >= DESIGN_VER) return d;
+  const sh = FLAG_SHAPES[d.flagShape || 'rect32'] || FLAG_SHAPES.rect32;
+  const W = sh.w, H = sh.h, m = Math.min(W, H);
+  const r1 = v => Math.round(v * 10) / 10;
+  (d.layers || []).forEach(l => {
+    if (l.type !== 'overlay') return;
+    if (!l.params) l.params = {};
+    const p = l.params;
+    switch (l.shape) {
+      case 'cross': case 'nordic': case 'saltire':
+        p.thickness = r1((p.thickness ?? _V1_DEFAULTS[l.shape]) / m * 100); break;
+      case 'hband': case 'wavyh': case 'zigzagh':
+        p.thickness = r1((p.thickness ?? _V1_DEFAULTS[l.shape]) * H / m); break;
+      case 'vband':
+        p.thickness = r1((p.thickness ?? _V1_DEFAULTS.vband) * W / m); break;
+      case 'chevron': {
+        const dir = Math.round(p.direction ?? 0);
+        p.thickness = r1((p.thickness ?? _V1_DEFAULTS.chevron) * (dir < 2 ? W : H) / m); break;
+      }
+      case 'dstripes': {
+        const ref = Math.max(W, H);
+        p.band    = r1((p.band    ?? 12) * ref / m);
+        p.spacing = r1((p.spacing ?? 25) * ref / m);
+        break;
+      }
+    }
+  });
+  d.ver = DESIGN_VER;
+  return d;
+}
+
 // ---- Basic draggable shapes (used by shape-type emblems) ----
 // All paths use viewBox 0 0 100 100.  fill is inherited from the parent <svg>.
 const BASIC_SHAPES = {
@@ -50,6 +90,19 @@ const BASIC_SHAPES = {
   wavyband:   { label: 'Wavy Band',    path: '<path d="M0,50 Q6.25,20 12.5,50 Q18.75,80 25,50 Q31.25,20 37.5,50 Q43.75,80 50,50 Q56.25,20 62.5,50 Q68.75,80 75,50 Q81.25,20 87.5,50 Q93.75,80 100,50 L100,65 Q93.75,95 87.5,65 Q81.25,35 75,65 Q68.75,95 62.5,65 Q56.25,35 50,65 Q43.75,95 37.5,65 Q31.25,35 25,65 Q18.75,95 12.5,65 Q6.25,35 0,65 Z"/>', defaultScaleX: 5, defaultScaleY: 0.6 },
   zigzagband: { label: 'Zigzag Band',  path: '<polygon points="0,42 10,22 20,42 30,22 40,42 50,22 60,42 70,22 80,42 90,22 100,42 100,58 90,78 80,58 70,78 60,58 50,78 40,58 30,78 20,58 10,78 0,58"/>', defaultScaleX: 5, defaultScaleY: 0.6 },
   rect:       { label: 'Rectangle',   path: '<rect x="5" y="22" width="90" height="56"/>' },
+  ringthin:   { label: 'Thin Ring',   path: '<path fill-rule="evenodd" d="M50,6 A44,44 0 1,0 50,94 A44,44 0 1,0 50,6 M50,12 A38,38 0 1,1 50,88 A38,38 0 1,1 50,12"/>' },
+  ringdouble: { label: 'Double Ring', path: '<path fill-rule="evenodd" d="M50,4 A46,46 0 1,0 50,96 A46,46 0 1,0 50,4 M50,10 A40,40 0 1,1 50,90 A40,40 0 1,1 50,10 M50,20 A30,30 0 1,0 50,80 A30,30 0 1,0 50,20 M50,26 A24,24 0 1,1 50,74 A24,24 0 1,1 50,26"/>' },
+  halfring:   { label: 'Half-filled Ring', path: '<path fill-rule="evenodd" d="M50,6 A44,44 0 1,0 50,94 A44,44 0 1,0 50,6 M50,12 A38,38 0 1,1 50,88 A38,38 0 1,1 50,12"/><path d="M50,14 A36,36 0 0,0 50,86 Z"/>' },
+  ringhline:  { label: 'Ring + Line ─', path: '<path fill-rule="evenodd" d="M50,10 A40,40 0 1,0 50,90 A40,40 0 1,0 50,10 M50,16 A34,34 0 1,1 50,84 A34,34 0 1,1 50,16"/><rect x="2" y="47" width="96" height="6"/>' },
+  ringvline:  { label: 'Ring + Line │', path: '<path fill-rule="evenodd" d="M50,10 A40,40 0 1,0 50,90 A40,40 0 1,0 50,10 M50,16 A34,34 0 1,1 50,84 A34,34 0 1,1 50,16"/><rect x="47" y="2" width="6" height="96"/>' },
+  ringlines:  { label: 'Ring + Bands', path: '<path fill-rule="evenodd" d="M50,6 A44,44 0 1,0 50,94 A44,44 0 1,0 50,6 M50,12 A38,38 0 1,1 50,88 A38,38 0 1,1 50,12"/><rect x="22" y="33" width="56" height="5"/><rect x="18" y="47.5" width="64" height="5"/><rect x="22" y="62" width="56" height="5"/>' },
+  ringdots:   { label: 'Ring + Dots', path: '<path fill-rule="evenodd" d="M50,20 A30,30 0 1,0 50,80 A30,30 0 1,0 50,20 M50,26 A24,24 0 1,1 50,74 A24,24 0 1,1 50,26"/><circle cx="8" cy="50" r="5"/><circle cx="92" cy="50" r="5"/>' },
+  ringdiag:   { label: 'Ring + Diagonals', path: '<path fill-rule="evenodd" d="M50,6 A44,44 0 1,0 50,94 A44,44 0 1,0 50,6 M50,12 A38,38 0 1,1 50,88 A38,38 0 1,1 50,12"/><rect x="17" y="34" width="66" height="5" transform="rotate(-45 50 50)"/><rect x="15" y="47.5" width="70" height="5" transform="rotate(-45 50 50)"/><rect x="17" y="61" width="66" height="5" transform="rotate(-45 50 50)"/>' },
+  ringmoon:   { label: 'Ring + Moon', path: '<path fill-rule="evenodd" d="M38,14 A36,36 0 1,0 38,86 A36,36 0 1,0 38,14 M38,20 A30,30 0 1,1 38,80 A30,30 0 1,1 38,20 M76,32 A15,15 0 1,0 76,62 A15,15 0 1,0 76,32 M76,38 A9,9 0 1,1 76,56 A9,9 0 1,1 76,38"/>' },
+  ringtree:   { label: 'Ring + Prongs', path: '<path fill-rule="evenodd" d="M50,6 A44,44 0 1,0 50,94 A44,44 0 1,0 50,6 M50,12 A38,38 0 1,1 50,88 A38,38 0 1,1 50,12"/><rect x="47" y="20" width="6" height="78"/><rect x="31" y="22" width="5" height="38"/><rect x="64" y="22" width="5" height="38"/>' },
+  halfdisc:   { label: 'Half Disc',   path: '<path d="M50,6 A44,44 0 0,0 50,94 Z"/>' },
+  sunrays8: { label: 'Sun (8 rays)', path: '<circle cx="50" cy="50" r="20"/><g><polygon points="50,2 54.5,27 45.5,27" transform="rotate(0.0 50 50)"/><polygon points="50,2 54.5,27 45.5,27" transform="rotate(45.0 50 50)"/><polygon points="50,2 54.5,27 45.5,27" transform="rotate(90.0 50 50)"/><polygon points="50,2 54.5,27 45.5,27" transform="rotate(135.0 50 50)"/><polygon points="50,2 54.5,27 45.5,27" transform="rotate(180.0 50 50)"/><polygon points="50,2 54.5,27 45.5,27" transform="rotate(225.0 50 50)"/><polygon points="50,2 54.5,27 45.5,27" transform="rotate(270.0 50 50)"/><polygon points="50,2 54.5,27 45.5,27" transform="rotate(315.0 50 50)"/></g>' },
+  sunrays16: { label: 'Sun (16 rays)', path: '<circle cx="50" cy="50" r="22"/><g><polygon points="50,2 54.5,26 45.5,26" transform="rotate(0.0 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(22.5 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(45.0 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(67.5 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(90.0 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(112.5 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(135.0 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(157.5 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(180.0 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(202.5 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(225.0 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(247.5 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(270.0 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(292.5 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(315.0 50 50)"/><polygon points="50,2 54.5,26 45.5,26" transform="rotate(337.5 50 50)"/></g>' },
   starring:   { label: 'Star Ring',   path: '<path fill-rule="evenodd" d="M50,4 L59,32 88,32 65,50 74,78 50,60 26,78 35,50 12,32 41,32 Z M50,20 L56,38 74,38 61,48 66,64 50,54 34,64 39,48 26,38 44,38 Z"/>' },
 };
 
@@ -139,12 +192,62 @@ const FLAG_SHAPES = {
   },
 };
 
+// ---- Geometry helpers for overlays ----
+// Angles are degrees, 0 = straight up, increasing clockwise.
+function _pol(cx, cy, r, deg) {
+  const a = deg * Math.PI / 180;
+  return [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+}
+const _f = n => (Math.round(n * 100) / 100);
+
+// Annular sector (ring segment). inner radius r<=0 gives a pie slice / disc.
+function _annulusPath(cx, cy, R, r, startDeg, sweepDeg) {
+  if (sweepDeg >= 359.5) {
+    let d = `M ${_f(cx - R)},${_f(cy)} A ${_f(R)},${_f(R)} 0 1,0 ${_f(cx + R)},${_f(cy)} A ${_f(R)},${_f(R)} 0 1,0 ${_f(cx - R)},${_f(cy)} Z`;
+    if (r > 0.01) d += ` M ${_f(cx - r)},${_f(cy)} A ${_f(r)},${_f(r)} 0 1,0 ${_f(cx + r)},${_f(cy)} A ${_f(r)},${_f(r)} 0 1,0 ${_f(cx - r)},${_f(cy)} Z`;
+    return d;
+  }
+  const large = sweepDeg > 180 ? 1 : 0;
+  const [x0, y0] = _pol(cx, cy, R, startDeg);
+  const [x1, y1] = _pol(cx, cy, R, startDeg + sweepDeg);
+  if (r <= 0.01) return `M ${_f(cx)},${_f(cy)} L ${_f(x0)},${_f(y0)} A ${_f(R)},${_f(R)} 0 ${large},1 ${_f(x1)},${_f(y1)} Z`;
+  const [ix0, iy0] = _pol(cx, cy, r, startDeg);
+  const [ix1, iy1] = _pol(cx, cy, r, startDeg + sweepDeg);
+  return `M ${_f(x0)},${_f(y0)} A ${_f(R)},${_f(R)} 0 ${large},1 ${_f(x1)},${_f(y1)} L ${_f(ix1)},${_f(iy1)} A ${_f(r)},${_f(r)} 0 ${large},0 ${_f(ix0)},${_f(iy0)} Z`;
+}
+
+// Straight-edged wedge from (cx,cy) that safely covers the canvas for any span.
+function _wedgePoints(cx, cy, a0, a1, reach) {
+  const span = a1 - a0;
+  const steps = Math.max(1, Math.ceil(span / 30));
+  const each = span / steps;
+  const rr = reach / Math.cos(Math.min(each, 80) * Math.PI / 360);
+  let pts = `${_f(cx)},${_f(cy)}`;
+  for (let i = 0; i <= steps; i++) {
+    const [x, y] = _pol(cx, cy, rr, a0 + each * i);
+    pts += ` ${_f(x)},${_f(y)}`;
+  }
+  return pts;
+}
+
+// Row of semicircular scallops along a horizontal edge, left→right (bulging up) or
+// right→left (bulging down) so a closed clockwise path stays consistent.
+function _scallopRow(x0, x1, y, n, up) {
+  const step = (x1 - x0) / n, r = step / 2;
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    if (up) d += ` A ${_f(r)},${_f(r)} 0 0,1 ${_f(x0 + step * (i + 1))},${_f(y)}`;
+    else    d += ` A ${_f(r)},${_f(r)} 0 0,1 ${_f(x1 - step * (i + 1))},${_f(y)}`;
+  }
+  return d;
+}
+
 const SHAPES = {
   cross: {
     label: 'Cross',
-    params: { thickness: { label: 'Thickness', min: 5, max: 50, default: 20 } },
+    params: { thickness: { label: 'Thickness %', min: 1, max: 40, default: 6, step: 0.5 } },
     render(c, p) {
-      const t = p.thickness ?? 20;
+      const t = (p.thickness ?? 6) * _u();
       const hw = CANVAS_W / 2, hh = CANVAS_H / 2;
       return `
         <rect x="${hw - t/2}" y="0" width="${t}" height="${CANVAS_H}" fill="${c.color}" opacity="${c.opacity/100}"/>
@@ -154,11 +257,11 @@ const SHAPES = {
   nordic: {
     label: 'Nordic Cross',
     params: {
-      thickness: { label: 'Thickness', min: 5, max: 80, default: 30 },
-      offset:    { label: 'Offset',    min: 10, max: 70, default: 35 },
+      thickness: { label: 'Thickness %', min: 1, max: 40, default: 9, step: 0.5 },
+      offset:    { label: 'Offset %',    min: 10, max: 70, default: 35 },
     },
     render(c, p) {
-      const t = p.thickness ?? 30;
+      const t = (p.thickness ?? 9) * _u();
       const off = (p.offset ?? 35) / 100 * CANVAS_W;
       const hh = CANVAS_H / 2;
       return `
@@ -168,11 +271,10 @@ const SHAPES = {
   },
   saltire: {
     label: 'Saltire (X)',
-    params: { thickness: { label: 'Thickness', min: 5, max: 60, default: 15 } },
+    params: { thickness: { label: 'Thickness %', min: 1, max: 40, default: 5, step: 0.5 } },
     render(c, p) {
-      const t = p.thickness ?? 15;
+      const t = (p.thickness ?? 5) * _u();
       const diag = Math.sqrt(CANVAS_W * CANVAS_W + CANVAS_H * CANVAS_H);
-      // angle from vertical to the flag diagonal — atan2(W,H) not atan2(H,W)
       const angle1 = Math.atan2(CANVAS_W, CANVAS_H) * 180 / Math.PI;
       return `
         <g opacity="${c.opacity/100}">
@@ -187,46 +289,84 @@ const SHAPES = {
         </g>`;
     }
   },
+  // Cross of Burgundy: a saltire made of knotted branches.
+  raggedsaltire: {
+    label: 'Ragged Saltire',
+    params: {
+      thickness: { label: 'Thickness %',  min: 1, max: 30, default: 6, step: 0.5 },
+      knots:     { label: 'Knots per arm', min: 1, max: 6,  default: 3, step: 1 },
+      knotSize:  { label: 'Knot length %', min: 8, max: 60, default: 24 },
+    },
+    render(c, p) {
+      const W = CANVAS_W, H = CANVAS_H, u = _u();
+      const t = (p.thickness ?? 6) * u;
+      const n = Math.max(1, Math.round(p.knots ?? 3));
+      const L = (p.knotSize ?? 24) * u;
+      const cx = W / 2, cy = H / 2, diag = Math.hypot(W, H);
+      const angle1 = Math.atan2(W, H) * 180 / Math.PI;
+      let out = `<g opacity="${c.opacity/100}" fill="${c.color}">
+        <rect x="${_f(cx - t/2)}" y="${_f(cy - diag/2)}" width="${_f(t)}" height="${_f(diag)}" transform="rotate(${angle1} ${cx} ${cy})"/>
+        <rect x="${_f(cx - t/2)}" y="${_f(cy - diag/2)}" width="${_f(t)}" height="${_f(diag)}" transform="rotate(${-angle1} ${cx} ${cy})"/>`;
+      [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([sx, sy]) => {
+        const len = Math.hypot(W * sx, H * sy);
+        const ux = W * sx / len, uy = H * sy / len;
+        const armAngle = Math.atan2(uy, ux) * 180 / Math.PI;
+        for (let i = 0; i < n; i++) {
+          const s = (diag / 2) * (0.18 + 0.74 * (i + 0.5) / n);
+          const px = cx + ux * s, py = cy + uy * s;
+          const a = armAngle + (i % 2 === 0 ? 48 : -48);
+          out += `<rect x="${_f(px)}" y="${_f(py - t * 0.4)}" width="${_f(L)}" height="${_f(t * 0.8)}" transform="rotate(${_f(a)} ${_f(px)} ${_f(py)})"/>`;
+        }
+      });
+      return out + '</g>';
+    }
+  },
   triangle: {
     label: 'Triangle',
     params: {
-      depth: { label: 'Depth', min: 10, max: 90, default: 50 },
-      side:  { label: 'Side (0=L,1=R,2=T,3=B)', min: 0, max: 3, default: 0, step: 1 },
+      depth:  { label: 'Depth %',       min: 5,  max: 100, default: 50 },
+      side:   { label: 'Side (0=L,1=R,2=T,3=B)', min: 0, max: 3, default: 0, step: 1 },
+      span:   { label: 'Base size %',   min: 5,  max: 100, default: 100 },
+      offset: { label: 'Base shift %',  min: -50, max: 50, default: 0 },
     },
     render(c, p) {
       const d = (p.depth ?? 50) / 100;
+      const s = (p.span ?? 100) / 100;
+      const sh = (p.offset ?? 0) / 100;
       const side = Math.round(p.side ?? 0);
-      let points;
       const W = CANVAS_W, H = CANVAS_H;
-      if (side === 0) points = `0,0 ${W*d},${H/2} 0,${H}`;
-      else if (side === 1) points = `${W},0 ${W*(1-d)},${H/2} ${W},${H}`;
-      else if (side === 2) points = `0,0 ${W},0 ${W/2},${H*d}`;
-      else points = `0,${H} ${W},${H} ${W/2},${H*(1-d)}`;
+      const cy = H / 2 + sh * H, cx = W / 2 + sh * W;
+      let points;
+      if (side === 0)      points = `0,${cy - s*H/2} ${W*d},${cy} 0,${cy + s*H/2}`;
+      else if (side === 1) points = `${W},${cy - s*H/2} ${W*(1-d)},${cy} ${W},${cy + s*H/2}`;
+      else if (side === 2) points = `${cx - s*W/2},0 ${cx + s*W/2},0 ${cx},${H*d}`;
+      else                 points = `${cx - s*W/2},${H} ${cx + s*W/2},${H} ${cx},${H*(1-d)}`;
       return `<polygon points="${points}" fill="${c.color}" opacity="${c.opacity/100}"/>`;
     }
   },
   chevron: {
     label: 'Chevron',
     params: {
-      depth:     { label: 'Depth %',     min: 5,  max: 80, default: 40 },
-      thickness: { label: 'Width %',     min: 5,  max: 80, default: 30 },
+      depth:     { label: 'Depth %',     min: 5,  max: 80,  default: 40 },
+      thickness: { label: 'Thickness %', min: 1,  max: 100, default: 45 },
       direction: { label: 'Dir (0=→ 1=← 2=↓ 3=↑)', min: 0, max: 3, default: 0, step: 1 },
     },
     render(c, p) {
       const W = CANVAS_W, H = CANVAS_H;
       const dir = Math.round(p.direction ?? 0);
+      const t = (p.thickness ?? 45) * _u();
       let points;
-      if (dir === 0) {         // → from left
-        const d = (p.depth ?? 40) / 100 * W, t = (p.thickness ?? 30) / 100 * W;
+      if (dir === 0) {
+        const d = (p.depth ?? 40) / 100 * W;
         points = `0,0 ${d},${H/2} 0,${H} ${t},${H} ${d+t},${H/2} ${t},0`;
-      } else if (dir === 1) {  // ← from right
-        const d = (p.depth ?? 40) / 100 * W, t = (p.thickness ?? 30) / 100 * W;
+      } else if (dir === 1) {
+        const d = (p.depth ?? 40) / 100 * W;
         points = `${W},0 ${W-d},${H/2} ${W},${H} ${W-t},${H} ${W-d-t},${H/2} ${W-t},0`;
-      } else if (dir === 2) {  // ↓ from top
-        const d = (p.depth ?? 40) / 100 * H, t = (p.thickness ?? 30) / 100 * H;
+      } else if (dir === 2) {
+        const d = (p.depth ?? 40) / 100 * H;
         points = `0,0 ${W/2},${d} ${W},0 ${W},${t} ${W/2},${d+t} 0,${t}`;
-      } else {                 // ↑ from bottom
-        const d = (p.depth ?? 40) / 100 * H, t = (p.thickness ?? 30) / 100 * H;
+      } else {
+        const d = (p.depth ?? 40) / 100 * H;
         points = `0,${H} ${W/2},${H-d} ${W},${H} ${W},${H-t} ${W/2},${H-d-t} 0,${H-t}`;
       }
       return `<polygon points="${points}" fill="${c.color}" opacity="${c.opacity/100}"/>`;
@@ -282,72 +422,120 @@ const SHAPES = {
     }
   },
 
-  // Horizontal band — a single full-width stripe at a set vertical position.
-  // Great for adding one stripe on top of a vertical design (e.g. Botswana, Zimbabwe).
   hband: {
     label: 'H Band',
     params: {
-      position:  { label: 'Position %',  min: 0,  max: 90, default: 40 },
-      thickness: { label: 'Thickness %', min: 2,  max: 80, default: 20 },
+      position:  { label: 'Position %',  min: 0, max: 95,  default: 40 },
+      thickness: { label: 'Thickness %', min: 1, max: 100, default: 20, step: 0.5 },
     },
     render(c, p) {
       const y = (p.position ?? 40) / 100 * CANVAS_H;
-      const h = (p.thickness ?? 20) / 100 * CANVAS_H;
+      const h = (p.thickness ?? 20) * _u();
       return `<rect x="0" y="${y}" width="${CANVAS_W}" height="${h}" fill="${c.color}" opacity="${c.opacity/100}"/>`;
     }
   },
-
-  // Vertical band — a single full-height stripe at a set horizontal position.
-  // Great for adding one stripe on top of a horizontal design.
   vband: {
     label: 'V Band',
     params: {
-      position:  { label: 'Position %',  min: 0,  max: 90, default: 40 },
-      thickness: { label: 'Thickness %', min: 2,  max: 80, default: 20 },
+      position:  { label: 'Position %',  min: 0, max: 95,  default: 40 },
+      thickness: { label: 'Thickness %', min: 1, max: 100, default: 20, step: 0.5 },
     },
     render(c, p) {
       const x = (p.position ?? 40) / 100 * CANVAS_W;
-      const w = (p.thickness ?? 20) / 100 * CANVAS_W;
+      const w = (p.thickness ?? 20) * _u();
       return `<rect x="${x}" y="0" width="${w}" height="${CANVAS_H}" fill="${c.color}" opacity="${c.opacity/100}"/>`;
     }
   },
-
-  // Border — a rectangular frame around the edge of the flag.
   border: {
     label: 'Border',
     params: {
-      thickness: { label: 'Thickness %', min: 1, max: 25, default: 6 },
+      thickness: { label: 'Thickness %', min: 1, max: 40, default: 6, step: 0.5 },
+      inset:     { label: 'Inset %',     min: 0, max: 40, default: 0, step: 0.5 },
     },
     render(c, p) {
-      const t = Math.round((p.thickness ?? 6) / 100 * Math.min(CANVAS_W, CANVAS_H));
-      const op = c.opacity / 100;
-      // Four rects forming a hollow frame
+      const u = _u();
+      const t = (p.thickness ?? 6) * u;
+      const i = (p.inset ?? 0) * u;
+      const W = CANVAS_W, H = CANVAS_H, op = c.opacity / 100;
       return `
-        <rect x="0" y="0" width="${CANVAS_W}" height="${t}" fill="${c.color}" opacity="${op}"/>
-        <rect x="0" y="${CANVAS_H - t}" width="${CANVAS_W}" height="${t}" fill="${c.color}" opacity="${op}"/>
-        <rect x="0" y="${t}" width="${t}" height="${CANVAS_H - t * 2}" fill="${c.color}" opacity="${op}"/>
-        <rect x="${CANVAS_W - t}" y="${t}" width="${t}" height="${CANVAS_H - t * 2}" fill="${c.color}" opacity="${op}"/>`;
+        <rect x="${i}" y="${i}" width="${W - 2*i}" height="${t}" fill="${c.color}" opacity="${op}"/>
+        <rect x="${i}" y="${H - i - t}" width="${W - 2*i}" height="${t}" fill="${c.color}" opacity="${op}"/>
+        <rect x="${i}" y="${i + t}" width="${t}" height="${H - 2*i - 2*t}" fill="${c.color}" opacity="${op}"/>
+        <rect x="${W - i - t}" y="${i + t}" width="${t}" height="${H - 2*i - 2*t}" fill="${c.color}" opacity="${op}"/>`;
+    }
+  },
+  box: {
+    label: 'Box',
+    params: {
+      width:   { label: 'Width %',     min: 2, max: 100, default: 50 },
+      height:  { label: 'Height %',    min: 2, max: 100, default: 50 },
+      offsetX: { label: 'Position X',  min: -50, max: 50, default: 0 },
+      offsetY: { label: 'Position Y',  min: -50, max: 50, default: 0 },
+      radius:  { label: 'Corner radius %', min: 0, max: 50, default: 0 },
+    },
+    render(c, p) {
+      const W = CANVAS_W, H = CANVAS_H;
+      const w = (p.width ?? 50) / 100 * W, h = (p.height ?? 50) / 100 * H;
+      const x = W / 2 + (p.offsetX ?? 0) / 100 * W - w / 2;
+      const y = H / 2 + (p.offsetY ?? 0) / 100 * H - h / 2;
+      const r = Math.min((p.radius ?? 0) * _u(), w / 2, h / 2);
+      return `<rect x="${_f(x)}" y="${_f(y)}" width="${_f(w)}" height="${_f(h)}" rx="${_f(r)}" fill="${c.color}" opacity="${c.opacity/100}"/>`;
+    }
+  },
+  polygon: {
+    label: 'Polygon',
+    params: {
+      x1: { label: 'Point 1 X %', min: -20, max: 120, default: 20 }, y1: { label: 'Point 1 Y %', min: -20, max: 120, default: 20 },
+      x2: { label: 'Point 2 X %', min: -20, max: 120, default: 80 }, y2: { label: 'Point 2 Y %', min: -20, max: 120, default: 20 },
+      x3: { label: 'Point 3 X %', min: -20, max: 120, default: 80 }, y3: { label: 'Point 3 Y %', min: -20, max: 120, default: 80 },
+      x4: { label: 'Point 4 X % (same as 3 = triangle)', min: -20, max: 120, default: 20 },
+      y4: { label: 'Point 4 Y %', min: -20, max: 120, default: 80 },
+    },
+    render(c, p) {
+      const W = CANVAS_W, H = CANVAS_H, g = (k, d) => p[k] ?? d;
+      const pts = [[g('x1',20), g('y1',20)], [g('x2',80), g('y2',20)], [g('x3',80), g('y3',80)], [g('x4',20), g('y4',80)]]
+        .map(([x, y]) => `${_f(x / 100 * W)},${_f(y / 100 * H)}`).join(' ');
+      return `<polygon points="${pts}" fill="${c.color}" opacity="${c.opacity/100}"/>`;
+    }
+  },
+  // Ring, disc, half ring, rainbow arc — one shape, set sweep to 360 for a full ring.
+  arc: {
+    label: 'Ring / Arc',
+    params: {
+      radius:    { label: 'Radius %',    min: 2, max: 100, default: 30 },
+      thickness: { label: 'Thickness %', min: 0.5, max: 100, default: 6, step: 0.5 },
+      start:     { label: 'Start angle °', min: 0, max: 359, default: 0 },
+      sweep:     { label: 'Sweep °',     min: 5, max: 360, default: 360 },
+      offsetX:   { label: 'Position X',  min: -50, max: 50, default: 0 },
+      offsetY:   { label: 'Position Y',  min: -50, max: 50, default: 0 },
+    },
+    render(c, p) {
+      const W = CANVAS_W, H = CANVAS_H, u = _u();
+      const R = (p.radius ?? 30) * u;
+      const r = Math.max(0, R - (p.thickness ?? 6) * u);
+      const cx = W / 2 + (p.offsetX ?? 0) / 100 * W;
+      const cy = H / 2 + (p.offsetY ?? 0) / 100 * H;
+      const d = _annulusPath(cx, cy, R, r, p.start ?? 0, p.sweep ?? 360);
+      return `<path d="${d}" fill="${c.color}" fill-rule="evenodd" opacity="${c.opacity/100}"/>`;
     }
   },
 
-  // Wavy horizontal band
   wavyh: {
     label: 'Wavy Band',
     params: {
-      position:  { label: 'Position %',  min: 0,  max: 85, default: 40 },
-      thickness: { label: 'Thickness %', min: 3,  max: 40, default: 15 },
-      waves:     { label: 'Waves',       min: 2,  max: 12, default: 5, step: 1 },
+      position:  { label: 'Position %',  min: 0, max: 95, default: 40 },
+      thickness: { label: 'Thickness %', min: 1, max: 60, default: 15, step: 0.5 },
+      waves:     { label: 'Waves',       min: 2, max: 12, default: 5, step: 1 },
     },
     render(c, p) {
       const cy  = (p.position  ?? 40) / 100 * CANVAS_H;
-      const t   = (p.thickness ?? 15) / 100 * CANVAS_H;
+      const t   = (p.thickness ?? 15) * _u();
       const n   = Math.max(2, Math.round(p.waves ?? 5));
-      const step = CANVAS_W / (n * 2); // each half-wave is one segment
+      const step = CANVAS_W / (n * 2);
       const amp  = t * 0.55;
-      // True sine-wave: alternate control points above/below the centre line
       let top = `M 0,${cy}`;
       for (let i = 0; i < n * 2; i++) {
-        const dir = i % 2 === 0 ? -1 : 1; // alternate up/down
+        const dir = i % 2 === 0 ? -1 : 1;
         const xm = (i + 0.5) * step;
         const xe = (i + 1)   * step;
         top += ` Q ${xm},${cy + dir * amp} ${xe},${cy}`;
@@ -362,18 +550,16 @@ const SHAPES = {
       return `<path d="${top} ${bot} Z" fill="${c.color}" opacity="${c.opacity/100}"/>`;
     }
   },
-
-  // Zigzag horizontal band
   zigzagh: {
     label: 'Zigzag Band',
     params: {
-      position:  { label: 'Position %',  min: 0,  max: 85, default: 40 },
-      thickness: { label: 'Thickness %', min: 3,  max: 40, default: 15 },
-      teeth:     { label: 'Teeth',       min: 2,  max: 16, default: 6, step: 1 },
+      position:  { label: 'Position %',  min: 0, max: 95, default: 40 },
+      thickness: { label: 'Thickness %', min: 1, max: 60, default: 15, step: 0.5 },
+      teeth:     { label: 'Teeth',       min: 2, max: 16, default: 6, step: 1 },
     },
     render(c, p) {
       const cy  = (p.position  ?? 40) / 100 * CANVAS_H;
-      const t   = (p.thickness ?? 15) / 100 * CANVAS_H;
+      const t   = (p.thickness ?? 15) * _u();
       const n   = Math.max(2, Math.round(p.teeth ?? 6));
       const step = CANVAS_W / n;
       const amp  = t * 0.45;
@@ -386,6 +572,34 @@ const SHAPES = {
         pts += ` ${(i + 0.5) * step},${cy + t + amp} ${i * step},${cy + t}`;
       }
       return `<polygon points="${pts}" fill="${c.color}" opacity="${c.opacity/100}"/>`;
+    }
+  },
+  // Band edged with semicircular scallops (horizontal or vertical).
+  scallop: {
+    label: 'Scallop Band',
+    params: {
+      position:  { label: 'Position %',  min: 0, max: 95, default: 40 },
+      thickness: { label: 'Thickness %', min: 1, max: 80, default: 14, step: 0.5 },
+      count:     { label: 'Scallops',    min: 2, max: 40, default: 10, step: 1 },
+      edge:      { label: 'Edge (0=lower 1=upper 2=both)', min: 0, max: 2, default: 0, step: 1 },
+      vertical:  { label: 'Vertical (0/1)', min: 0, max: 1, default: 0, step: 1 },
+    },
+    render(c, p) {
+      const W = CANVAS_W, H = CANVAS_H;
+      const vert = Math.round(p.vertical ?? 0) === 1;
+      const L = vert ? H : W;
+      const y = (p.position ?? 40) / 100 * (vert ? W : H);
+      const t = (p.thickness ?? 14) * _u();
+      const n = Math.max(2, Math.round(p.count ?? 10));
+      const edge = Math.round(p.edge ?? 0);
+      const upper = edge === 1 || edge === 2, lower = edge === 0 || edge === 2;
+      let d = `M 0,${_f(y)}`;
+      d += upper ? _scallopRow(0, L, y, n, true) : ` L ${_f(L)},${_f(y)}`;
+      d += ` L ${_f(L)},${_f(y + t)}`;
+      d += lower ? _scallopRow(0, L, y + t, n, false) : ` L 0,${_f(y + t)}`;
+      d += ' Z';
+      const path = `<path d="${d}" fill="${c.color}" opacity="${c.opacity/100}"/>`;
+      return vert ? `<g transform="matrix(0 1 1 0 0 0)">${path}</g>` : path;
     }
   },
 
@@ -407,7 +621,6 @@ const SHAPES = {
       return `<polygon points="${pts}" fill="${c.color}" opacity="${c.opacity/100}"/>`;
     }
   },
-
   crescent: {
     label: 'Crescent',
     params: {
@@ -432,16 +645,15 @@ const SHAPES = {
       return `<defs><mask id="${mid}"><circle cx="${cx}" cy="${cy}" r="${R}" fill="white"/><circle cx="${ix.toFixed(2)}" cy="${iy.toFixed(2)}" r="${innerR.toFixed(2)}" fill="black"/></mask></defs><circle cx="${cx}" cy="${cy}" r="${R.toFixed(2)}" fill="${c.color}" opacity="${c.opacity/100}" mask="url(#${mid})"/>`;
     }
   },
-
   sash: {
     label: 'Sash',
     params: {
-      thickness: { label: 'Width %',      min: 3,  max: 60, default: 20 },
-      direction: { label: 'Dir (0=↘ 1=↗)', min: 0,  max: 1,  default: 0, step: 1 },
+      thickness: { label: 'Thickness %',   min: 1, max: 60, default: 20, step: 0.5 },
+      direction: { label: 'Dir (0=↘ 1=↗)', min: 0, max: 1,  default: 0, step: 1 },
     },
     render(c, p) {
       const W = CANVAS_W, H = CANVAS_H;
-      const t   = (p.thickness ?? 20) / 100 * Math.min(W, H);
+      const t   = (p.thickness ?? 20) * _u();
       const dir = Math.round(p.direction ?? 0);
       const diag = Math.sqrt(W * W + H * H);
       const angleDeg = Math.atan2(H, W) * 180 / Math.PI * (dir === 0 ? 1 : -1);
@@ -451,20 +663,18 @@ const SHAPES = {
                 fill="${c.color}" opacity="${c.opacity / 100}"/>`;
     }
   },
-
   dstripes: {
     label: 'Diag Stripes',
     params: {
-      angle:   { label: 'Angle °',     min: -89, max: 89, default: 45 },
-      band:    { label: 'Band width %', min: 2,   max: 45, default: 12 },
-      spacing: { label: 'Spacing %',   min: 5,   max: 60, default: 25 },
+      angle:   { label: 'Angle °',      min: -89, max: 89, default: 45 },
+      band:    { label: 'Thickness %',  min: 1, max: 60,  default: 18, step: 0.5 },
+      spacing: { label: 'Spacing %',    min: 4, max: 100, default: 37.5, step: 0.5 },
     },
     render(c, p) {
-      const W = CANVAS_W, H = CANVAS_H;
+      const W = CANVAS_W, H = CANVAS_H, u = _u();
       const angle   = p.angle ?? 45;
-      const ref     = Math.max(W, H);
-      const bandW   = (p.band    ?? 12) / 100 * ref;
-      const spacing = (p.spacing ?? 25) / 100 * ref;
+      const bandW   = (p.band    ?? 18)   * u;
+      const spacing = Math.max(bandW + 1, (p.spacing ?? 37.5) * u);
       const pid = `ds_${c.id || 'x'}_${angle}`;
       return `<defs>
         <pattern id="${pid}" patternUnits="userSpaceOnUse" width="${spacing.toFixed(2)}" height="${spacing.toFixed(2)}"
@@ -475,7 +685,6 @@ const SHAPES = {
       <rect x="0" y="0" width="${W}" height="${H}" fill="url(#${pid})" opacity="${c.opacity / 100}"/>`;
     }
   },
-
   star: {
     label: 'Star',
     params: {
@@ -508,6 +717,7 @@ const SHAPES = {
 // emblems: array of Emblem objects (rendered by emblem layer separately)
 
 function renderFlag(svgEl, design, selectedEmblemId = null, multiSelectIds = null) {
+  migrateDesign(design);
   // Determine active flag shape
   const shapeId = design.flagShape || 'rect32';
   const shape = FLAG_SHAPES[shapeId] || FLAG_SHAPES.rect32;
@@ -599,13 +809,80 @@ function renderLayer(layer) {
   if (layer.type === 'zstripes')  return renderWaveStripes(layer, true);
   if (layer.type === 'vwstripes') return renderVWaveStripes(layer, false);
   if (layer.type === 'vzstripes') return renderVWaveStripes(layer, true);
+  if (layer.type === 'sstripes')  return renderWaveStripes(layer, 'scallop');
+  if (layer.type === 'vsstripes') return renderVWaveStripes(layer, 'scallop');
+  if (layer.type === 'rays')      return renderRays(layer);
   if (layer.type === 'overlay')   return renderOverlay(layer);
   return '';
 }
 
+// ---- Radiating bands (sunbursts, fans) ----
+// Bands share `sweep` degrees by weight, repeated `repeat` times around the origin.
+function _raysOrigin(params) {
+  const W = CANVAS_W, H = CANVAS_H;
+  switch (Math.round(params.origin ?? 0)) {
+    case 1: return [0, 0];
+    case 2: return [W, 0];
+    case 3: return [0, H];
+    case 4: return [W, H];
+    case 5: return [(params.originX ?? 50) / 100 * W, (params.originY ?? 50) / 100 * H];
+    default: return [W / 2, H / 2];
+  }
+}
+
+function renderRays(layer) {
+  const bands = layer.bands || [];
+  if (!bands.length) return '';
+  const p = layer.params || {};
+  const [cx, cy] = _raysOrigin(p);
+  const start  = p.start ?? 0;
+  const sweep  = Math.min(360, Math.max(1, p.sweep ?? 360));
+  const repeat = Math.max(1, Math.round(p.repeat ?? 1));
+  const gap    = Math.max(0, p.gap ?? 0);
+  const total  = bands.reduce((s, b) => s + (b.weight || 1), 0);
+  const reach  = Math.hypot(CANVAS_W, CANVAS_H) * 1.6;
+  const cycle  = sweep / repeat;
+  let out = '';
+  for (let r = 0; r < repeat; r++) {
+    let a = start + r * cycle;
+    bands.forEach(band => {
+      const span = cycle * (band.weight || 1) / total;
+      const a0 = a + gap / 2, a1 = a + span - gap / 2;
+      if (a1 > a0) {
+        out += `<polygon points="${_wedgePoints(cx, cy, a0, a1, reach)}" fill="${band.color}" opacity="${(band.opacity ?? 100) / 100}"/>`;
+      }
+      a += span;
+    });
+  }
+  return out;
+}
+
 // Returns path segments (Q or L) for a wave/zigzag boundary line.
 // forward=true: left→right; forward=false: right→left
+function _scallopSegH(pos, W, H, n, amp, forward) {
+  const cy = pos * H, step = W / n;
+  let s = '';
+  if (forward) {
+    for (let i = 0; i < n; i++) s += ` A ${(step / 2).toFixed(2)},${amp.toFixed(2)} 0 0,0 ${((i + 1) * step).toFixed(2)},${cy.toFixed(2)}`;
+  } else {
+    for (let i = n - 1; i >= 0; i--) s += ` A ${(step / 2).toFixed(2)},${amp.toFixed(2)} 0 0,1 ${(i * step).toFixed(2)},${cy.toFixed(2)}`;
+  }
+  return s;
+}
+
+function _scallopSegV(pos, W, H, n, amp, forward) {
+  const cx = pos * W, step = H / n;
+  let s = '';
+  if (forward) {
+    for (let i = 0; i < n; i++) s += ` A ${amp.toFixed(2)},${(step / 2).toFixed(2)} 0 0,1 ${cx.toFixed(2)},${((i + 1) * step).toFixed(2)}`;
+  } else {
+    for (let i = n - 1; i >= 0; i--) s += ` A ${amp.toFixed(2)},${(step / 2).toFixed(2)} 0 0,0 ${cx.toFixed(2)},${(i * step).toFixed(2)}`;
+  }
+  return s;
+}
+
 function _waveSeg(pos, W, H, n, amp, zigzag, forward) {
+  if (zigzag === 'scallop') return _scallopSegH(pos, W, H, n * 2, amp, forward);
   const cy = pos * H;
   const step = W / (n * 2);
   let s = '';
@@ -662,6 +939,7 @@ function renderWaveStripes(layer, zigzag) {
 
 // Vertical wave/zigzag boundary: top→bottom (forward=true) or bottom→top (false)
 function _waveSegV(pos, W, H, n, amp, zigzag, forward) {
+  if (zigzag === 'scallop') return _scallopSegV(pos, W, H, n * 2, amp, forward);
   const cx = pos * W;
   const step = H / (n * 2);
   let s = '';
@@ -1155,6 +1433,7 @@ function _applyHeraldicColourMap(svgStr, colourMap) {
 // Returns an SVG element (60x40) for use in layer cards / saved designs
 
 function makeThumbnail(des) {
+  migrateDesign(des);
   const shapeId = des.flagShape || 'rect32';
   const shape = FLAG_SHAPES[shapeId] || FLAG_SHAPES.rect32;
   // renderLayer() uses global CANVAS_W/H — save and override so overlays

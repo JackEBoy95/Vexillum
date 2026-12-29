@@ -170,6 +170,26 @@
         </svg>
         V Zigzag
       </button>
+      <button class="add-btn" id="btn-add-sstripes" title="Add scalloped stripe layer">
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor">
+          <path d="M0,0 H14 V3 A1.75,1.75 0 0,1 10.5,3 A1.75,1.75 0 0,1 7,3 A1.75,1.75 0 0,1 3.5,3 A1.75,1.75 0 0,1 0,3 Z"/>
+          <path d="M0,6 H14 V9 A1.75,1.75 0 0,1 10.5,9 A1.75,1.75 0 0,1 7,9 A1.75,1.75 0 0,1 3.5,9 A1.75,1.75 0 0,1 0,9 Z"/>
+        </svg>
+        Scallop
+      </button>
+      <button class="add-btn" id="btn-add-vsstripes" title="Add vertical scalloped stripe layer">
+        <svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor">
+          <path d="M0,0 V14 H3 A1.75,1.75 0 0,0 3,10.5 A1.75,1.75 0 0,0 3,7 A1.75,1.75 0 0,0 3,3.5 A1.75,1.75 0 0,0 3,0 Z"/>
+          <path d="M6,0 V14 H9 A1.75,1.75 0 0,0 9,10.5 A1.75,1.75 0 0,0 9,7 A1.75,1.75 0 0,0 9,3.5 A1.75,1.75 0 0,0 9,0 Z"/>
+        </svg>
+        V Scallop
+      </button>
+      <button class="add-btn" id="btn-add-rays" title="Add radiating stripes (sunburst / fan) layer">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+          <polygon points="7,7 7,0 11,1"/><polygon points="7,7 13,3 14,7"/><polygon points="7,7 14,9 12,13"/><polygon points="7,7 8,14 4,13"/><polygon points="7,7 1,11 0,7"/><polygon points="7,7 0,5 2,1"/>
+        </svg>
+        Rays
+      </button>
       <button class="add-btn" id="btn-add-overlay" title="Add overlay shape layer">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
           <rect x="5" y="0" width="4" height="14"/><rect x="0" y="5" width="14" height="4"/>
@@ -186,6 +206,12 @@
           <rect x="0.6" y="0.6" width="12.8" height="12.8"/>
         </svg>
         Grid
+      </button>
+      <button class="tool-btn" id="btn-toggle-free" title="Free placement: turn off snapping so symbols move exactly where you drag them">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M7,1 V13 M1,7 H13"/><path d="M7,1 L5.2,2.8 M7,1 L8.8,2.8 M7,13 L5.2,11.2 M7,13 L8.8,11.2 M1,7 L2.8,5.2 M1,7 L2.8,8.8 M13,7 L11.2,5.2 M13,7 L11.2,8.8"/>
+        </svg>
+        Free placement
       </button>
     </div>
 
@@ -213,6 +239,13 @@
           <span class="ec-lbl" title="Size">⤢</span>
           <input id="ec-size" type="range" min="5" max="80" step="1" value="20" title="Size">
           <input id="ec-size-val" type="number" class="ec-val ec-num-input" value="20" min="5" max="80" title="Size %">
+        </div>
+        <div class="ec-sep"></div>
+        <div class="ec-group" id="ec-pos-group">
+          <span class="ec-lbl" title="Horizontal position (% from left)">X</span>
+          <input id="ec-pos-x" type="number" class="ec-val ec-num-input ec-pos-input" value="50" min="0" max="100" step="0.1" title="Horizontal position, % from left edge">
+          <span class="ec-lbl" style="margin-left:3px;" title="Vertical position (% from top)">Y</span>
+          <input id="ec-pos-y" type="number" class="ec-val ec-num-input ec-pos-input" value="50" min="0" max="100" step="0.1" title="Vertical position, % from top edge">
         </div>
         <div class="ec-sep"></div>
         <div class="ec-group">
@@ -392,6 +425,15 @@
     <p style="font-size:11px;color:var(--text-dim);margin-top:4px;">
       Free tier: up to 3 saved designs stored in your browser.
     </p>
+    <div class="template-file-box">
+      <h3>Template file</h3>
+      <p>Download this flag as a file containing every setting and any artwork you uploaded. Open it later, on any device, to restore it exactly. No account needed.</p>
+      <div class="template-file-actions">
+        <button id="btn-template-download" class="tool-btn" type="button">Download template file</button>
+        <button id="btn-template-upload" class="tool-btn" type="button">Open template file</button>
+        <input type="file" id="template-file-input" accept=".json,.qflag,application/json" hidden>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -633,6 +675,10 @@
   <a href="flags/index.html" class="hm-item">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
     Flags
+  </a>
+  <a href="templates/index.html" class="hm-item">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="5" rx="1"/><rect x="13" y="3" width="8" height="9" rx="1"/><rect x="3" y="11" width="8" height="10" rx="1"/><rect x="13" y="15" width="8" height="6" rx="1"/></svg>
+    Templates Library
   </a>
   <div class="hm-sep"></div>
   <button class="hm-item" data-target="btn-dark-mode">
@@ -1091,12 +1137,13 @@
 <!-- ============================================================
      SCRIPTS
      ============================================================ -->
-<script src="js/icon-data.js?v=6"></script>
-<script src="js/icons.js?v=6"></script>
-<script src="js/heraldic-icons.js?v=6"></script>
-<script src="js/palettes.js?v=6"></script>
-<script src="js/renderer.js?v=9"></script>
-<script src="js/app.js?v=9"></script>
+<script src="js/icon-data.js?v=8"></script>
+<script src="js/icons.js?v=8"></script>
+<script src="js/heraldic-icons.js?v=8"></script>
+<script src="js/palettes.js?v=7"></script>
+<script src="js/renderer.js?v=10"></script>
+<script src="js/app.js?v=12"></script>
+<script src="js/dev-publish.js?v=1"></script>
 
 <div id="site-credit">Icons by <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (CC BY 3.0)</div>
 
