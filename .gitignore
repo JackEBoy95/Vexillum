@@ -1,1 +1,4 @@
 .DS_Store
+
+# Developer-only publishing tool (never deployed)
+js/dev-publish.js

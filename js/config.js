@@ -6,3 +6,12 @@ const BUYMEACOFFEE_URL = '';
   const a = document.getElementById('bmc-link');
   if (a && BUYMEACOFFEE_URL) { a.href = BUYMEACOFFEE_URL; a.hidden = false; }
 })();
+
+// Developer tools are never shipped: they only load when the site is served from your own machine.
+(function () {
+  if (!['localhost', '127.0.0.1'].includes(location.hostname)) return;
+  const s = document.createElement('script');
+  s.src = 'js/dev-publish.js';
+  s.onerror = () => {}; // file is gitignored, absent on other machines
+  document.body.appendChild(s);
+})();
