@@ -10,6 +10,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const CONTENT = path.join(__dirname, 'content');
 const SITE = 'https://quickflags.app';
+const BUYMEACOFFEE_URL = ''; // same value as js/config.js; shows a coffee link on template pages when set
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const b64 = o => Buffer.from(JSON.stringify(o), 'utf8').toString('base64');
@@ -86,9 +87,9 @@ function shell({ title, description, canonical, body, jsonld }) {
   <a href="../index.html" class="logo">Quick Flags</a>
   <a href="../inspire.html" class="nav-link">Inspire</a>
   <a href="../learn.html" class="nav-link">Learn</a>
-  <a href="../flags/index.html" class="nav-link">Flags</a>
   <a href="index.html" class="nav-link active">Templates</a>
   <span class="nav-spacer"></span>
+  ${BUYMEACOFFEE_URL ? `<a href="${BUYMEACOFFEE_URL}" class="nav-link" target="_blank" rel="noopener">☕ Buy me a coffee</a>` : ''}
   <a href="../index.html" class="nav-cta">Design a Flag →</a>
 </nav>
 <main class="page-wrap">

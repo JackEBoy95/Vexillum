@@ -1,0 +1,4 @@
+# Real-world flag pages were retired; send old URLs to the editor
+/flags /  301
+/flags/ /  301
+/flags/* /  301
