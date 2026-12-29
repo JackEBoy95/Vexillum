@@ -219,6 +219,7 @@ function buildEmblemRow(emblem) {
   // Mini preview
   const preview = document.createElement('div');
   preview.className = 'emblem-row-preview';
+  if (emblem.heraldCat === 'armoria') preview.style.filter = 'brightness(0)'; // white artwork: show as silhouette
 
   // Group: show stacked-square icon
   if (emblem.type === 'group') {

@@ -1274,10 +1274,10 @@ function renderEmblemEl(svgEl, emblem, selected, multiSelected) {
       icon.innerHTML = emblem.heraldic ? inner.innerHTML : _stripFills(inner.innerHTML);
       if (emblem.heraldic && emblem.tintColor) {
         const tc = /^#[0-9a-fA-F]{6}$/.test(emblem.tintColor) ? emblem.tintColor : '#c8960c';
-        const m = _tintFilterMatrix(tc, emblem.tintDetail);
+        const prims = _tintFilterPrimitives(tc, emblem.tintDetail);
         const fid = `ht${emblem.id.replace(/-/g,'')}`;
         const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
-        defs.innerHTML = `<filter id="${fid}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${m}"/></filter>`;
+        defs.innerHTML = `<filter id="${fid}" color-interpolation-filters="sRGB">${prims}</filter>`;
         icon.insertBefore(defs, icon.firstChild);
         icon.setAttribute('filter', `url(#${fid})`);
       } else if (!emblem.heraldic) {
@@ -1346,13 +1346,16 @@ function _stripFills(markup) {
     .replace(/\sfill-opacity="[^"]*"/gi, '');
 }
 
-// Heraldic charges are multi-coloured artwork. Default tint = flat exact colour (alpha kept);
-// "keep detail" (the default) maps luminance onto the tint with extra gain so light areas reach the full colour.
-function _tintFilterMatrix(hex, detail) {
+// Heraldic charges are multi-coloured artwork. "Keep detail" (the default) turns it to greyscale, lifts
+// light areas to full white, then multiplies by the tint, so those areas are exactly the chosen colour.
+// The lift must happen BEFORE the tint, otherwise channels clip and the hue shifts (gold -> yellow).
+// Unticked = one flat exact colour (alpha kept).
+function _tintFilterPrimitives(hex, detail) {
   const r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
-  if (detail === false) return `0 0 0 0 ${r}  0 0 0 0 ${g}  0 0 0 0 ${b}  0 0 0 1 0`;
-  const k = 1.5;
-  return `${.299*r*k} ${.587*r*k} ${.114*r*k} 0 0  ${.299*g*k} ${.587*g*k} ${.114*g*k} 0 0  ${.299*b*k} ${.587*b*k} ${.114*b*k} 0 0  0 0 0 1 0`;
+  const m = v => `<feColorMatrix type="matrix" values="${v}"/>`;
+  if (detail === false) return m(`0 0 0 0 ${r}  0 0 0 0 ${g}  0 0 0 0 ${b}  0 0 0 1 0`);
+  const k = 1.5, gray = `${.299*k} ${.587*k} ${.114*k} 0 0`;
+  return m(`${gray}  ${gray}  ${gray}  0 0 0 1 0`) + m(`${r} 0 0 0 0  0 ${g} 0 0 0  0 0 ${b} 0 0  0 0 0 1 0`);
 }
 
 // ---- Render a single emblem as a group child (no data-emblem-id, no handles) ----
@@ -1409,10 +1412,10 @@ function _renderGroupChild(parentG, child) {
         icon.innerHTML = child.heraldic ? inner.innerHTML : _stripFills(inner.innerHTML);
         if (child.heraldic && child.tintColor) {
           const tc = /^#[0-9a-fA-F]{6}$/.test(child.tintColor) ? child.tintColor : '#c8960c';
-          const m = _tintFilterMatrix(tc, child.tintDetail);
+          const prims = _tintFilterPrimitives(tc, child.tintDetail);
           const fid = `ht${child.id.replace(/-/g,'')}`;
           const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
-          defs.innerHTML = `<filter id="${fid}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${m}"/></filter>`;
+          defs.innerHTML = `<filter id="${fid}" color-interpolation-filters="sRGB">${prims}</filter>`;
           icon.insertBefore(defs, icon.firstChild);
           icon.setAttribute('filter', `url(#${fid})`);
         } else if (!child.heraldic) {
