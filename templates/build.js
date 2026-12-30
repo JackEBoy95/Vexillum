@@ -10,7 +10,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const CONTENT = path.join(__dirname, 'content');
 const SITE = 'https://quickflags.app';
-const BUYMEACOFFEE_URL = ''; // same value as js/config.js; shows a coffee link on template pages when set
+const BUYMEACOFFEE_URL = 'https://buymeacoffee.com/quickflags'; // same value as js/config.js; shows a coffee link on template pages when set
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const b64 = o => Buffer.from(JSON.stringify(o), 'utf8').toString('base64');
