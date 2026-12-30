@@ -2763,3 +2763,18 @@ input.ec-num-input.ec-pos-input { width: 46px; }
 .template-file-box h3 { margin: 0 0 4px; font-size: 13px; }
 .template-file-box p { margin: 0 0 8px; font-size: 11px; color: var(--text-dim); line-height: 1.45; }
 .template-file-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---- Header fits smaller desktops: icon-only buttons (names show on hover via title) ---- */
+@media (min-width: 769px) and (max-width: 1699px) {
+  #header .header-btn:not(.mobile-menu-btn):not(.primary) { font-size: 0; gap: 0; padding-left: 9px; padding-right: 9px; }
+  #header #logo { white-space: nowrap; flex-shrink: 0; }
+  #header #design-name { min-width: 0; flex: 0 1 160px; }
+}
+@media (min-width: 769px) and (max-width: 1100px) {
+  #header .header-nav-link { padding-left: 5px; padding-right: 5px; font-size: 12px; }
+  #header { gap: 4px; }
+  #header .header-tier-badge, #header .nav-sep { display: none; }
+}
+@media (min-width: 769px) and (max-width: 899px) {
+  #header .header-nav-link:not(#bmc-header) { display: none; } /* still reachable below the editor / by widening */
+}
