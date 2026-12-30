@@ -1125,6 +1125,24 @@ function _clipRegionPath(region, W, H) {
 
 function renderEmblemEl(svgEl, emblem, selected, multiSelected) {
   if (emblem.hidden) return;
+  const copies = typeof repeatPositions === 'function' && emblem.type !== 'group' ? repeatPositions(emblem) : null;
+  if (copies) {
+    copies.forEach(([x, y]) => renderEmblemEl(svgEl, { ...emblem, x, y, repeat: null }, false, false));
+    if (selected || multiSelected) {
+      // one outline around the whole grid (resize with the size slider)
+      const halfW = emblem.size / 200 * CANVAS_W * (emblem.scaleX || 1), halfH = emblem.size / 200 * CANVAS_W * (emblem.scaleY || 1);
+      const xs = copies.map(c => c[0] / 100 * CANVAS_W), ys = copies.map(c => c[1] / 100 * CANVAS_H);
+      const box = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      box.setAttribute('x', Math.min(...xs) - halfW); box.setAttribute('y', Math.min(...ys) - halfH);
+      box.setAttribute('width', Math.max(...xs) - Math.min(...xs) + halfW * 2);
+      box.setAttribute('height', Math.max(...ys) - Math.min(...ys) + halfH * 2);
+      box.setAttribute('fill', 'none'); box.setAttribute('stroke', '#2563EB');
+      box.setAttribute('stroke-width', '1.5'); box.setAttribute('stroke-dasharray', '5 3');
+      box.classList.add('render-emblem'); box.style.pointerEvents = 'none';
+      svgEl.appendChild(box);
+    }
+    return;
+  }
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   g.classList.add('render-emblem');
   g.dataset.emblemId = emblem.id;
@@ -1228,7 +1246,7 @@ function renderEmblemEl(svgEl, emblem, selected, multiSelected) {
 
   // Text emblem — render as SVG text
   if (emblem.type === 'text') {
-    _renderTextContent(g, emblem, sz);
+    _renderTextContent(g, emblem, sz, svgEl);
     const estW = Math.max(w, (emblem.text || '').length * sz * 0.55);
     const estH = h;
     const hitbox = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
@@ -1384,7 +1402,7 @@ function _renderGroupChild(parentG, child) {
       cg.appendChild(icon);
     }
   } else if (child.type === 'text') {
-    _renderTextContent(cg, child, sz);
+    _renderTextContent(cg, child, sz, svgEl);
   } else {
     if (child.bg && child.bg !== 'transparent') {
       const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
@@ -1555,7 +1573,7 @@ function makeThumbnail(des) {
 }
 
 // ---- Text emblem rendering ----
-function _renderTextContent(g, emblem, sz) {
+function _renderTextContent(g, emblem, sz, root) {
   const fontSize = Math.max(8, sz * 0.7);
   const font     = emblem.fontFamily || 'Bebas Neue';
   const fill     = emblem.fg || '#ffffff';
@@ -1587,7 +1605,7 @@ function _renderTextContent(g, emblem, sz) {
     const pathId = `tp_${emblem.id.replace(/[^a-zA-Z0-9]/g, '_')}`;
 
     // Ensure defs exist on the SVG
-    const svgEl = g.ownerSVGElement;
+    const svgEl = root || g.ownerSVGElement; // g is not attached yet when this runs
     let defs = svgEl?.querySelector('defs');
     if (!defs && svgEl) {
       defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');

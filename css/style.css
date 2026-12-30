@@ -2780,3 +2780,13 @@ input.ec-num-input.ec-pos-input { width: 46px; }
 }
 #bmc-header { white-space: nowrap; flex-shrink: 0; }
 @media (max-width: 1099px) { #bmc-header .bmc-text { display: none; } } /* cup only when space is tight */
+
+/* ---- Repeat-in-a-grid panel ---- */
+.repeat-panel { position: fixed; right: 16px; bottom: 52px; z-index: 210; width: 220px; display: flex; flex-direction: column; gap: 6px;
+  padding: 10px 12px; background: var(--panel-bg); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-lg); font-size: 12px; }
+.repeat-panel[hidden] { display: none; }
+.repeat-panel label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.repeat-panel input[type="number"] { width: 72px; padding: 3px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel-bg); color: var(--text); }
+.repeat-panel .repeat-check { justify-content: flex-start; }
+.repeat-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 768px) { .repeat-panel { right: 8px; left: 8px; width: auto; bottom: 116px; } }

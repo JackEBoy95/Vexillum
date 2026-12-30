@@ -37,7 +37,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4069101395475946" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -317,14 +317,25 @@
           </select>
           <span class="ec-sep"></span>
           <span class="ec-lbl">Arc</span>
-          <input id="ec-text-arc" type="range" min="-100" max="100" step="5" value="0" title="Text arc/bend">
+          <input id="ec-text-arc" type="range" min="-100" max="100" step="0.1" value="0" title="Text arc/bend">
           <span id="ec-arc-val" class="ec-val">0</span>
         </div>
+        <button class="ec-flip-btn" id="ec-repeat" title="Repeat this symbol in a grid" style="font-size:10px;width:auto;padding:0 6px;white-space:nowrap;">▦ Repeat</button>
         <button class="ec-flip-btn" id="ec-group" title="Group selected icons (Ctrl+G)" style="display:none;margin-left:auto;font-size:10px;width:auto;padding:0 5px;">⛶ Group</button>
         <button class="ec-flip-btn" id="ec-ungroup" title="Ungroup" style="display:none;font-size:10px;width:auto;padding:0 5px;">⛶ Ungroup</button>
         <button class="ec-flip-btn" id="ec-duplicate" title="Duplicate emblem (Ctrl+D)" style="margin-left:auto;width:22px;height:22px;">⊕</button>
         <button class="ec-del-btn" id="ec-delete" title="Remove emblem (Del)" style="margin-left:4px;">✕</button>
   </div><!-- /#emblem-controls -->
+
+  <div id="repeat-panel" class="repeat-panel" hidden>
+    <div class="repeat-head"><strong>Repeat in a grid</strong><button type="button" id="rp-close" class="icon-btn" aria-label="Close">×</button></div>
+    <label>Rows <input type="number" id="rp-rows" min="1" max="20" step="1"></label>
+    <label>Columns <input type="number" id="rp-cols" min="1" max="20" step="1"></label>
+    <label>Spacing across % <input type="number" id="rp-dx" min="0" max="100" step="0.1"></label>
+    <label>Spacing down % <input type="number" id="rp-dy" min="0" max="100" step="0.1"></label>
+    <label class="repeat-check"><input type="checkbox" id="rp-stagger"> Offset every other row</label>
+    <button type="button" id="rp-off" class="tool-btn">Remove repeat</button>
+  </div>
 
   <main id="canvas-area">
     <div id="canvas-center">
@@ -1132,8 +1143,9 @@
 <script src="js/icons.js?v=8"></script>
 <script src="js/heraldic-icons.js?v=8"></script>
 <script src="js/palettes.js?v=7"></script>
-<script src="js/renderer.js?v=15"></script>
-<script src="js/app.js?v=17"></script>
+<script src="js/renderer.js?v=17"></script>
+<script src="js/app.js?v=18"></script>
+<script src="js/repeat.js?v=1"></script>
 <script src="js/config.js?v=3"></script>
 
 <div id="site-credit">Icons by <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (CC BY 3.0) · Heraldic charges from <a href="https://drawshield.net" target="_blank" rel="noopener">DrawShield</a> and <a href="https://github.com/Azgaar/Armoria" target="_blank" rel="noopener">Armoria</a></div>

@@ -787,7 +787,7 @@ function buildStripesBody(layer, simple = false) {
   addBtn.className = 'add-band-btn';
   addBtn.innerHTML = `+ Add band`;
   addBtn.addEventListener('click', () => {
-    if (layer.bands.length >= 12) return;
+    if (layer.bands.length >= 20) { showToast('20 stripes is the maximum', ''); return; }
     layer.bands.push({ color: '#ffffff', weight: 1 });
     rebuildBandRows();
     onChange();
@@ -3070,6 +3070,7 @@ function groupEmblems() {
 
   const children = ids.map(id => design.emblems.find(em => em.id === id)).filter(Boolean);
   if (children.length < 2) { showToast('Select 2+ icons to group', ''); return; }
+  if (children.some(c => c.repeat)) { showToast('Remove the repeat before grouping', ''); return; }
 
   // Compute centroid
   const cx = children.reduce((s, c) => s + c.x, 0) / children.length;
