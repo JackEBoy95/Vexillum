@@ -25,20 +25,20 @@
    ]
   }
  ],
- "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"106.66666666666666\" fill=\"#CE1126\" opacity=\"1\"/><rect x=\"0\" y=\"106.66666666666666\" width=\"480\" height=\"106.66666666666666\" fill=\"#FCD116\" opacity=\"1\"/><rect x=\"0\" y=\"213.33333333333331\" width=\"480\" height=\"106.66666666666666\" fill=\"#006B3F\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"siuiukvruddmy9zmdah\" transform=\"translate(240,160) rotate(0) scale(1,1)\"><svg x=\"-57.599999999999994\" y=\"-57.599999999999994\" width=\"115.19999999999999\" height=\"115.19999999999999\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#000000\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-57.599999999999994\" y=\"-57.599999999999994\" width=\"115.19999999999999\" height=\"115.19999999999999\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"106.66666666666666\" fill=\"#CE1126\" opacity=\"1\"/><rect x=\"0\" y=\"106.66666666666666\" width=\"480\" height=\"106.66666666666666\" fill=\"#FCD116\" opacity=\"1\"/><rect x=\"0\" y=\"213.33333333333331\" width=\"480\" height=\"106.66666666666666\" fill=\"#006B3F\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"dwhfhuvusrjmya05jkr\" transform=\"translate(240,160) rotate(0) scale(1,1)\"><svg x=\"-57.599999999999994\" y=\"-57.599999999999994\" width=\"115.19999999999999\" height=\"115.19999999999999\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#000000\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-57.599999999999994\" y=\"-57.599999999999994\" width=\"115.19999999999999\" height=\"115.19999999999999\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
  "template": {
   "format": "quickflags-template",
   "formatVersion": 1,
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "kn0z8xumh4jmy9zmdah",
+   "id": "8vk9hc03zymmya05jkr",
    "ver": 2,
    "name": "Ghana",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "85k9bptnr33my9zmdah",
+     "id": "ap7onhneg2wmya05jkr",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -60,7 +60,7 @@
    ],
    "emblems": [
     {
-     "id": "siuiukvruddmy9zmdah",
+     "id": "dwhfhuvusrjmya05jkr",
      "x": 50,
      "y": 50,
      "rotate": 0,
@@ -83,8 +83,8 @@
    ],
    "flagShape": "rect32",
    "stackOrder": [
-    "85k9bptnr33my9zmdah",
-    "siuiukvruddmy9zmdah"
+    "ap7onhneg2wmya05jkr",
+    "dwhfhuvusrjmya05jkr"
    ]
   },
   "assets": {

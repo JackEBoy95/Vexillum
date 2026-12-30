@@ -35,13 +35,13 @@
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "yp3xv6unypqmy9zmdbc",
+   "id": "ktlkzea9s3qmya05jlh",
    "ver": 2,
    "name": "Seychelles",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "q2h4uylnjjemy9zmdbc",
+     "id": "083ytih1o1p5mya05jlh",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -53,7 +53,7 @@
      ]
     },
     {
-     "id": "ofl14ezcg3my9zmdbc",
+     "id": "1ih24dsn8srmya05jlh",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -72,7 +72,7 @@
      }
     },
     {
-     "id": "j075u7gcodamy9zmdbc",
+     "id": "cgb750y239mya05jlh",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -91,7 +91,7 @@
      }
     },
     {
-     "id": "e9z23wspn9smy9zmdbc",
+     "id": "rajb8wrmf6mya05jlh",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -110,7 +110,7 @@
      }
     },
     {
-     "id": "8vc45tqtjzjmy9zmdbc",
+     "id": "qrj2eyj9o4mya05jlh",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -132,11 +132,11 @@
    "emblems": [],
    "flagShape": "rect21",
    "stackOrder": [
-    "q2h4uylnjjemy9zmdbc",
-    "ofl14ezcg3my9zmdbc",
-    "j075u7gcodamy9zmdbc",
-    "e9z23wspn9smy9zmdbc",
-    "8vc45tqtjzjmy9zmdbc"
+    "083ytih1o1p5mya05jlh",
+    "1ih24dsn8srmya05jlh",
+    "cgb750y239mya05jlh",
+    "rajb8wrmf6mya05jlh",
+    "qrj2eyj9o4mya05jlh"
    ]
   },
   "assets": {

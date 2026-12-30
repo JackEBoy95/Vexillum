@@ -32,13 +32,13 @@
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "yg51j1xg02my9zmdcj",
+   "id": "cukz1j42jamya05jml",
    "ver": 2,
    "name": "Kuwait",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "fm5sut3mmamy9zmdcj",
+     "id": "0ial89zyjsasmya05jml",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -58,7 +58,7 @@
      ]
     },
     {
-     "id": "n4ot9sluf8kmy9zmdcj",
+     "id": "cnpez9etulmya05jml",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -80,8 +80,8 @@
    "emblems": [],
    "flagShape": "rect21",
    "stackOrder": [
-    "fm5sut3mmamy9zmdcj",
-    "n4ot9sluf8kmy9zmdcj"
+    "0ial89zyjsasmya05jml",
+    "cnpez9etulmya05jml"
    ]
   },
   "assets": {

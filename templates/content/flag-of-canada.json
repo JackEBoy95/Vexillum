@@ -25,20 +25,20 @@
    ]
   }
  ],
- "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"240\" viewBox=\"0 0 480 240\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"240\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"vstripes\"><rect x=\"0\" y=\"0\" width=\"120\" height=\"240\" fill=\"#D80621\" opacity=\"1\"/><rect x=\"120\" y=\"0\" width=\"240\" height=\"240\" fill=\"#FFFFFF\" opacity=\"1\"/><rect x=\"360\" y=\"0\" width=\"120\" height=\"240\" fill=\"#D80621\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"uabwqwwzarmy9zmd8o\" transform=\"translate(240,120) rotate(0) scale(1,1)\"><svg x=\"-86.39999999999999\" y=\"-86.39999999999999\" width=\"172.79999999999998\" height=\"172.79999999999998\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#D80621\"><polygon points=\"50,2 59,20 69,15 64,46 78,32 81,40 96,37 91,56 98,60 72,79 75,88 52,84 53,99 47,99 48,84 25,88 28,79 2,60 9,56 4,37 19,40 22,32 36,46 31,15 41,20\"/></svg><rect x=\"-86.39999999999999\" y=\"-86.39999999999999\" width=\"172.79999999999998\" height=\"172.79999999999998\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"240\" viewBox=\"0 0 480 240\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"240\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"vstripes\"><rect x=\"0\" y=\"0\" width=\"120\" height=\"240\" fill=\"#D80621\" opacity=\"1\"/><rect x=\"120\" y=\"0\" width=\"240\" height=\"240\" fill=\"#FFFFFF\" opacity=\"1\"/><rect x=\"360\" y=\"0\" width=\"120\" height=\"240\" fill=\"#D80621\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"1qigyb2w025mya05jiu\" transform=\"translate(240,120) rotate(0) scale(1,1)\"><svg x=\"-86.39999999999999\" y=\"-86.39999999999999\" width=\"172.79999999999998\" height=\"172.79999999999998\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#D80621\"><polygon points=\"50,2 59,20 69,15 64,46 78,32 81,40 96,37 91,56 98,60 72,79 75,88 52,84 53,99 47,99 48,84 25,88 28,79 2,60 9,56 4,37 19,40 22,32 36,46 31,15 41,20\"/></svg><rect x=\"-86.39999999999999\" y=\"-86.39999999999999\" width=\"172.79999999999998\" height=\"172.79999999999998\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
  "template": {
   "format": "quickflags-template",
   "formatVersion": 1,
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "vuwykodpadlmy9zmd8o",
+   "id": "lbhjdpa46bamya05jiu",
    "ver": 2,
    "name": "Canada",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "7d5jmvhs6bdmy9zmd8o",
+     "id": "wb1jy51h8dlmya05jiu",
      "visible": true,
      "expanded": false,
      "type": "vstripes",
@@ -60,7 +60,7 @@
    ],
    "emblems": [
     {
-     "id": "uabwqwwzarmy9zmd8o",
+     "id": "1qigyb2w025mya05jiu",
      "x": 50,
      "y": 50,
      "rotate": 0,
@@ -83,8 +83,8 @@
    ],
    "flagShape": "rect21",
    "stackOrder": [
-    "7d5jmvhs6bdmy9zmd8o",
-    "uabwqwwzarmy9zmd8o"
+    "wb1jy51h8dlmya05jiu",
+    "1qigyb2w025mya05jiu"
    ]
   },
   "assets": {

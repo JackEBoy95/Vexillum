@@ -19,7 +19,7 @@
    "title": "Building the flag of France",
    "body": [
     "A vertical tricolour is the quickest flag to make and a good first project.",
-    "Everything happens inside one layer: three bands of equal width, read left to right.",
+    "Everything happens inside one layer: three bands of equal width, read left to right. The same method, with other colours or horizontal bands, covers a large share of national flags.",
     "The finished design uses 1 layer."
    ]
   }
@@ -31,13 +31,13 @@
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "3172np41h2bmy9zmd6c",
+   "id": "jr28akx5rjmya05jhg",
    "ver": 2,
    "name": "France",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "1uzdsprzi4nmy9zmd6c",
+     "id": "aqyfqwxrzgmya05jhg",
      "visible": true,
      "expanded": false,
      "type": "vstripes",
@@ -60,7 +60,7 @@
    "emblems": [],
    "flagShape": "rect32",
    "stackOrder": [
-    "1uzdsprzi4nmy9zmd6c"
+    "aqyfqwxrzgmya05jhg"
    ]
   },
   "assets": {

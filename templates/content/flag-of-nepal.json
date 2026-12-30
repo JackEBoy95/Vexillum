@@ -12,9 +12,8 @@
   "Open the Horizontal Stripes layer and set its colour to #003893.",
   "Click Overlay, choose Polygon, set the colour to #DC143C and set the corner points (X %, Y %) to (3.3, 3.4), (79, 44.8), (3.3, 44.8), giving point 4 the same values as point 3.",
   "Click Overlay, choose Polygon, set the colour to #DC143C and set the corner points (X %, Y %) to (3.3, 44.4), (26.6, 44.4), (90, 97.4), (3.3, 97.4).",
-  "In the Shapes tab, click Half Disc. Set its colour to #FFFFFF and Size 24. Place it at X 27, Y 29, rotation -90°.",
-  "In the Shapes tab, click 4pt Star. Set its colour to #FFFFFF and Size 13. Place it at X 27, Y 27.",
-  "In the Shapes tab, click Sun (16 rays). Set its colour to #FFFFFF and Size 30. Place it at X 29, Y 74.",
+  "In the Shapes tab, click Rayed Crescent. Set its colour to #FFFFFF and Size 27. Place it at X 27, Y 29.",
+  "In the Shapes tab, click Sun (12 rays). Set its colour to #FFFFFF and Size 29. Place it at X 27, Y 73.",
   "Check it with Preview, then export as SVG or PNG."
  ],
  "updated": "2026-12-30",
@@ -24,25 +23,25 @@
    "title": "Building the flag of Nepal",
    "body": [
     "The only flag here that is not a rectangle.",
-    "Choose the Nepal shape, which gives the blue border as the background, then fill the inside with two red polygons. The moon and sun are approximations made from basic shapes.",
-    "The finished design uses 3 layers and 3 symbols."
+    "Choose the Nepal shape, which gives the blue border as the background, then fill the inside with two red polygons. The Rayed Crescent and Sun (12 rays) shapes go in the upper and lower halves.",
+    "The finished design uses 3 layers and 2 symbols."
    ]
   }
  ],
- "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"300\" height=\"380\" viewBox=\"0 0 300 380\"><defs><clipPath id=\"flag-clip\"><polygon points=\"0,0 270,180 100,180 290,380 0,380\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"380\" fill=\"#003893\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"9.9,12.92 237,170.24 9.9,170.24 9.9,170.24\" fill=\"#DC143C\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"9.9,168.72 79.8,168.72 270,370.12 9.9,370.12\" fill=\"#DC143C\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"k19d0euzkyjmy9zmdcm\" transform=\"translate(81,110.19999999999999) rotate(-90) scale(1,1)\"><svg x=\"-36\" y=\"-36\" width=\"72\" height=\"72\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFFFFF\"><path d=\"M50,6 A44,44 0 0,0 50,94 Z\"/></svg><rect x=\"-36\" y=\"-36\" width=\"72\" height=\"72\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"rff04beqotmy9zmdcm\" transform=\"translate(81,102.60000000000001) rotate(0) scale(1,1)\"><svg x=\"-19.5\" y=\"-19.5\" width=\"39\" height=\"39\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFFFFF\"><polygon points=\"50,2 57,43 98,50 57,57 50,98 43,57 2,50 43,43\"/></svg><rect x=\"-19.5\" y=\"-19.5\" width=\"39\" height=\"39\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"kuu12ugozmmy9zmdcm\" transform=\"translate(87,281.2) rotate(0) scale(1,1)\"><svg x=\"-45\" y=\"-45\" width=\"90\" height=\"90\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFFFFF\"><circle cx=\"50\" cy=\"50\" r=\"22\"/><g><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(0.0 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(22.5 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(45.0 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(67.5 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(90.0 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(112.5 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(135.0 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(157.5 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(180.0 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(202.5 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(225.0 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(247.5 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(270.0 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(292.5 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(315.0 50 50)\"/><polygon points=\"50,2 54.5,26 45.5,26\" transform=\"rotate(337.5 50 50)\"/></g></svg><rect x=\"-45\" y=\"-45\" width=\"90\" height=\"90\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"300\" height=\"380\" viewBox=\"0 0 300 380\"><defs><clipPath id=\"flag-clip\"><polygon points=\"0,0 270,180 100,180 290,380 0,380\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"380\" fill=\"#003893\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"9.9,12.92 237,170.24 9.9,170.24 9.9,170.24\" fill=\"#DC143C\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"9.9,168.72 79.8,168.72 270,370.12 9.9,370.12\" fill=\"#DC143C\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"wlwb0ym96hjmya05jmp\" transform=\"translate(81,110.19999999999999) rotate(0) scale(1,1)\"><svg x=\"-40.5\" y=\"-40.5\" width=\"81\" height=\"81\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFFFFF\"><path d=\"M4,42 A46,46 0 0 0 96,42 C88,68 69,75 50,75 C31,75 12,68 4,42 Z\"/><polygon points=\"31.0,70.0 18.6,63.8 32.4,62.7 23.4,52.2 36.6,56.6 32.2,43.4 42.7,52.4 43.8,38.6 50.0,51.0 56.2,38.6 57.3,52.4 67.8,43.4 63.4,56.6 76.6,52.2 67.6,62.7 81.4,63.8 69.0,70.0\"/></svg><rect x=\"-40.5\" y=\"-40.5\" width=\"81\" height=\"81\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"bhagvfqathhmya05jmp\" transform=\"translate(81,277.4) rotate(0) scale(1,1)\"><svg x=\"-43.5\" y=\"-43.5\" width=\"87\" height=\"87\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFFFFF\"><polygon points=\"50.0,2.0 57.5,22.0 74.0,8.4 70.5,29.5 91.6,26.0 78.0,42.5 98.0,50.0 78.0,57.5 91.6,74.0 70.5,70.5 74.0,91.6 57.5,78.0 50.0,98.0 42.5,78.0 26.0,91.6 29.5,70.5 8.4,74.0 22.0,57.5 2.0,50.0 22.0,42.5 8.4,26.0 29.5,29.5 26.0,8.4 42.5,22.0\"/></svg><rect x=\"-43.5\" y=\"-43.5\" width=\"87\" height=\"87\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
  "template": {
   "format": "quickflags-template",
   "formatVersion": 1,
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "87y9eyahz5umy9zmdcm",
+   "id": "mlfluu0m0bpmya05jmp",
    "ver": 2,
    "name": "Nepal",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "w9reghz8wjhmy9zmdcm",
+     "id": "a3k72a1smthmya05jmp",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -54,7 +53,7 @@
      ]
     },
     {
-     "id": "h0nooon0homy9zmdcm",
+     "id": "c12btk7vgwpmya05jmp",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -73,7 +72,7 @@
      }
     },
     {
-     "id": "91qu1ji5yddmy9zmdcm",
+     "id": "9iqk2ub91wmya05jmp",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -94,10 +93,10 @@
    ],
    "emblems": [
     {
-     "id": "k19d0euzkyjmy9zmdcm",
+     "id": "wlwb0ym96hjmya05jmp",
      "x": 27,
      "y": 29,
-     "rotate": -90,
+     "rotate": 0,
      "flipX": false,
      "flipY": false,
      "scaleX": 1,
@@ -108,16 +107,16 @@
      "fg": "#FFFFFF",
      "bg": "transparent",
      "type": "shape",
-     "shapeKey": "halfdisc",
-     "label": "Half Disc",
+     "shapeKey": "moonrays",
+     "label": "Rayed Crescent",
      "category": "Shape",
-     "size": 24,
+     "size": 27,
      "_svgContent": null
     },
     {
-     "id": "rff04beqotmy9zmdcm",
+     "id": "bhagvfqathhmya05jmp",
      "x": 27,
-     "y": 27,
+     "y": 73,
      "rotate": 0,
      "flipX": false,
      "flipY": false,
@@ -129,42 +128,20 @@
      "fg": "#FFFFFF",
      "bg": "transparent",
      "type": "shape",
-     "shapeKey": "starburst4",
-     "label": "4pt Star",
+     "shapeKey": "sun12",
+     "label": "Sun (12 rays)",
      "category": "Shape",
-     "size": 13,
-     "_svgContent": null
-    },
-    {
-     "id": "kuu12ugozmmy9zmdcm",
-     "x": 29,
-     "y": 74,
-     "rotate": 0,
-     "flipX": false,
-     "flipY": false,
-     "scaleX": 1,
-     "scaleY": 1,
-     "opacity": 100,
-     "strokeColor": "#000000",
-     "strokeWidth": 0,
-     "fg": "#FFFFFF",
-     "bg": "transparent",
-     "type": "shape",
-     "shapeKey": "sunrays16",
-     "label": "Sun (16 rays)",
-     "category": "Shape",
-     "size": 30,
+     "size": 29,
      "_svgContent": null
     }
    ],
    "flagShape": "nepal",
    "stackOrder": [
-    "w9reghz8wjhmy9zmdcm",
-    "h0nooon0homy9zmdcm",
-    "91qu1ji5yddmy9zmdcm",
-    "k19d0euzkyjmy9zmdcm",
-    "rff04beqotmy9zmdcm",
-    "kuu12ugozmmy9zmdcm"
+    "a3k72a1smthmya05jmp",
+    "c12btk7vgwpmya05jmp",
+    "9iqk2ub91wmya05jmp",
+    "wlwb0ym96hjmya05jmp",
+    "bhagvfqathhmya05jmp"
    ]
   },
   "assets": {

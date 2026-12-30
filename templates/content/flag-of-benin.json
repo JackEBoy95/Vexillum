@@ -32,13 +32,13 @@
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "s8k74m0lksmy9zmdat",
+   "id": "5g9qf7uvervmya05jkx",
    "ver": 2,
    "name": "Benin",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "x14odih93wmy9zmdat",
+     "id": "xbs2nb28hamya05jkx",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -54,7 +54,7 @@
      ]
     },
     {
-     "id": "e2wvpmw6uvnmy9zmdat",
+     "id": "20d7w7q6vqsmya05jkx",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -73,8 +73,8 @@
    "emblems": [],
    "flagShape": "rect32",
    "stackOrder": [
-    "x14odih93wmy9zmdat",
-    "e2wvpmw6uvnmy9zmdat"
+    "xbs2nb28hamya05jkx",
+    "20d7w7q6vqsmya05jkx"
    ]
   },
   "assets": {

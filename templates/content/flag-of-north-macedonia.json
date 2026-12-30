@@ -41,13 +41,13 @@
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "vdqz318wm2my9zmd7u",
+   "id": "ox9rm6mv6u9mya05ji3",
    "ver": 2,
    "name": "North Macedonia",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "h7z5svunsjomy9zmd7u",
+     "id": "hsylgf80y7rmya05ji4",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -59,7 +59,7 @@
      ]
     },
     {
-     "id": "bk2fpqwp9ismy9zmd7u",
+     "id": "dgz6a3x0jo8mya05ji4",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -78,7 +78,7 @@
      }
     },
     {
-     "id": "9nhkk7kx3ebmy9zmd7u",
+     "id": "62uzhltgh3amya05ji4",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -97,7 +97,7 @@
      }
     },
     {
-     "id": "98pugtpp1u7my9zmd7u",
+     "id": "oh06o4h5ebmya05ji4",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -116,7 +116,7 @@
      }
     },
     {
-     "id": "vph9kl715homy9zmd7u",
+     "id": "e1wknzqdamya05ji4",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -135,7 +135,7 @@
      }
     },
     {
-     "id": "8u4n70c8i5my9zmd7u",
+     "id": "29s6zb8koc6mya05ji4",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -154,7 +154,7 @@
      }
     },
     {
-     "id": "5h790ni1rkumy9zmd7u",
+     "id": "khdkcujzzplmya05ji4",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -173,7 +173,7 @@
      }
     },
     {
-     "id": "kjxnfsj7t3rmy9zmd7u",
+     "id": "ona11u5ghmsmya05ji4",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -192,7 +192,7 @@
      }
     },
     {
-     "id": "8hmxexqkmfmy9zmd7u",
+     "id": "fdnoqf2cyw5mya05ji4",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -211,7 +211,7 @@
      }
     },
     {
-     "id": "x9bgehcfhomy9zmd7u",
+     "id": "5xokogu39vgmya05ji4",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -228,7 +228,7 @@
      }
     },
     {
-     "id": "yxmphrdkebjmy9zmd7u",
+     "id": "ww7rxvsazcmya05ji4",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -248,17 +248,17 @@
    "emblems": [],
    "flagShape": "rect21",
    "stackOrder": [
-    "h7z5svunsjomy9zmd7u",
-    "bk2fpqwp9ismy9zmd7u",
-    "9nhkk7kx3ebmy9zmd7u",
-    "98pugtpp1u7my9zmd7u",
-    "vph9kl715homy9zmd7u",
-    "8u4n70c8i5my9zmd7u",
-    "5h790ni1rkumy9zmd7u",
-    "kjxnfsj7t3rmy9zmd7u",
-    "8hmxexqkmfmy9zmd7u",
-    "x9bgehcfhomy9zmd7u",
-    "yxmphrdkebjmy9zmd7u"
+    "hsylgf80y7rmya05ji4",
+    "dgz6a3x0jo8mya05ji4",
+    "62uzhltgh3amya05ji4",
+    "oh06o4h5ebmya05ji4",
+    "e1wknzqdamya05ji4",
+    "29s6zb8koc6mya05ji4",
+    "khdkcujzzplmya05ji4",
+    "ona11u5ghmsmya05ji4",
+    "fdnoqf2cyw5mya05ji4",
+    "5xokogu39vgmya05ji4",
+    "ww7rxvsazcmya05ji4"
    ]
   },
   "assets": {

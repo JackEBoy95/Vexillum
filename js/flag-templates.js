@@ -140,7 +140,7 @@
   add('Asia', 'Kuwait', 'rect21', () => [hs('#007A3D', W, '#CE1126'), poly(K, 0,0, 25,33.33, 25,66.67, 0,100)]);
   add('Asia', 'Nepal', 'nepal', () => [bg('#003893'),
     poly('#DC143C', 3.3,3.4, 79,44.8, 3.3,44.8), poly('#DC143C', 3.3,44.4, 26.6,44.4, 90,97.4, 3.3,97.4)],
-    () => [sh('halfdisc', 27, 29, 24, W, { rotate: -90 }), sh('starburst4', 27, 27, 13, W), sh('sunrays16', 29, 74, 30, W)]);
+    () => [sh('moonrays', 27, 29, 27, W), sh('sun12', 27, 73, 29, W)]);
 
   // ---- Oceania ----
   add('Oceania', 'Australia', 'rect21', () => [bg('#012169')], () => [inset(),

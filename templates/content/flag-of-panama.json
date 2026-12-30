@@ -28,20 +28,20 @@
    ]
   }
  ],
- "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"320\" fill=\"#FFFFFF\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"box\"><rect x=\"240\" y=\"0\" width=\"240\" height=\"160\" rx=\"0\" fill=\"#D21034\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"box\"><rect x=\"0\" y=\"160\" width=\"240\" height=\"160\" rx=\"0\" fill=\"#005293\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"nk52aqe5exbmy9zmd9t\" transform=\"translate(120,80) rotate(0) scale(1,1)\"><svg x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#005293\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"o1suv5zy5ztmy9zmd9t\" transform=\"translate(360,240) rotate(0) scale(1,1)\"><svg x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#D21034\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"320\" fill=\"#FFFFFF\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"box\"><rect x=\"240\" y=\"0\" width=\"240\" height=\"160\" rx=\"0\" fill=\"#D21034\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"box\"><rect x=\"0\" y=\"160\" width=\"240\" height=\"160\" rx=\"0\" fill=\"#005293\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"o7vz7o2xf4emya05jk2\" transform=\"translate(120,80) rotate(0) scale(1,1)\"><svg x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#005293\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"u59uko2k12mya05jk2\" transform=\"translate(360,240) rotate(0) scale(1,1)\"><svg x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#D21034\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
  "template": {
   "format": "quickflags-template",
   "formatVersion": 1,
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "ts0q29rs7bhmy9zmd9t",
+   "id": "cnduzfdan87mya05jk1",
    "ver": 2,
    "name": "Panama",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "7ke400pjctmmy9zmd9t",
+     "id": "lfp20xbcngmya05jk1",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -53,7 +53,7 @@
      ]
     },
     {
-     "id": "lhseelpxr1my9zmd9t",
+     "id": "3zj5ytvnqnamya05jk1",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -69,7 +69,7 @@
      }
     },
     {
-     "id": "kncwjodaqwmy9zmd9t",
+     "id": "gvoje0d73ywmya05jk1",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -87,7 +87,7 @@
    ],
    "emblems": [
     {
-     "id": "nk52aqe5exbmy9zmd9t",
+     "id": "o7vz7o2xf4emya05jk2",
      "x": 25,
      "y": 25,
      "rotate": 0,
@@ -108,7 +108,7 @@
      "_svgContent": null
     },
     {
-     "id": "o1suv5zy5ztmy9zmd9t",
+     "id": "u59uko2k12mya05jk2",
      "x": 75,
      "y": 75,
      "rotate": 0,
@@ -131,11 +131,11 @@
    ],
    "flagShape": "rect32",
    "stackOrder": [
-    "7ke400pjctmmy9zmd9t",
-    "lhseelpxr1my9zmd9t",
-    "kncwjodaqwmy9zmd9t",
-    "nk52aqe5exbmy9zmd9t",
-    "o1suv5zy5ztmy9zmd9t"
+    "lfp20xbcngmya05jk1",
+    "3zj5ytvnqnamya05jk1",
+    "gvoje0d73ywmya05jk1",
+    "o7vz7o2xf4emya05jk2",
+    "u59uko2k12mya05jk2"
    ]
   },
   "assets": {

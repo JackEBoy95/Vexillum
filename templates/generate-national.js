@@ -51,7 +51,9 @@ window.generateNationalBundles = async function () {
   const THE = ['United Kingdom', 'United States', 'Netherlands', 'Bahamas', 'Marshall Islands'];
   const keep = JSON.stringify(serializeDesign(design));
   const out = [];
-  for (const tpl of FLAG_TEMPLATES.filter(t => t.group)) {
+  // These stay in the editor menu but get no page: they are built the same way as flags that have one.
+  const NO_PAGE = ["Somalia", "Nigeria", "Chile", "Colombia", "Cuba", "Peru", "Bangladesh", "Jordan", "Pakistan", "Indonesia", "Vietnam", "Thailand", "Austria", "Czechia", "Denmark", "Estonia", "Finland", "Belgium", "Germany", "Hungary", "Ireland", "Italy", "Iceland", "Netherlands", "Poland", "Sweden", "Romania", "Ukraine", "Palau", "Australia"];
+  for (const tpl of FLAG_TEMPLATES.filter(t => t.group && !NO_PAGE.includes(t.name))) {
     const d = tpl.design();
     for (const e of d.emblems) if (e.heraldic && !e._svgContent) e._svgContent = await fetchHeraldicSvg(e.heraldCat, e.heraldSlug);
     design = d; selectedEmblemId = null; renderAll();

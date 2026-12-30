@@ -39,13 +39,13 @@
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "zlkaxr7vpokmy9zmda3",
+   "id": "vuzt7f8blwgmya05jke",
    "ver": 2,
    "name": "South Africa",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "rft55sps1jcmy9zmda3",
+     "id": "6dqq4k8jxiwmya05jke",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -61,7 +61,7 @@
      ]
     },
     {
-     "id": "pwawpjrso3my9zmda3",
+     "id": "xkwo8rjyz2lmya05jke",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -80,7 +80,7 @@
      }
     },
     {
-     "id": "75h2h2r0wfcmy9zmda3",
+     "id": "3ir9j8tgq57mya05jke",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -99,7 +99,7 @@
      }
     },
     {
-     "id": "5q8hegi5gngmy9zmda3",
+     "id": "eup0em83v5bmya05jke",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -115,7 +115,7 @@
      }
     },
     {
-     "id": "b8zdewro9zmy9zmda3",
+     "id": "kdi6f9grihpmya05jke",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -134,7 +134,7 @@
      }
     },
     {
-     "id": "bmdaklcow2amy9zmda3",
+     "id": "vuoa7vjxl7mya05jke",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -153,7 +153,7 @@
      }
     },
     {
-     "id": "ovjf34op80smy9zmda3",
+     "id": "3coljxlmpl9mya05jke",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -169,7 +169,7 @@
      }
     },
     {
-     "id": "9m7zh6arvmcmy9zmda3",
+     "id": "op79wwhn3wmya05jke",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -188,7 +188,7 @@
      }
     },
     {
-     "id": "tgsog52uogmy9zmda3",
+     "id": "bvoux7ui7imya05jke",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -210,15 +210,15 @@
    "emblems": [],
    "flagShape": "rect32",
    "stackOrder": [
-    "rft55sps1jcmy9zmda3",
-    "pwawpjrso3my9zmda3",
-    "75h2h2r0wfcmy9zmda3",
-    "5q8hegi5gngmy9zmda3",
-    "b8zdewro9zmy9zmda3",
-    "bmdaklcow2amy9zmda3",
-    "ovjf34op80smy9zmda3",
-    "9m7zh6arvmcmy9zmda3",
-    "tgsog52uogmy9zmda3"
+    "6dqq4k8jxiwmya05jke",
+    "xkwo8rjyz2lmya05jke",
+    "3ir9j8tgq57mya05jke",
+    "eup0em83v5bmya05jke",
+    "kdi6f9grihpmya05jke",
+    "vuoa7vjxl7mya05jke",
+    "3coljxlmpl9mya05jke",
+    "op79wwhn3wmya05jke",
+    "bvoux7ui7imya05jke"
    ]
   },
   "assets": {

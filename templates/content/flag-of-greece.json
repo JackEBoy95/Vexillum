@@ -34,13 +34,13 @@
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "ec1ii6d0gmqmy9zmd7d",
+   "id": "a5ehs7i5pz6mya05jhq",
    "ver": 2,
    "name": "Greece",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "hg6ak3h2ramy9zmd7d",
+     "id": "h5zf5rrnhqbmya05jhq",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -84,7 +84,7 @@
      ]
     },
     {
-     "id": "xjtm15pxqkmy9zmd7d",
+     "id": "w68ynaqol3mya05jhq",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -100,7 +100,7 @@
      }
     },
     {
-     "id": "nc387iafzinmy9zmd7d",
+     "id": "hk5zatxmjcrmya05jhq",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -116,7 +116,7 @@
      }
     },
     {
-     "id": "ax43grpktlmy9zmd7d",
+     "id": "mgygsaba1nkmya05jhq",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -135,10 +135,10 @@
    "emblems": [],
    "flagShape": "rect32",
    "stackOrder": [
-    "hg6ak3h2ramy9zmd7d",
-    "xjtm15pxqkmy9zmd7d",
-    "nc387iafzinmy9zmd7d",
-    "ax43grpktlmy9zmd7d"
+    "h5zf5rrnhqbmya05jhq",
+    "w68ynaqol3mya05jhq",
+    "hk5zatxmjcrmya05jhq",
+    "mgygsaba1nkmya05jhq"
    ]
   },
   "assets": {

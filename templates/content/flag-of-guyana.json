@@ -35,13 +35,13 @@
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "qxbayc69k2my9zmd9y",
+   "id": "wouyd31aivmya05jk7",
    "ver": 2,
    "name": "Guyana",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "8tm9a7huamkmy9zmd9y",
+     "id": "vrrf4dqegwnmya05jk7",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -53,7 +53,7 @@
      ]
     },
     {
-     "id": "wce8zfzaynmy9zmd9y",
+     "id": "cqa7gss84mmya05jk7",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -68,7 +68,7 @@
      }
     },
     {
-     "id": "pvmxbjr39qmy9zmd9y",
+     "id": "pawnwhsy29mya05jk7",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -83,7 +83,7 @@
      }
     },
     {
-     "id": "hjhe4yl1o1my9zmd9y",
+     "id": "9aroux0dlhhmya05jk7",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -98,7 +98,7 @@
      }
     },
     {
-     "id": "4nhv7je7sh3my9zmd9y",
+     "id": "kmmtbiepgalmya05jk7",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -116,11 +116,11 @@
    "emblems": [],
    "flagShape": "rect32",
    "stackOrder": [
-    "8tm9a7huamkmy9zmd9y",
-    "wce8zfzaynmy9zmd9y",
-    "pvmxbjr39qmy9zmd9y",
-    "hjhe4yl1o1my9zmd9y",
-    "4nhv7je7sh3my9zmd9y"
+    "vrrf4dqegwnmya05jk7",
+    "cqa7gss84mmya05jk7",
+    "pawnwhsy29mya05jk7",
+    "9aroux0dlhhmya05jk7",
+    "kmmtbiepgalmya05jk7"
    ]
   },
   "assets": {

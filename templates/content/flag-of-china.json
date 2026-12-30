@@ -26,20 +26,20 @@
    ]
   }
  ],
- "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"320\" fill=\"#DE2910\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"2lbze5xbjlgmy9zmdby\" transform=\"translate(80.16,80) rotate(0) scale(1,1)\"><svg x=\"-48\" y=\"-48\" width=\"96\" height=\"96\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-48\" y=\"-48\" width=\"96\" height=\"96\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"ai3pt4hdtp8my9zmdby\" transform=\"translate(159.83999999999997,32) rotate(20) scale(1,1)\"><svg x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"0jxbrdxfd37kmy9zmdby\" transform=\"translate(192,64) rotate(45) scale(1,1)\"><svg x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"clfo7x3i31imy9zmdby\" transform=\"translate(192,112) rotate(0) scale(1,1)\"><svg x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"dt3a4k24c15my9zmdby\" transform=\"translate(159.83999999999997,144) rotate(20) scale(1,1)\"><svg x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"320\" fill=\"#DE2910\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"wl3j849g6tkmya05jmc\" transform=\"translate(80.16,80) rotate(0) scale(1,1)\"><svg x=\"-48\" y=\"-48\" width=\"96\" height=\"96\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-48\" y=\"-48\" width=\"96\" height=\"96\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"ic6svmpzcymya05jmc\" transform=\"translate(159.83999999999997,32) rotate(20) scale(1,1)\"><svg x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"86k659ijlcomya05jmc\" transform=\"translate(192,64) rotate(45) scale(1,1)\"><svg x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"wgexnwe34bgmya05jmc\" transform=\"translate(192,112) rotate(0) scale(1,1)\"><svg x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"schjp2vhavmya05jmc\" transform=\"translate(159.83999999999997,144) rotate(20) scale(1,1)\"><svg x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
  "template": {
   "format": "quickflags-template",
   "formatVersion": 1,
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "vg6n7omu57amy9zmdbx",
+   "id": "w4dq65tytcmya05jmc",
    "ver": 2,
    "name": "China",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "x51fnak1b4my9zmdbx",
+     "id": "gwh0f3h629omya05jmc",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -53,7 +53,7 @@
    ],
    "emblems": [
     {
-     "id": "2lbze5xbjlgmy9zmdby",
+     "id": "wl3j849g6tkmya05jmc",
      "x": 16.7,
      "y": 25,
      "rotate": 0,
@@ -74,7 +74,7 @@
      "_svgContent": null
     },
     {
-     "id": "ai3pt4hdtp8my9zmdby",
+     "id": "ic6svmpzcymya05jmc",
      "x": 33.3,
      "y": 10,
      "rotate": 20,
@@ -95,7 +95,7 @@
      "_svgContent": null
     },
     {
-     "id": "0jxbrdxfd37kmy9zmdby",
+     "id": "86k659ijlcomya05jmc",
      "x": 40,
      "y": 20,
      "rotate": 45,
@@ -116,7 +116,7 @@
      "_svgContent": null
     },
     {
-     "id": "clfo7x3i31imy9zmdby",
+     "id": "wgexnwe34bgmya05jmc",
      "x": 40,
      "y": 35,
      "rotate": 0,
@@ -137,7 +137,7 @@
      "_svgContent": null
     },
     {
-     "id": "dt3a4k24c15my9zmdby",
+     "id": "schjp2vhavmya05jmc",
      "x": 33.3,
      "y": 45,
      "rotate": 20,
@@ -160,12 +160,12 @@
    ],
    "flagShape": "rect32",
    "stackOrder": [
-    "x51fnak1b4my9zmdbx",
-    "2lbze5xbjlgmy9zmdby",
-    "ai3pt4hdtp8my9zmdby",
-    "0jxbrdxfd37kmy9zmdby",
-    "clfo7x3i31imy9zmdby",
-    "dt3a4k24c15my9zmdby"
+    "gwh0f3h629omya05jmc",
+    "wl3j849g6tkmya05jmc",
+    "ic6svmpzcymya05jmc",
+    "86k659ijlcomya05jmc",
+    "wgexnwe34bgmya05jmc",
+    "schjp2vhavmya05jmc"
    ]
   },
   "assets": {

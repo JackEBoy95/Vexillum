@@ -32,13 +32,13 @@
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "r9p5xt1ddklmy9zmdbj",
+   "id": "9g97vshgcvimya05jlp",
    "ver": 2,
    "name": "Japan",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "ac22erbuh76my9zmdbj",
+     "id": "ml22fiagt59mya05jlp",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -50,7 +50,7 @@
      ]
     },
     {
-     "id": "sw53iwcxfsmy9zmdbj",
+     "id": "e0r3dkz4eijmya05jlp",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -70,8 +70,8 @@
    "emblems": [],
    "flagShape": "rect32",
    "stackOrder": [
-    "ac22erbuh76my9zmdbj",
-    "sw53iwcxfsmy9zmdbj"
+    "ml22fiagt59mya05jlp",
+    "e0r3dkz4eijmya05jlp"
    ]
   },
   "assets": {

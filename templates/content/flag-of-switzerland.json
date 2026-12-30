@@ -33,13 +33,13 @@
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "bj8khfcggumy9zmd7a",
+   "id": "35535wxj469mya05jhm",
    "ver": 2,
    "name": "Switzerland",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "irwj15cb8kimy9zmd7a",
+     "id": "7g5f0l6ttscmya05jhn",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -51,7 +51,7 @@
      ]
     },
     {
-     "id": "uq08tizbgqmy9zmd7a",
+     "id": "brhsag1is9mya05jhn",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -67,7 +67,7 @@
      }
     },
     {
-     "id": "jzi8cyfbcjnmy9zmd7a",
+     "id": "dxeuzi9b8h7mya05jhn",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -86,9 +86,9 @@
    "emblems": [],
    "flagShape": "square",
    "stackOrder": [
-    "irwj15cb8kimy9zmd7a",
-    "uq08tizbgqmy9zmd7a",
-    "jzi8cyfbcjnmy9zmd7a"
+    "7g5f0l6ttscmya05jhn",
+    "brhsag1is9mya05jhn",
+    "dxeuzi9b8h7mya05jhn"
    ]
   },
   "assets": {

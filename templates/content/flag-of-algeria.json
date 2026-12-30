@@ -27,20 +27,20 @@
    ]
   }
  ],
- "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"vstripes\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"320\" fill=\"#006233\" opacity=\"1\"/><rect x=\"240\" y=\"0\" width=\"240\" height=\"320\" fill=\"#FFFFFF\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"arc\"><path d=\"M 160,160 A 80,80 0 1,0 320,160 A 80,80 0 1,0 160,160 Z\" fill=\"#D21034\" fill-rule=\"evenodd\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"arc\"><path d=\"M 196.16,160 A 64,64 0 1,0 324.16,160 A 64,64 0 1,0 196.16,160 Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"4fiunmicgl9my9zmdb4\" transform=\"translate(266.40000000000003,160) rotate(-90) scale(1,1)\"><svg x=\"-36\" y=\"-36\" width=\"72\" height=\"72\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#D21034\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-36\" y=\"-36\" width=\"72\" height=\"72\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"vstripes\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"320\" fill=\"#006233\" opacity=\"1\"/><rect x=\"240\" y=\"0\" width=\"240\" height=\"320\" fill=\"#FFFFFF\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"arc\"><path d=\"M 160,160 A 80,80 0 1,0 320,160 A 80,80 0 1,0 160,160 Z\" fill=\"#D21034\" fill-rule=\"evenodd\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"arc\"><path d=\"M 196.16,160 A 64,64 0 1,0 324.16,160 A 64,64 0 1,0 196.16,160 Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"a3d4kv5t13mya05jla\" transform=\"translate(266.40000000000003,160) rotate(-90) scale(1,1)\"><svg x=\"-36\" y=\"-36\" width=\"72\" height=\"72\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#D21034\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-36\" y=\"-36\" width=\"72\" height=\"72\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
  "template": {
   "format": "quickflags-template",
   "formatVersion": 1,
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "18s1hpht0n9my9zmdb4",
+   "id": "fvjtb6dodbmya05jla",
    "ver": 2,
    "name": "Algeria",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "afilvfn54utmy9zmdb4",
+     "id": "uqrji1v258pmya05jla",
      "visible": true,
      "expanded": false,
      "type": "vstripes",
@@ -56,7 +56,7 @@
      ]
     },
     {
-     "id": "s7x2c6pmhpmy9zmdb4",
+     "id": "ljncocobevcmya05jla",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -73,7 +73,7 @@
      }
     },
     {
-     "id": "4fkcjj423qlmy9zmdb4",
+     "id": "aln3jsod5opmya05jla",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -92,7 +92,7 @@
    ],
    "emblems": [
     {
-     "id": "4fiunmicgl9my9zmdb4",
+     "id": "a3d4kv5t13mya05jla",
      "x": 55.5,
      "y": 50,
      "rotate": -90,
@@ -115,10 +115,10 @@
    ],
    "flagShape": "rect32",
    "stackOrder": [
-    "afilvfn54utmy9zmdb4",
-    "s7x2c6pmhpmy9zmdb4",
-    "4fkcjj423qlmy9zmdb4",
-    "4fiunmicgl9my9zmdb4"
+    "uqrji1v258pmya05jla",
+    "ljncocobevcmya05jla",
+    "aln3jsod5opmya05jla",
+    "a3d4kv5t13mya05jla"
    ]
   },
   "assets": {

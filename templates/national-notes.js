@@ -1,7 +1,7 @@
 // Hand-written notes for each national flag post: what you are looking at, and the thing to watch while building it.
 window.FLAG_NOTES = {
 'United Kingdom':['The Union Jack is the most layered flag in this set, so build it from the back forwards.','The red diagonals are not centred on the white ones. A normal saltire cannot do that, so each arm is its own thin four-point polygon.'],
-'France':['A vertical tricolour is the quickest flag to make and a good first project.','Everything happens inside one layer: three bands of equal width, read left to right.'],
+'France':['A vertical tricolour is the quickest flag to make and a good first project.','Everything happens inside one layer: three bands of equal width, read left to right. The same method, with other colours or horizontal bands, covers a large share of national flags.'],
 'Italy':['Italy uses the same three-column structure as France with a different set of colours.','If you have already built France, change the three colours and you are finished.'],
 'Ireland':['Ireland is a vertical tricolour on a wider 2:1 field.','Change the flag shape first, so you judge the proportions correctly while picking colours.'],
 'Belgium':['Three columns, with black at the hoist.','Black, yellow and red read very differently if the order slips, so check the left-hand band first.'],
@@ -56,7 +56,7 @@ window.FLAG_NOTES = {
 'Pakistan':['A white hoist band, a green field, a crescent and a star.','Split the stripe layer 1 to 3, then cut the crescent with a green disc placed up and to the right.'],
 'Jordan':['Three bands, a red triangle and a seven-point star.','The mullet 7 symbol in Classic Charges gives exactly seven points.'],
 'Kuwait':['Three bands with a black trapezium at the hoist.','One four-point polygon makes the trapezium.'],
-'Nepal':['The only flag here that is not a rectangle.','Choose the Nepal shape, which gives the blue border as the background, then fill the inside with two red polygons. The moon and sun are approximations made from basic shapes.'],
+'Nepal':['The only flag here that is not a rectangle.','Choose the Nepal shape, which gives the blue border as the background, then fill the inside with two red polygons. The Rayed Crescent and Sun (12 rays) shapes go in the upper and lower halves.'],
 'Australia':['A Union Jack in the corner with white stars on blue.','Use Add a flag inside to drop the whole Union Jack in as one piece, then place the stars.'],
 'New Zealand':['The Union Jack with four red stars edged in white.','Style one star with a white outline, then duplicate it so all four match.'],
 'Palau':['A yellow disc on blue, slightly off centre.','Very close to the Japan and Bangladesh method.'],

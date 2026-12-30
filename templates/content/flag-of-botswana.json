@@ -31,13 +31,13 @@
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "73vz5sdtbwemy9zmdan",
+   "id": "ynnvkihhadrmya05jku",
    "ver": 2,
    "name": "Botswana",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "nbffwv50gefmy9zmdan",
+     "id": "v85amcs26omya05jku",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -68,7 +68,7 @@
    "emblems": [],
    "flagShape": "rect32",
    "stackOrder": [
-    "nbffwv50gefmy9zmdan"
+    "v85amcs26omya05jku"
    ]
   },
   "assets": {

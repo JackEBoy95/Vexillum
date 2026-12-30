@@ -26,20 +26,20 @@
    ]
   }
  ],
- "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"320\" fill=\"#FFFFFF\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"cross\">\n        <rect x=\"208\" y=\"0\" width=\"64\" height=\"320\" fill=\"#DA291C\" opacity=\"1\"/>\n        <rect x=\"0\" y=\"128\" width=\"480\" height=\"64\" fill=\"#DA291C\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"zusnoogyabnmy9zmd7m\" transform=\"translate(104.16,64) rotate(0) scale(1,1)\"><svg x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" viewBox=\"0 0 400 400\" preserveAspectRatio=\"xMidYMid meet\" overflow=\"visible\" filter=\"url(#htzusnoogyabnmy9zmd7m)\"><defs><filter id=\"htzusnoogyabnmy9zmd7m\" color-interpolation-filters=\"sRGB\"><feColorMatrix type=\"matrix\" values=\"0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0 0 0 1 0\"/><feColorMatrix type=\"matrix\" values=\"0.8549019607843137 0 0 0 0  0 0.1607843137254902 0 0 0  0 0 0.10980392156862745 0 0  0 0 0 1 0\"/></filter></defs>\n    <polygon fill=\"#ffff00\" stroke=\"#000000\" stroke-width=\"5px\" points=\"168,232 0,280 0,120 168,168 120,0 280,0 232,168 400,120 400,280 232,232 280,400 120,400\"/>\n</svg><rect x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"fwri6ix0g27my9zmd7m\" transform=\"translate(375.84,64) rotate(0) scale(1,1)\"><svg x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" viewBox=\"0 0 400 400\" preserveAspectRatio=\"xMidYMid meet\" overflow=\"visible\" filter=\"url(#htfwri6ix0g27my9zmd7m)\"><defs><filter id=\"htfwri6ix0g27my9zmd7m\" color-interpolation-filters=\"sRGB\"><feColorMatrix type=\"matrix\" values=\"0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0 0 0 1 0\"/><feColorMatrix type=\"matrix\" values=\"0.8549019607843137 0 0 0 0  0 0.1607843137254902 0 0 0  0 0 0.10980392156862745 0 0  0 0 0 1 0\"/></filter></defs>\n    <polygon fill=\"#ffff00\" stroke=\"#000000\" stroke-width=\"5px\" points=\"168,232 0,280 0,120 168,168 120,0 280,0 232,168 400,120 400,280 232,232 280,400 120,400\"/>\n</svg><rect x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"3f3hjw01hiymy9zmd7m\" transform=\"translate(104.16,256) rotate(0) scale(1,1)\"><svg x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" viewBox=\"0 0 400 400\" preserveAspectRatio=\"xMidYMid meet\" overflow=\"visible\" filter=\"url(#ht3f3hjw01hiymy9zmd7m)\"><defs><filter id=\"ht3f3hjw01hiymy9zmd7m\" color-interpolation-filters=\"sRGB\"><feColorMatrix type=\"matrix\" values=\"0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0 0 0 1 0\"/><feColorMatrix type=\"matrix\" values=\"0.8549019607843137 0 0 0 0  0 0.1607843137254902 0 0 0  0 0 0.10980392156862745 0 0  0 0 0 1 0\"/></filter></defs>\n    <polygon fill=\"#ffff00\" stroke=\"#000000\" stroke-width=\"5px\" points=\"168,232 0,280 0,120 168,168 120,0 280,0 232,168 400,120 400,280 232,232 280,400 120,400\"/>\n</svg><rect x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"xp0fgy0j9zmy9zmd7m\" transform=\"translate(375.84,256) rotate(0) scale(1,1)\"><svg x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" viewBox=\"0 0 400 400\" preserveAspectRatio=\"xMidYMid meet\" overflow=\"visible\" filter=\"url(#htxp0fgy0j9zmy9zmd7m)\"><defs><filter id=\"htxp0fgy0j9zmy9zmd7m\" color-interpolation-filters=\"sRGB\"><feColorMatrix type=\"matrix\" values=\"0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0 0 0 1 0\"/><feColorMatrix type=\"matrix\" values=\"0.8549019607843137 0 0 0 0  0 0.1607843137254902 0 0 0  0 0 0.10980392156862745 0 0  0 0 0 1 0\"/></filter></defs>\n    <polygon fill=\"#ffff00\" stroke=\"#000000\" stroke-width=\"5px\" points=\"168,232 0,280 0,120 168,168 120,0 280,0 232,168 400,120 400,280 232,232 280,400 120,400\"/>\n</svg><rect x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"320\" fill=\"#FFFFFF\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"cross\">\n        <rect x=\"208\" y=\"0\" width=\"64\" height=\"320\" fill=\"#DA291C\" opacity=\"1\"/>\n        <rect x=\"0\" y=\"128\" width=\"480\" height=\"64\" fill=\"#DA291C\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"mjy72e8q9kimya05jhx\" transform=\"translate(104.16,64) rotate(0) scale(1,1)\"><svg x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" viewBox=\"0 0 400 400\" preserveAspectRatio=\"xMidYMid meet\" overflow=\"visible\" filter=\"url(#htmjy72e8q9kimya05jhx)\"><defs><filter id=\"htmjy72e8q9kimya05jhx\" color-interpolation-filters=\"sRGB\"><feColorMatrix type=\"matrix\" values=\"0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0 0 0 1 0\"/><feColorMatrix type=\"matrix\" values=\"0.8549019607843137 0 0 0 0  0 0.1607843137254902 0 0 0  0 0 0.10980392156862745 0 0  0 0 0 1 0\"/></filter></defs>\n    <polygon fill=\"#ffff00\" stroke=\"#000000\" stroke-width=\"5px\" points=\"168,232 0,280 0,120 168,168 120,0 280,0 232,168 400,120 400,280 232,232 280,400 120,400\"/>\n</svg><rect x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"9mt8t237q0hmya05jhx\" transform=\"translate(375.84,64) rotate(0) scale(1,1)\"><svg x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" viewBox=\"0 0 400 400\" preserveAspectRatio=\"xMidYMid meet\" overflow=\"visible\" filter=\"url(#ht9mt8t237q0hmya05jhx)\"><defs><filter id=\"ht9mt8t237q0hmya05jhx\" color-interpolation-filters=\"sRGB\"><feColorMatrix type=\"matrix\" values=\"0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0 0 0 1 0\"/><feColorMatrix type=\"matrix\" values=\"0.8549019607843137 0 0 0 0  0 0.1607843137254902 0 0 0  0 0 0.10980392156862745 0 0  0 0 0 1 0\"/></filter></defs>\n    <polygon fill=\"#ffff00\" stroke=\"#000000\" stroke-width=\"5px\" points=\"168,232 0,280 0,120 168,168 120,0 280,0 232,168 400,120 400,280 232,232 280,400 120,400\"/>\n</svg><rect x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"z1wwtgv56sjmya05jhx\" transform=\"translate(104.16,256) rotate(0) scale(1,1)\"><svg x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" viewBox=\"0 0 400 400\" preserveAspectRatio=\"xMidYMid meet\" overflow=\"visible\" filter=\"url(#htz1wwtgv56sjmya05jhx)\"><defs><filter id=\"htz1wwtgv56sjmya05jhx\" color-interpolation-filters=\"sRGB\"><feColorMatrix type=\"matrix\" values=\"0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0 0 0 1 0\"/><feColorMatrix type=\"matrix\" values=\"0.8549019607843137 0 0 0 0  0 0.1607843137254902 0 0 0  0 0 0.10980392156862745 0 0  0 0 0 1 0\"/></filter></defs>\n    <polygon fill=\"#ffff00\" stroke=\"#000000\" stroke-width=\"5px\" points=\"168,232 0,280 0,120 168,168 120,0 280,0 232,168 400,120 400,280 232,232 280,400 120,400\"/>\n</svg><rect x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"e0ym1i8k78vmya05jhx\" transform=\"translate(375.84,256) rotate(0) scale(1,1)\"><svg x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" viewBox=\"0 0 400 400\" preserveAspectRatio=\"xMidYMid meet\" overflow=\"visible\" filter=\"url(#hte0ym1i8k78vmya05jhx)\"><defs><filter id=\"hte0ym1i8k78vmya05jhx\" color-interpolation-filters=\"sRGB\"><feColorMatrix type=\"matrix\" values=\"0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0.4485 0.8805 0.171 0 0  0 0 0 1 0\"/><feColorMatrix type=\"matrix\" values=\"0.8549019607843137 0 0 0 0  0 0.1607843137254902 0 0 0  0 0 0.10980392156862745 0 0  0 0 0 1 0\"/></filter></defs>\n    <polygon fill=\"#ffff00\" stroke=\"#000000\" stroke-width=\"5px\" points=\"168,232 0,280 0,120 168,168 120,0 280,0 232,168 400,120 400,280 232,232 280,400 120,400\"/>\n</svg><rect x=\"-31.200000000000003\" y=\"-31.200000000000003\" width=\"62.400000000000006\" height=\"62.400000000000006\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
  "template": {
   "format": "quickflags-template",
   "formatVersion": 1,
   "app": "quickflags.app",
   "exportedAt": "2026-12-30T00:00:00.000Z",
   "design": {
-   "id": "kz4n4d9f8mqmy9zmd7m",
+   "id": "d4zaxbs7lamya05jhx",
    "ver": 2,
    "name": "Georgia",
    "canvasRatio": "3:2",
    "layers": [
     {
-     "id": "85ttf26r5j8my9zmd7m",
+     "id": "lbt8kauv9mya05jhx",
      "visible": true,
      "expanded": false,
      "type": "hstripes",
@@ -51,7 +51,7 @@
      ]
     },
     {
-     "id": "535i7azpsx8my9zmd7m",
+     "id": "4jfpcgn5lopmya05jhx",
      "visible": true,
      "expanded": false,
      "type": "overlay",
@@ -65,7 +65,7 @@
    ],
    "emblems": [
     {
-     "id": "zusnoogyabnmy9zmd7m",
+     "id": "mjy72e8q9kimya05jhx",
      "x": 21.7,
      "y": 20,
      "rotate": 0,
@@ -89,7 +89,7 @@
      "_svgContent": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\">\n    <polygon fill=\"#ffff00\" stroke=\"#000000\" stroke-width=\"5px\" points=\"168,232 0,280 0,120 168,168 120,0 280,0 232,168 400,120 400,280 232,232 280,400 120,400\" />\n</svg>\n"
     },
     {
-     "id": "fwri6ix0g27my9zmd7m",
+     "id": "9mt8t237q0hmya05jhx",
      "x": 78.3,
      "y": 20,
      "rotate": 0,
@@ -113,7 +113,7 @@
      "_svgContent": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\">\n    <polygon fill=\"#ffff00\" stroke=\"#000000\" stroke-width=\"5px\" points=\"168,232 0,280 0,120 168,168 120,0 280,0 232,168 400,120 400,280 232,232 280,400 120,400\" />\n</svg>\n"
     },
     {
-     "id": "3f3hjw01hiymy9zmd7m",
+     "id": "z1wwtgv56sjmya05jhx",
      "x": 21.7,
      "y": 80,
      "rotate": 0,
@@ -137,7 +137,7 @@
      "_svgContent": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\">\n    <polygon fill=\"#ffff00\" stroke=\"#000000\" stroke-width=\"5px\" points=\"168,232 0,280 0,120 168,168 120,0 280,0 232,168 400,120 400,280 232,232 280,400 120,400\" />\n</svg>\n"
     },
     {
-     "id": "xp0fgy0j9zmy9zmd7m",
+     "id": "e0ym1i8k78vmya05jhx",
      "x": 78.3,
      "y": 80,
      "rotate": 0,
@@ -163,12 +163,12 @@
    ],
    "flagShape": "rect32",
    "stackOrder": [
-    "85ttf26r5j8my9zmd7m",
-    "535i7azpsx8my9zmd7m",
-    "zusnoogyabnmy9zmd7m",
-    "fwri6ix0g27my9zmd7m",
-    "3f3hjw01hiymy9zmd7m",
-    "xp0fgy0j9zmy9zmd7m"
+    "lbt8kauv9mya05jhx",
+    "4jfpcgn5lopmya05jhx",
+    "mjy72e8q9kimya05jhx",
+    "9mt8t237q0hmya05jhx",
+    "z1wwtgv56sjmya05jhx",
+    "e0ym1i8k78vmya05jhx"
    ]
   },
   "assets": {

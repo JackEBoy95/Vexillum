@@ -76,21 +76,21 @@ function shell({ title, description, canonical, body, jsonld }) {
   <meta property="og:image" content="${SITE}/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="${canonical}">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4069101395475946" crossorigin="anonymous"></script>
   ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
   <style>${STYLE}</style>
 </head>
 <body>
 <nav id="site-nav">
-  <a href="../index.html" class="logo">Quick Flags</a>
-  <a href="../inspire.html" class="nav-link">Inspire</a>
-  <a href="../learn.html" class="nav-link">Learn</a>
-  <a href="index.html" class="nav-link active">Templates</a>
+  <a href="/" class="logo">Quick Flags</a>
+  <a href="/inspire.html" class="nav-link">Inspire</a>
+  <a href="/learn.html" class="nav-link">Learn</a>
+  <a href="/templates/" class="nav-link active">Templates</a>
   <span class="nav-spacer"></span>
   ${BUYMEACOFFEE_URL ? `<a href="${BUYMEACOFFEE_URL}" class="nav-link" target="_blank" rel="noopener">☕ Buy me a coffee</a>` : ''}
-  <a href="../index.html" class="nav-cta">Design a Flag →</a>
+  <a href="/" class="nav-cta">Design a Flag →</a>
 </nav>
 <main class="page-wrap">
 ${body}
@@ -119,7 +119,7 @@ function loadBundles() {
 function postHtml(p, tpl, link) {
   return `<article class="post">
       <time datetime="${esc(p.date)}">${fmtDate(p.date)}</time>
-      <h3>${link ? `<a href="${tpl.slug}.html#blog" style="color:inherit;text-decoration:none">${esc(p.title)}</a>` : esc(p.title)}</h3>
+      <h3>${link ? `<a href="/templates/${tpl.slug}#blog" style="color:inherit;text-decoration:none">${esc(p.title)}</a>` : esc(p.title)}</h3>
       ${(p.body || []).map(x => `<p>${esc(x)}</p>`).join('\n      ')}
     </article>`;
 }
@@ -128,7 +128,7 @@ function templatePage(t, all) {
   const d = { ...t.template.design }; d.ver = d.ver || 1;
   // leave fetched artwork out of the link (the editor re-downloads it) so URLs stay short
   d.emblems = (d.emblems || []).map(({ _svgContent, ...e }) => e);
-  const remix = `../index.html#d=${b64(d)}`;
+  const remix = `/#d=${b64(d)}`;
   const canonical = `${SITE}/templates/${t.slug}`;
   const description = t.description || `Free editable ${t.title}. Open it in the Quick Flags editor, change colours, shapes and symbols, and download SVG or PNG.`;
   // three neighbours from the same category, so every page gets linked to
@@ -136,7 +136,7 @@ function templatePage(t, all) {
   const i = peers.findIndex(x => x.slug === t.slug);
   const related = [1, 2, 3].map(n => peers[(i + n) % peers.length]).filter((x, k, a) => x && x.slug !== t.slug && a.indexOf(x) === k);
   const body = `
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Templates</a><span>/</span><span>${esc(t.title)}</span></nav>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/templates/">Templates</a><span>/</span><span>${esc(t.title)}</span></nav>
   <section class="hero">
     <div class="flag-box">${cleanSvg(t.previewSvg, 'hero')}</div>
     <div>
@@ -145,7 +145,7 @@ function templatePage(t, all) {
       <p class="lede">${esc(description)}</p>
       <div class="btn-row">
         <a class="btn primary" href="${remix}">Edit this template →</a>
-        <a class="btn" href="${t.slug}.qflag.json" download>Download template file</a>
+        <a class="btn" href="/templates/${t.slug}.qflag.json" download>Download template file</a>
       </div>
     </div>
   </section>
@@ -163,28 +163,28 @@ function templatePage(t, all) {
 }
 
 function cardHtml(t) {
-  return `<a class="card" href="${t.slug}.html"><div class="flag-box">${cleanSvg(t.previewSvg, t.slug.replace(/[^a-z0-9]/g, ''))}</div><div class="meta">${esc(t.title)}<small>${esc(t.category || '')}</small></div></a>`;
+  return `<a class="card" href="/templates/${t.slug}"><div class="flag-box">${cleanSvg(t.previewSvg, t.slug.replace(/[^a-z0-9]/g, ''))}</div><div class="meta">${esc(t.title)}<small>${esc(t.category || '')}</small></div></a>`;
 }
 
 function indexPage(all) {
   const body = `
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Templates</span></nav>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Templates</span></nav>
   <section style="padding:32px 0 8px">
     <div class="label">Free &amp; editable</div>
     <h1 style="font-size:clamp(26px,5vw,42px);margin:6px 0 10px;color:var(--text)">Flag templates</h1>
     <p class="lede">Every template opens in the Quick Flags editor with all its layers intact. Change anything, then export SVG or PNG.</p>
   </section>
   ${[...new Set(all.map(t => t.category))].sort().map(c => `<h2>${esc(c)}</h2>\n  <div class="grid">${all.filter(t => t.category === c).map(cardHtml).join('')}</div>`).join('\n  ') || '<p>No templates published yet.</p>'}
-  <p style="margin-top:28px"><a href="blog.html">Read the template blog →</a></p>`;
+  <p style="margin-top:28px"><a href="/templates/blog">Read the template blog →</a></p>`;
   return shell({ title: 'Free Editable Flag Templates | Quick Flags', description: 'Browse free, fully editable flag templates. Open any one in the Quick Flags editor, restyle it and export SVG or PNG.', canonical: `${SITE}/templates/`, body });
 }
 
 function blogPage(all) {
   const posts = all.flatMap(t => t.posts.map(p => ({ p, t }))).sort((a, b) => (a.p.date < b.p.date ? 1 : -1));
   const body = `
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Templates</a><span>/</span><span>Blog</span></nav>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/templates/">Templates</a><span>/</span><span>Blog</span></nav>
   <h1 style="font-size:clamp(26px,5vw,42px);margin:28px 0 18px;color:var(--text)">Template blog</h1>
-  ${posts.map(({ p, t }) => `<div>${postHtml(p, t, true)}<p style="margin:-6px 0 14px 4px;font-size:13px">Template: <a href="${t.slug}.html">${esc(t.title)}</a></p></div>`).join('\n  ') || '<p>No posts yet.</p>'}`;
+  ${posts.map(({ p, t }) => `<div>${postHtml(p, t, true)}<p style="margin:-6px 0 14px 4px;font-size:13px">Template: <a href="/templates/${t.slug}">${esc(t.title)}</a></p></div>`).join('\n  ') || '<p>No posts yet.</p>'}`;
   return shell({ title: 'Flag Template Blog | Quick Flags', description: 'Notes, design histories and tips for every Quick Flags template.', canonical: `${SITE}/templates/blog`, body });
 }
 
