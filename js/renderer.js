@@ -85,6 +85,7 @@ const BASIC_SHAPES = {
   lightning:  { label: 'Lightning ⚡',  path: '<polygon points="60,4 28,52 50,52 40,96 74,44 50,44"/>' },
   arrowup:    { label: 'Arrow ↑',      path: '<path d="M37,95 L37,38 L18,38 L50,5 L82,38 L63,38 L63,95 Z"/>' },
   arrowdown:  { label: 'Arrow ↓',      path: '<path d="M37,5 L37,62 L18,62 L50,95 L82,62 L63,62 L63,5 Z"/>' },
+  mapleleaf:  { label: 'Maple Leaf',  path: '<polygon points="50,2 59,20 69,15 64,46 78,32 81,40 96,37 91,56 98,60 72,79 75,88 52,84 53,99 47,99 48,84 25,88 28,79 2,60 9,56 4,37 19,40 22,32 36,46 31,15 41,20"/>' },
   shieldemb:  { label: 'Shield',       path: '<path d="M10,8 L90,8 L90,58 C90,82 70,94 50,97 C30,94 10,82 10,58 Z"/>' },
   diamondthin:{ label: 'Tall Diamond', path: '<polygon points="50,3 72,50 50,97 28,50"/>' },
   wavyband:   { label: 'Wavy Band',    path: '<path d="M0,50 Q6.25,20 12.5,50 Q18.75,80 25,50 Q31.25,20 37.5,50 Q43.75,80 50,50 Q56.25,20 62.5,50 Q68.75,80 75,50 Q81.25,20 87.5,50 Q93.75,80 100,50 L100,65 Q93.75,95 87.5,65 Q81.25,35 75,65 Q68.75,95 62.5,65 Q56.25,35 50,65 Q43.75,95 37.5,65 Q31.25,35 25,65 Q18.75,95 12.5,65 Q6.25,35 0,65 Z"/>', defaultScaleX: 5, defaultScaleY: 0.6 },
@@ -134,7 +135,7 @@ const FLAG_SHAPES = {
   },
   nepal: {
     label: 'Nepal\n(approx)', w: 300, h: 380, dispW: 300, dispH: 380,
-    clip: '0,0 190,95 0,190 270,380 0,380',
+    clip: '0,0 270,180 100,180 290,380 0,380',
     icon: `<polygon points="0,0 20,10 0,20 28,38 0,38"/>`,
   },
   battle: {
@@ -1205,6 +1206,25 @@ function renderEmblemEl(svgEl, emblem, selected, multiSelected) {
   g.setAttribute('transform',
     `translate(${px},${py}) rotate(${emblem.rotate || 0}) scale(${sx},${sy})`);
 
+  // Flag-inside-a-flag (e.g. the Union Jack on Australia): a whole design drawn as one symbol
+  if (emblem.type === 'design' && emblem.inner) {
+    const shape = FLAG_SHAPES[emblem.inner.flagShape] || FLAG_SHAPES.rect32;
+    const iw = w, ih = w * shape.h / shape.w * (sym / sxm);
+    const inner = { ...emblem.inner, emblems: (emblem.inner.emblems || []).map(e =>
+      (!e._svgContent && e.slug && !e.type) ? { ...e, _svgContent: getIconSvg(e.slug) } : e) };
+    const nested = makeThumbnail(inner);
+    nested.setAttribute('x', -iw / 2); nested.setAttribute('y', -ih / 2);
+    nested.setAttribute('width', iw); nested.setAttribute('height', ih);
+    nested.setAttribute('preserveAspectRatio', 'none');
+    nested.style.pointerEvents = 'none';
+    nested.querySelectorAll('.render-emblem').forEach(n => { n.classList.remove('render-emblem'); delete n.dataset.emblemId; });
+    g.appendChild(nested);
+    g.appendChild(_makeHitbox(iw / 2, ih / 2));
+    if (selected) _appendEmblemHandles(g, iw / 2, ih / 2);
+    svgEl.appendChild(g);
+    return;
+  }
+
   // Shape emblem — render a basic geometric shape
   if (emblem.type === 'shape') {
     const shapeDef = BASIC_SHAPES[emblem.shapeKey];
@@ -1520,8 +1540,10 @@ function _applyHeraldicColourMap(svgStr, colourMap) {
 // ---- Thumbnail ----
 // Returns an SVG element (60x40) for use in layer cards / saved designs
 
+let _thumbSeq = 0;
 function makeThumbnail(des) {
   migrateDesign(des);
+  const clipId = `thumb-clip-${_thumbSeq++}`; // unique: thumbnails can be nested and exported
   const shapeId = des.flagShape || 'rect32';
   const shape = FLAG_SHAPES[shapeId] || FLAG_SHAPES.rect32;
   // renderLayer() uses global CANVAS_W/H — save and override so overlays
@@ -1536,13 +1558,13 @@ function makeThumbnail(des) {
   if (shape.clip || shape.clipD) {
     const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
     if (shape.clip) {
-      defs.innerHTML = `<clipPath id="thumb-clip"><polygon points="${shape.clip}"/></clipPath>`;
+      defs.innerHTML = `<clipPath id="${clipId}"><polygon points="${shape.clip}"/></clipPath>`;
     } else {
-      defs.innerHTML = `<clipPath id="thumb-clip"><path d="${shape.clipD}"/></clipPath>`;
+      defs.innerHTML = `<clipPath id="${clipId}"><path d="${shape.clipD}"/></clipPath>`;
     }
     svg.appendChild(defs);
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.setAttribute('clip-path', 'url(#thumb-clip)');
+    g.setAttribute('clip-path', `url(#${clipId})`);
     des.layers.forEach(layer => {
       if (!layer.visible) return;
       const lg = document.createElementNS('http://www.w3.org/2000/svg', 'g');

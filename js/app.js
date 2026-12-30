@@ -3070,6 +3070,7 @@ function groupEmblems() {
 
   const children = ids.map(id => design.emblems.find(em => em.id === id)).filter(Boolean);
   if (children.length < 2) { showToast('Select 2+ icons to group', ''); return; }
+  if (children.some(c => c.type === 'design')) { showToast('A flag inside a flag cannot be grouped', ''); return; }
   if (children.some(c => c.repeat)) { showToast('Remove the repeat before grouping', ''); return; }
 
   // Compute centroid
@@ -4194,11 +4195,44 @@ const FLAG_TEMPLATES = [
 // Template parameters were authored before overlay thickness was unified (v1); migrateDesign converts them.
 FLAG_TEMPLATES.forEach(t => { const make = t.design; t.design = () => ({ ...make(), ver: 1 }); });
 
+let _insetMode = false; // templates menu is being used to put a flag inside the current one
+
+function insertDesignEmblem(inner, name) {
+  const copy = serializeDesign(inner);
+  const shape = FLAG_SHAPES[copy.flagShape] || FLAG_SHAPES.rect32;
+  const size = 40, hPct = size * shape.h / shape.w * CANVAS_W / CANVAS_H;
+  const emblem = { id: uuid(), type: 'design', label: name, category: 'Flag', inner: copy,
+    x: size / 2, y: hPct / 2, size, rotate: 0, flipX: false, flipY: false, scaleX: 1, scaleY: 1, opacity: 100,
+    strokeColor: '#000000', strokeWidth: 0, fg: '#ffffff', bg: 'transparent' };
+  design.emblems.push(emblem);
+  selectedEmblemId = emblem.id;
+  _commitChange();
+}
+
 function buildTemplatesGrid() {
   const grid = document.getElementById('templates-grid');
   if (!grid) return;
   grid.innerHTML = '';
-  FLAG_TEMPLATES.forEach((tpl, i) => {
+  let saved = [];
+  if (_insetMode) {
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) {}
+  }
+  const list = [
+    ...saved.filter(d => d && d.layers).map(d => ({ name: d.name || 'Untitled', group: 'Your saved designs',
+      design: () => JSON.parse(JSON.stringify({ ...d, emblems: d.emblems || [] })) })),
+    ...FLAG_TEMPLATES,
+  ];
+  const order = ['Your saved designs', 'Layouts', 'Europe', 'Americas', 'Africa', 'Asia', 'Oceania'];
+  list.sort((a, b) => order.indexOf(a.group || 'Layouts') - order.indexOf(b.group || 'Layouts'));
+  let group = null;
+  list.forEach(tpl => {
+    if ((tpl.group || 'Layouts') !== group) {
+      group = tpl.group || 'Layouts';
+      const head = document.createElement('div');
+      head.className = 'template-group';
+      head.textContent = group;
+      grid.appendChild(head);
+    }
     const card = document.createElement('div');
     card.className = 'template-card';
     card.title = tpl.name;
@@ -4211,10 +4245,15 @@ function buildTemplatesGrid() {
 
     const lbl = document.createElement('div');
     lbl.className = 'template-card-label';
-    lbl.textContent = tpl.name;
+    lbl.textContent = tpl.name + (tpl.simple ? ' (simplified)' : '');
     card.appendChild(lbl);
 
     card.addEventListener('click', () => {
+      if (_insetMode) {
+        insertDesignEmblem(tpl.design(), tpl.name);
+        document.getElementById('templates-modal').classList.add('hidden');
+        return;
+      }
       if (design.layers.length > 0 || design.emblems.length > 0) {
         if (!confirm(`Load "${tpl.name}"? Your current design will be replaced.`)) return;
       }
@@ -4236,10 +4275,17 @@ function bindTemplatesModal() {
   const close = document.getElementById('templates-close');
   if (!btn || !modal) return;
 
-  btn.addEventListener('click', () => {
+  const open = inset => {
+    _insetMode = inset;
+    modal.querySelector('h2').textContent = inset ? 'Add a flag inside yours' : 'Flag Templates';
+    modal.querySelector('h2 + p').textContent = inset
+      ? 'Pick a flag to place in the corner. Drag it to move it, pull a handle to resize.'
+      : 'Click a template to load it. Your current design will be replaced.';
     buildTemplatesGrid();
     modal.classList.remove('hidden');
-  });
+  };
+  btn.addEventListener('click', () => open(false));
+  document.getElementById('btn-add-flag')?.addEventListener('click', () => open(true));
   if (close) close.addEventListener('click', () => modal.classList.add('hidden'));
   modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
 }
