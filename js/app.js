@@ -3950,6 +3950,14 @@ function bindPreviewModal() {
     modal.classList.remove('hidden');
   }
 
+  // The preview and export checkboxes are one setting
+  const wmPreview = document.getElementById('preview-watermark');
+  const wmExport  = document.getElementById('export-watermark');
+  if (wmPreview && wmExport) {
+    wmPreview.addEventListener('change', () => { wmExport.checked = wmPreview.checked; openPreview(); });
+    btn.addEventListener('click', () => { wmPreview.checked = wmExport.checked; });
+  }
+
   btn.addEventListener('click', openPreview);
   close.addEventListener('click', () => modal.classList.add('hidden'));
   modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });

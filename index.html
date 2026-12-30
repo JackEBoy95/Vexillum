@@ -55,6 +55,7 @@
     <a href="learn.html" class="header-nav-link">Learn</a>
     <a href="templates/index.html" class="header-nav-link">Templates</a>
     <a href="blog.html" class="header-nav-link">Gallery</a>
+    <a href="#" id="bmc-header" class="header-nav-link" target="_blank" rel="noopener" title="Buy me a coffee" aria-label="Buy me a coffee" hidden>☕</a>
     <input id="design-name" type="text" value="Untitled Flag" spellcheck="false" autocomplete="off" title="Click to rename your design">
     <div class="header-spacer"></div>
     <button class="header-btn" id="btn-random" title="Generate a random flag">
@@ -539,6 +540,10 @@
     <button id="preview-close" class="modal-close" title="Close">×</button>
     <h2 style="margin-bottom:12px;">Preview</h2>
     <div id="preview-flag-wrap"></div>
+    <label class="export-watermark-row" style="justify-content:center;margin-top:10px;">
+      <input type="checkbox" id="preview-watermark" checked>
+      <span>Include <strong>quickflags.app</strong> watermark</span>
+    </label>
     <div class="preview-actions" style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
       <button class="header-btn primary" id="preview-export-png">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1128,8 +1133,8 @@
 <script src="js/heraldic-icons.js?v=8"></script>
 <script src="js/palettes.js?v=7"></script>
 <script src="js/renderer.js?v=15"></script>
-<script src="js/app.js?v=16"></script>
-<script src="js/config.js?v=2"></script>
+<script src="js/app.js?v=17"></script>
+<script src="js/config.js?v=3"></script>
 
 <div id="site-credit">Icons by <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (CC BY 3.0) · Heraldic charges from <a href="https://drawshield.net" target="_blank" rel="noopener">DrawShield</a> and <a href="https://github.com/Azgaar/Armoria" target="_blank" rel="noopener">Armoria</a></div>
 

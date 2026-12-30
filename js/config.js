@@ -3,8 +3,11 @@
 // "Buy me a coffee" link in the editor menu. Leave empty to keep it hidden.
 const BUYMEACOFFEE_URL = 'https://buymeacoffee.com/quickflags';
 (function () {
-  const a = document.getElementById('bmc-link');
-  if (a && BUYMEACOFFEE_URL) { a.href = BUYMEACOFFEE_URL; a.hidden = false; }
+  if (!BUYMEACOFFEE_URL) return;
+  ['bmc-link', 'bmc-header'].forEach(id => {
+    const a = document.getElementById(id);
+    if (a) { a.href = BUYMEACOFFEE_URL; a.hidden = false; }
+  });
 })();
 
 // Developer tools are never shipped: they only load when the site is served from your own machine.
