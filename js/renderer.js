@@ -1617,7 +1617,11 @@ function _renderTextContent(g, emblem, sz, root) {
       pathEl.setAttribute('id', pathId);
       // arc > 0 = text curves up (smiling arc), arc < 0 = text curves down
       const sweep = arc > 0 ? 1 : 0;
-      pathEl.setAttribute('d', `M ${-r},0 A ${r},${r} 0 0 ${sweep} ${r},0`);
+      // The middle of the words sits on the emblem's x/y, so curved text is dragged by the words.
+      // The circle's centre is below them for an arch (arc > 0) and above for a smile (arc < 0).
+      const mid = fontSize * 0.35;                    // baseline offset to centre the letters
+      const end = mid + (arc > 0 ? r : -r);
+      pathEl.setAttribute('d', `M ${-r},${end} A ${r},${r} 0 0 ${sweep} ${r},${end}`);
       defs.appendChild(pathEl);
     }
 
