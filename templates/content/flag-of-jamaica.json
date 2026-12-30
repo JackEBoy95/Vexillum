@@ -1,0 +1,110 @@
+{
+ "slug": "flag-of-jamaica",
+ "title": "How to make the flag of Jamaica",
+ "category": "Americas flags",
+ "description": "Build the flag of Jamaica in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "A gold saltire dividing green and black triangles."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Click the flag shape button and choose Wide 2:1.",
+  "Open the Horizontal Stripes layer and set its colour to #009B3A.",
+  "Click Overlay, choose Triangle, set the colour to #000000 and leave the other settings as they are.",
+  "Click Overlay, choose Triangle, set the colour to #000000 and set Side 1.",
+  "Click Overlay, choose Saltire (X), set the colour to #FED100 and set Thickness % 16.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of Jamaica",
+   "body": [
+    "A gold saltire dividing green and black triangles.",
+    "Lay the green field, add a black triangle from each side, then put the saltire on top to tidy the joins.",
+    "The finished design uses 4 layers."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"240\" viewBox=\"0 0 480 240\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"240\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"240\" fill=\"#009B3A\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"triangle\"><polygon points=\"0,0 240,120 0,240\" fill=\"#000000\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"triangle\"><polygon points=\"480,0 240,120 480,240\" fill=\"#000000\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"saltire\">\n        <g opacity=\"1\">\n          <rect x=\"220.8\" y=\"-148.32815729997475\" width=\"38.4\" height=\"536.6563145999495\" transform=\"rotate(63.43494882292201 240 120)\" fill=\"#FED100\"/>\n          <rect x=\"220.8\" y=\"-148.32815729997475\" width=\"38.4\" height=\"536.6563145999495\" transform=\"rotate(-63.43494882292201 240 120)\" fill=\"#FED100\"/>\n        </g></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "9ryhbtqcowsmy9zmd9c",
+   "ver": 2,
+   "name": "Jamaica",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "jehbyhavc1my9zmd9c",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#009B3A",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "id": "k8bhvnhf2jmy9zmd9c",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "triangle",
+     "color": "#000000",
+     "opacity": 100,
+     "params": {
+      "depth": 50,
+      "side": 0,
+      "span": 100,
+      "offset": 0
+     }
+    },
+    {
+     "id": "xnm62h7v3tnmy9zmd9c",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "triangle",
+     "color": "#000000",
+     "opacity": 100,
+     "params": {
+      "depth": 50,
+      "side": 1,
+      "span": 100,
+      "offset": 0
+     }
+    },
+    {
+     "id": "01xufddb3u3smy9zmd9c",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "saltire",
+     "color": "#FED100",
+     "opacity": 100,
+     "params": {
+      "thickness": 16
+     }
+    }
+   ],
+   "emblems": [],
+   "flagShape": "rect21",
+   "stackOrder": [
+    "jehbyhavc1my9zmd9c",
+    "k8bhvnhf2jmy9zmd9c",
+    "xnm62h7v3tnmy9zmd9c",
+    "01xufddb3u3smy9zmd9c"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "slug": "flag-of-ghana",
+ "title": "How to make the flag of Ghana",
+ "category": "Africa flags",
+ "description": "Build the flag of Ghana in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "Three stripes with a black star."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Keep the default 3:2 flag shape.",
+  "Open the Horizontal Stripes layer and use “+ Add band” until there are 3. From the top set #CE1126, #FCD116, #006B3F.",
+  "In the Shapes tab, click Star 5pt. Set its colour to #000000 and Size 24. Place it at X 50, Y 50.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of Ghana",
+   "body": [
+    "Three stripes with a black star.",
+    "One stripe layer and one symbol, centred on the gold band.",
+    "The finished design uses 1 layer and 1 symbol."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"106.66666666666666\" fill=\"#CE1126\" opacity=\"1\"/><rect x=\"0\" y=\"106.66666666666666\" width=\"480\" height=\"106.66666666666666\" fill=\"#FCD116\" opacity=\"1\"/><rect x=\"0\" y=\"213.33333333333331\" width=\"480\" height=\"106.66666666666666\" fill=\"#006B3F\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"siuiukvruddmy9zmdah\" transform=\"translate(240,160) rotate(0) scale(1,1)\"><svg x=\"-57.599999999999994\" y=\"-57.599999999999994\" width=\"115.19999999999999\" height=\"115.19999999999999\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#000000\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-57.599999999999994\" y=\"-57.599999999999994\" width=\"115.19999999999999\" height=\"115.19999999999999\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "kn0z8xumh4jmy9zmdah",
+   "ver": 2,
+   "name": "Ghana",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "85k9bptnr33my9zmdah",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#CE1126",
+       "weight": 1
+      },
+      {
+       "color": "#FCD116",
+       "weight": 1
+      },
+      {
+       "color": "#006B3F",
+       "weight": 1
+      }
+     ]
+    }
+   ],
+   "emblems": [
+    {
+     "id": "siuiukvruddmy9zmdah",
+     "x": 50,
+     "y": 50,
+     "rotate": 0,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#000000",
+     "bg": "transparent",
+     "type": "shape",
+     "shapeKey": "star5",
+     "label": "Star 5pt",
+     "category": "Shape",
+     "size": 24,
+     "_svgContent": null
+    }
+   ],
+   "flagShape": "rect32",
+   "stackOrder": [
+    "85k9bptnr33my9zmdah",
+    "siuiukvruddmy9zmdah"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

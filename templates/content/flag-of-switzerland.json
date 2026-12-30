@@ -1,0 +1,98 @@
+{
+ "slug": "flag-of-switzerland",
+ "title": "How to make the flag of Switzerland",
+ "category": "Europe flags",
+ "description": "Build the flag of Switzerland in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "A square flag with a short-armed white cross."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Click the flag shape button and choose Square 1:1.",
+  "Open the Horizontal Stripes layer and set its colour to #DA291C.",
+  "Click Overlay, choose Box, set the colour to #FFFFFF and set Width % 62.5, Height % 18.8.",
+  "Click Overlay, choose Box, set the colour to #FFFFFF and set Width % 18.8, Height % 62.5.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of Switzerland",
+   "body": [
+    "A square flag with a short-armed white cross.",
+    "The Cross overlay runs edge to edge, so the Swiss cross is made from two Box overlays instead.",
+    "The finished design uses 3 layers."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"360\" height=\"360\" viewBox=\"0 0 360 360\"><defs><clipPath id=\"flag-clip\"><rect width=\"360\" height=\"360\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"360\" fill=\"#DA291C\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"box\"><rect x=\"67.5\" y=\"146.25\" width=\"225\" height=\"67.5\" rx=\"0\" fill=\"#FFFFFF\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"box\"><rect x=\"146.25\" y=\"67.5\" width=\"67.5\" height=\"225\" rx=\"0\" fill=\"#FFFFFF\" opacity=\"1\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "bj8khfcggumy9zmd7a",
+   "ver": 2,
+   "name": "Switzerland",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "irwj15cb8kimy9zmd7a",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#DA291C",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "id": "uq08tizbgqmy9zmd7a",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "box",
+     "color": "#FFFFFF",
+     "opacity": 100,
+     "params": {
+      "width": 62.5,
+      "height": 18.75,
+      "offsetX": 0,
+      "offsetY": 0,
+      "radius": 0
+     }
+    },
+    {
+     "id": "jzi8cyfbcjnmy9zmd7a",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "box",
+     "color": "#FFFFFF",
+     "opacity": 100,
+     "params": {
+      "width": 18.75,
+      "height": 62.5,
+      "offsetX": 0,
+      "offsetY": 0,
+      "radius": 0
+     }
+    }
+   ],
+   "emblems": [],
+   "flagShape": "square",
+   "stackOrder": [
+    "irwj15cb8kimy9zmd7a",
+    "uq08tizbgqmy9zmd7a",
+    "jzi8cyfbcjnmy9zmd7a"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

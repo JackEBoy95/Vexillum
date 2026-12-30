@@ -1,0 +1,87 @@
+{
+ "slug": "flag-of-bahamas",
+ "title": "How to make the flag of the Bahamas",
+ "category": "Americas flags",
+ "description": "Build the flag of the Bahamas in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "Three stripes and a black triangle at the hoist."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Click the flag shape button and choose Wide 2:1.",
+  "Open the Horizontal Stripes layer and use “+ Add band” until there are 3. From the top set #00778B, #FFC72C, #00778B.",
+  "Click Overlay, choose Triangle, set the colour to #000000 and set Depth % 43.3.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of the Bahamas",
+   "body": [
+    "Three stripes and a black triangle at the hoist.",
+    "The triangle stops short of the middle, so adjust its Depth until the gold stripe has room.",
+    "The finished design uses 2 layers."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"240\" viewBox=\"0 0 480 240\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"240\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"80\" fill=\"#00778B\" opacity=\"1\"/><rect x=\"0\" y=\"80\" width=\"480\" height=\"80\" fill=\"#FFC72C\" opacity=\"1\"/><rect x=\"0\" y=\"160\" width=\"480\" height=\"80\" fill=\"#00778B\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"triangle\"><polygon points=\"0,0 207.84,120 0,240\" fill=\"#000000\" opacity=\"1\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "61q3teidyvtmy9zmd99",
+   "ver": 2,
+   "name": "Bahamas",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "3du38eopmqgmy9zmd99",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#00778B",
+       "weight": 1
+      },
+      {
+       "color": "#FFC72C",
+       "weight": 1
+      },
+      {
+       "color": "#00778B",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "id": "n1zkij8kgzmy9zmd99",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "triangle",
+     "color": "#000000",
+     "opacity": 100,
+     "params": {
+      "depth": 43.3,
+      "side": 0,
+      "span": 100,
+      "offset": 0
+     }
+    }
+   ],
+   "emblems": [],
+   "flagShape": "rect21",
+   "stackOrder": [
+    "3du38eopmqgmy9zmd99",
+    "n1zkij8kgzmy9zmd99"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "slug": "flag-of-palau",
+ "title": "How to make the flag of Palau",
+ "category": "Oceania flags",
+ "description": "Build the flag of Palau in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "A yellow disc on blue, slightly off centre."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Keep the default 3:2 flag shape.",
+  "Open the Horizontal Stripes layer and set its colour to #0099FF.",
+  "Click Overlay, choose Ring / Arc, set the colour to #FFFF00 and set Thickness % 30, Position X -5.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of Palau",
+   "body": [
+    "A yellow disc on blue, slightly off centre.",
+    "Very close to the Japan and Bangladesh method.",
+    "The finished design uses 2 layers."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"320\" fill=\"#0099FF\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"arc\"><path d=\"M 120,160 A 96,96 0 1,0 312,160 A 96,96 0 1,0 120,160 Z\" fill=\"#FFFF00\" fill-rule=\"evenodd\" opacity=\"1\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "vvtjbz0bicmy9zmdd1",
+   "ver": 2,
+   "name": "Palau",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "dtlxirgwz0umy9zmdd1",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#0099FF",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "id": "ehp88lmkh2emy9zmdd1",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "arc",
+     "color": "#FFFF00",
+     "opacity": 100,
+     "params": {
+      "radius": 30,
+      "thickness": 30,
+      "start": 0,
+      "sweep": 360,
+      "offsetX": -5,
+      "offsetY": 0
+     }
+    }
+   ],
+   "emblems": [],
+   "flagShape": "rect32",
+   "stackOrder": [
+    "dtlxirgwz0umy9zmdd1",
+    "ehp88lmkh2emy9zmdd1"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

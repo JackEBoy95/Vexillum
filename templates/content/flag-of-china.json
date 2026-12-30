@@ -1,0 +1,175 @@
+{
+ "slug": "flag-of-china",
+ "title": "How to make the flag of China",
+ "category": "Asia flags",
+ "description": "Build the flag of China in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "A large star with four smaller ones beside it."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Keep the default 3:2 flag shape.",
+  "Open the Horizontal Stripes layer and set its colour to #DE2910.",
+  "In the Shapes tab, click Star 5pt. Set its colour to #FFDE00 and Size 20. Place it at X 16.7, Y 25.",
+  "In the Shapes tab, click Star 5pt. Set its colour to #FFDE00 and Size 7. Duplicate it (⊕) so there are 4, placed at: X 33.3, Y 10, rotation 20°; X 40, Y 20, rotation 45°; X 40, Y 35; X 33.3, Y 45, rotation 20°.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of China",
+   "body": [
+    "A large star with four smaller ones beside it.",
+    "Place the large star first, then duplicate it, shrink it and rotate each copy slightly.",
+    "The finished design uses 1 layer and 5 symbols."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"320\" fill=\"#DE2910\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"2lbze5xbjlgmy9zmdby\" transform=\"translate(80.16,80) rotate(0) scale(1,1)\"><svg x=\"-48\" y=\"-48\" width=\"96\" height=\"96\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-48\" y=\"-48\" width=\"96\" height=\"96\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"ai3pt4hdtp8my9zmdby\" transform=\"translate(159.83999999999997,32) rotate(20) scale(1,1)\"><svg x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"0jxbrdxfd37kmy9zmdby\" transform=\"translate(192,64) rotate(45) scale(1,1)\"><svg x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"clfo7x3i31imy9zmdby\" transform=\"translate(192,112) rotate(0) scale(1,1)\"><svg x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"dt3a4k24c15my9zmdby\" transform=\"translate(159.83999999999997,144) rotate(20) scale(1,1)\"><svg x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFDE00\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-16.8\" y=\"-16.8\" width=\"33.6\" height=\"33.6\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "vg6n7omu57amy9zmdbx",
+   "ver": 2,
+   "name": "China",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "x51fnak1b4my9zmdbx",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#DE2910",
+       "weight": 1
+      }
+     ]
+    }
+   ],
+   "emblems": [
+    {
+     "id": "2lbze5xbjlgmy9zmdby",
+     "x": 16.7,
+     "y": 25,
+     "rotate": 0,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#FFDE00",
+     "bg": "transparent",
+     "type": "shape",
+     "shapeKey": "star5",
+     "label": "Star 5pt",
+     "category": "Shape",
+     "size": 20,
+     "_svgContent": null
+    },
+    {
+     "id": "ai3pt4hdtp8my9zmdby",
+     "x": 33.3,
+     "y": 10,
+     "rotate": 20,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#FFDE00",
+     "bg": "transparent",
+     "type": "shape",
+     "shapeKey": "star5",
+     "label": "Star 5pt",
+     "category": "Shape",
+     "size": 7,
+     "_svgContent": null
+    },
+    {
+     "id": "0jxbrdxfd37kmy9zmdby",
+     "x": 40,
+     "y": 20,
+     "rotate": 45,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#FFDE00",
+     "bg": "transparent",
+     "type": "shape",
+     "shapeKey": "star5",
+     "label": "Star 5pt",
+     "category": "Shape",
+     "size": 7,
+     "_svgContent": null
+    },
+    {
+     "id": "clfo7x3i31imy9zmdby",
+     "x": 40,
+     "y": 35,
+     "rotate": 0,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#FFDE00",
+     "bg": "transparent",
+     "type": "shape",
+     "shapeKey": "star5",
+     "label": "Star 5pt",
+     "category": "Shape",
+     "size": 7,
+     "_svgContent": null
+    },
+    {
+     "id": "dt3a4k24c15my9zmdby",
+     "x": 33.3,
+     "y": 45,
+     "rotate": 20,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#FFDE00",
+     "bg": "transparent",
+     "type": "shape",
+     "shapeKey": "star5",
+     "label": "Star 5pt",
+     "category": "Shape",
+     "size": 7,
+     "_svgContent": null
+    }
+   ],
+   "flagShape": "rect32",
+   "stackOrder": [
+    "x51fnak1b4my9zmdbx",
+    "2lbze5xbjlgmy9zmdby",
+    "ai3pt4hdtp8my9zmdby",
+    "0jxbrdxfd37kmy9zmdby",
+    "clfo7x3i31imy9zmdby",
+    "dt3a4k24c15my9zmdby"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

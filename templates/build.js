@@ -126,10 +126,15 @@ function postHtml(p, tpl, link) {
 
 function templatePage(t, all) {
   const d = { ...t.template.design }; d.ver = d.ver || 1;
+  // leave fetched artwork out of the link (the editor re-downloads it) so URLs stay short
+  d.emblems = (d.emblems || []).map(({ _svgContent, ...e }) => e);
   const remix = `../index.html#d=${b64(d)}`;
   const canonical = `${SITE}/templates/${t.slug}`;
   const description = t.description || `Free editable ${t.title}. Open it in the Quick Flags editor, change colours, shapes and symbols, and download SVG or PNG.`;
-  const related = all.filter(x => x.slug !== t.slug).slice(0, 3);
+  // three neighbours from the same category, so every page gets linked to
+  const peers = all.filter(x => x.category === t.category);
+  const i = peers.findIndex(x => x.slug === t.slug);
+  const related = [1, 2, 3].map(n => peers[(i + n) % peers.length]).filter((x, k, a) => x && x.slug !== t.slug && a.indexOf(x) === k);
   const body = `
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Templates</a><span>/</span><span>${esc(t.title)}</span></nav>
   <section class="hero">
@@ -169,7 +174,7 @@ function indexPage(all) {
     <h1 style="font-size:clamp(26px,5vw,42px);margin:6px 0 10px;color:var(--text)">Flag templates</h1>
     <p class="lede">Every template opens in the Quick Flags editor with all its layers intact. Change anything, then export SVG or PNG.</p>
   </section>
-  <div class="grid">${all.map(cardHtml).join('') || '<p>No templates published yet.</p>'}</div>
+  ${[...new Set(all.map(t => t.category))].sort().map(c => `<h2>${esc(c)}</h2>\n  <div class="grid">${all.filter(t => t.category === c).map(cardHtml).join('')}</div>`).join('\n  ') || '<p>No templates published yet.</p>'}
   <p style="margin-top:28px"><a href="blog.html">Read the template blog →</a></p>`;
   return shell({ title: 'Free Editable Flag Templates | Quick Flags', description: 'Browse free, fully editable flag templates. Open any one in the Quick Flags editor, restyle it and export SVG or PNG.', canonical: `${SITE}/templates/`, body });
 }

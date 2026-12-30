@@ -1,0 +1,84 @@
+{
+ "slug": "flag-of-benin",
+ "title": "How to make the flag of Benin",
+ "category": "Africa flags",
+ "description": "Build the flag of Benin in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "A vertical green panel beside two horizontal bands."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Keep the default 3:2 flag shape.",
+  "Open the Horizontal Stripes layer and use “+ Add band” until there are 2. From the top set #FCD116, #E8112D.",
+  "Click Overlay, choose Box, set the colour to #008751 and set Width % 40, Height % 100, Position X -30.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of Benin",
+   "body": [
+    "A vertical green panel beside two horizontal bands.",
+    "Make the two bands first, then lay a Box over the left side.",
+    "The finished design uses 2 layers."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"160\" fill=\"#FCD116\" opacity=\"1\"/><rect x=\"0\" y=\"160\" width=\"480\" height=\"160\" fill=\"#E8112D\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"box\"><rect x=\"0\" y=\"0\" width=\"192\" height=\"320\" rx=\"0\" fill=\"#008751\" opacity=\"1\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "s8k74m0lksmy9zmdat",
+   "ver": 2,
+   "name": "Benin",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "x14odih93wmy9zmdat",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#FCD116",
+       "weight": 1
+      },
+      {
+       "color": "#E8112D",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "id": "e2wvpmw6uvnmy9zmdat",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "box",
+     "color": "#008751",
+     "opacity": 100,
+     "params": {
+      "width": 40,
+      "height": 100,
+      "offsetX": -30,
+      "offsetY": 0,
+      "radius": 0
+     }
+    }
+   ],
+   "emblems": [],
+   "flagShape": "rect32",
+   "stackOrder": [
+    "x14odih93wmy9zmdat",
+    "e2wvpmw6uvnmy9zmdat"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

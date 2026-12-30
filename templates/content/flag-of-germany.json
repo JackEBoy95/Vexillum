@@ -1,0 +1,70 @@
+{
+ "slug": "flag-of-germany",
+ "title": "How to make the flag of Germany",
+ "category": "Europe flags",
+ "description": "Build the flag of Germany in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "Three horizontal bands of equal height."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Keep the default 3:2 flag shape.",
+  "Open the Horizontal Stripes layer and use “+ Add band” until there are 3. From the top set #000000, #DD0000, #FFCE00.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of Germany",
+   "body": [
+    "Three horizontal bands of equal height.",
+    "One stripe layer does it all. Add the third band and set the colours from the top down.",
+    "The finished design uses 1 layer."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"106.66666666666666\" fill=\"#000000\" opacity=\"1\"/><rect x=\"0\" y=\"106.66666666666666\" width=\"480\" height=\"106.66666666666666\" fill=\"#DD0000\" opacity=\"1\"/><rect x=\"0\" y=\"213.33333333333331\" width=\"480\" height=\"106.66666666666666\" fill=\"#FFCE00\" opacity=\"1\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "2wgmog5l933my9zmd6m",
+   "ver": 2,
+   "name": "Germany",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "68fgaj32zk8my9zmd6m",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#000000",
+       "weight": 1
+      },
+      {
+       "color": "#DD0000",
+       "weight": 1
+      },
+      {
+       "color": "#FFCE00",
+       "weight": 1
+      }
+     ]
+    }
+   ],
+   "emblems": [],
+   "flagShape": "rect32",
+   "stackOrder": [
+    "68fgaj32zk8my9zmd6m"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

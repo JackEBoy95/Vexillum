@@ -2396,12 +2396,12 @@ function bindEmblemControls() {
   });
   if (ecSizeVal) {
     ecSizeVal.addEventListener('input', e => {
-      const val = Math.max(5, Math.min(80, +e.target.value || 5));
+      const val = Math.max(1, Math.min(80, +e.target.value || 5));
       const em = design.emblems.find(x => x.id === selectedEmblemId);
       if (em) { em.size = val; if (ecSize) ecSize.value = val; onChange(); }
     });
     ecSizeVal.addEventListener('change', e => {
-      const val = Math.max(5, Math.min(80, +e.target.value || 5));
+      const val = Math.max(1, Math.min(80, +e.target.value || 5));
       e.target.value = val;
       const em = design.emblems.find(x => x.id === selectedEmblemId);
       if (em) { em.size = val; if (ecSize) ecSize.value = val; _commitChange(); }
@@ -2525,12 +2525,12 @@ function bindEmblemControls() {
   }
   if (ecScaleXVal) {
     ecScaleXVal.addEventListener('input', e => {
-      const val = Math.max(25, Math.min(500, +e.target.value || 100));
+      const val = Math.max(1, Math.min(500, +e.target.value || 100));
       const em = design.emblems.find(x => x.id === selectedEmblemId);
       if (em) { em.scaleX = val / 100; ecScaleX.value = val; onChange(); }
     });
     ecScaleXVal.addEventListener('change', e => {
-      const val = Math.max(25, Math.min(500, +e.target.value || 100));
+      const val = Math.max(1, Math.min(500, +e.target.value || 100));
       e.target.value = val;
       const em = design.emblems.find(x => x.id === selectedEmblemId);
       if (em) { em.scaleX = val / 100; ecScaleX.value = val; _commitChange(); }
@@ -2544,12 +2544,12 @@ function bindEmblemControls() {
   }
   if (ecScaleYVal) {
     ecScaleYVal.addEventListener('input', e => {
-      const val = Math.max(25, Math.min(500, +e.target.value || 100));
+      const val = Math.max(1, Math.min(500, +e.target.value || 100));
       const em = design.emblems.find(x => x.id === selectedEmblemId);
       if (em) { em.scaleY = val / 100; ecScaleY.value = val; onChange(); }
     });
     ecScaleYVal.addEventListener('change', e => {
-      const val = Math.max(25, Math.min(500, +e.target.value || 100));
+      const val = Math.max(1, Math.min(500, +e.target.value || 100));
       e.target.value = val;
       const em = design.emblems.find(x => x.id === selectedEmblemId);
       if (em) { em.scaleY = val / 100; ecScaleY.value = val; _commitChange(); }
@@ -4259,6 +4259,9 @@ function buildTemplatesGrid() {
       }
       design = tpl.design();
       design.name = tpl.name;
+      // library symbols that had not finished downloading when the menu was opened
+      design.emblems.filter(em => em.heraldic && !em._svgContent).forEach(em =>
+        fetchHeraldicSvg(em.heraldCat, em.heraldSlug).then(svg => { em._svgContent = svg; renderAll(); }));
       selectedEmblemId = null;
       _multiSelect.clear();
       _commitChange();

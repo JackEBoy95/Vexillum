@@ -1,0 +1,81 @@
+{
+ "slug": "flag-of-bangladesh",
+ "title": "How to make the flag of Bangladesh",
+ "category": "Asia flags",
+ "description": "Build the flag of Bangladesh in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "A red disc on green, placed off centre."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Keep the default 3:2 flag shape.",
+  "Open the Horizontal Stripes layer and set its colour to #006A4E.",
+  "Click Overlay, choose Ring / Arc, set the colour to #F42A41 and set Thickness % 30, Position X -5.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of Bangladesh",
+   "body": [
+    "A red disc on green, placed off centre.",
+    "Nudge the disc towards the hoist with Position X.",
+    "The finished design uses 2 layers."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"320\" fill=\"#006A4E\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"arc\"><path d=\"M 120,160 A 96,96 0 1,0 312,160 A 96,96 0 1,0 120,160 Z\" fill=\"#F42A41\" fill-rule=\"evenodd\" opacity=\"1\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "bud1ns17h2my9zmdbl",
+   "ver": 2,
+   "name": "Bangladesh",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "d02ymy1opvmy9zmdbl",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#006A4E",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "id": "z59bo5q9cmy9zmdbl",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "arc",
+     "color": "#F42A41",
+     "opacity": 100,
+     "params": {
+      "radius": 30,
+      "thickness": 30,
+      "start": 0,
+      "sweep": 360,
+      "offsetX": -5,
+      "offsetY": 0
+     }
+    }
+   ],
+   "emblems": [],
+   "flagShape": "rect32",
+   "stackOrder": [
+    "d02ymy1opvmy9zmdbl",
+    "z59bo5q9cmy9zmdbl"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

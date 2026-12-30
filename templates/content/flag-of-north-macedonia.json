@@ -1,0 +1,268 @@
+{
+ "slug": "flag-of-north-macedonia",
+ "title": "How to make the flag of North Macedonia",
+ "category": "Europe flags",
+ "description": "Build the flag of North Macedonia in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "Eight broadening rays around a central sun."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Click the flag shape button and choose Wide 2:1.",
+  "Open the Horizontal Stripes layer and set its colour to #D20000.",
+  "Click Overlay, choose Polygon, set the colour to #FFE600 and set the corner points (X %, Y %) to (0, 0), (14, 0), (50, 50), (0, 20).",
+  "Click Overlay, choose Polygon, set the colour to #FFE600 and set the corner points (X %, Y %) to (100, 0), (86, 0), (50, 50), (100, 20).",
+  "Click Overlay, choose Polygon, set the colour to #FFE600 and set the corner points (X %, Y %) to (0, 100), (14, 100), (50, 50), (0, 80).",
+  "Click Overlay, choose Polygon, set the colour to #FFE600 and set the corner points (X %, Y %) to (100, 100), (86, 100), (50, 50), (100, 80).",
+  "Click Overlay, choose Polygon, set the colour to #FFE600 and set the corner points (X %, Y %) to (44, 0), (56, 0), (50, 50), giving point 4 the same values as point 3.",
+  "Click Overlay, choose Polygon, set the colour to #FFE600 and set the corner points (X %, Y %) to (44, 100), (56, 100), (50, 50), giving point 4 the same values as point 3.",
+  "Click Overlay, choose Polygon, set the colour to #FFE600 and set the corner points (X %, Y %) to (0, 39), (50, 50), (0, 61), giving point 4 the same values as point 3.",
+  "Click Overlay, choose Polygon, set the colour to #FFE600 and set the corner points (X %, Y %) to (100, 39), (50, 50), (100, 61), giving point 4 the same values as point 3.",
+  "Click Overlay, choose Ring / Arc, set the colour to #D20000 and set Radius % 17, Thickness % 17.",
+  "Click Overlay, choose Ring / Arc, set the colour to #FFE600 and set Radius % 14, Thickness % 14.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of North Macedonia",
+   "body": [
+    "Eight broadening rays around a central sun.",
+    "Each ray is a polygon that starts narrow in the middle and widens at the edge. The sun is two discs, the red one slightly larger to leave a gap.",
+    "The finished design uses 11 layers."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"240\" viewBox=\"0 0 480 240\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"240\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"240\" fill=\"#D20000\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"0,0 67.2,0 240,120 0,48\" fill=\"#FFE600\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"480,0 412.8,0 240,120 480,48\" fill=\"#FFE600\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"0,240 67.2,240 240,120 0,192\" fill=\"#FFE600\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"480,240 412.8,240 240,120 480,192\" fill=\"#FFE600\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"211.2,0 268.8,0 240,120 240,120\" fill=\"#FFE600\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"211.2,240 268.8,240 240,120 240,120\" fill=\"#FFE600\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"0,93.6 240,120 0,146.4 0,146.4\" fill=\"#FFE600\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"480,93.6 240,120 480,146.4 480,146.4\" fill=\"#FFE600\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"arc\"><path d=\"M 199.2,120 A 40.8,40.8 0 1,0 280.8,120 A 40.8,40.8 0 1,0 199.2,120 Z\" fill=\"#D20000\" fill-rule=\"evenodd\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"arc\"><path d=\"M 206.4,120 A 33.6,33.6 0 1,0 273.6,120 A 33.6,33.6 0 1,0 206.4,120 Z\" fill=\"#FFE600\" fill-rule=\"evenodd\" opacity=\"1\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "vdqz318wm2my9zmd7u",
+   "ver": 2,
+   "name": "North Macedonia",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "h7z5svunsjomy9zmd7u",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#D20000",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "id": "bk2fpqwp9ismy9zmd7u",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "polygon",
+     "color": "#FFE600",
+     "opacity": 100,
+     "params": {
+      "x1": 0,
+      "y1": 0,
+      "x2": 14,
+      "y2": 0,
+      "x3": 50,
+      "y3": 50,
+      "x4": 0,
+      "y4": 20
+     }
+    },
+    {
+     "id": "9nhkk7kx3ebmy9zmd7u",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "polygon",
+     "color": "#FFE600",
+     "opacity": 100,
+     "params": {
+      "x1": 100,
+      "y1": 0,
+      "x2": 86,
+      "y2": 0,
+      "x3": 50,
+      "y3": 50,
+      "x4": 100,
+      "y4": 20
+     }
+    },
+    {
+     "id": "98pugtpp1u7my9zmd7u",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "polygon",
+     "color": "#FFE600",
+     "opacity": 100,
+     "params": {
+      "x1": 0,
+      "y1": 100,
+      "x2": 14,
+      "y2": 100,
+      "x3": 50,
+      "y3": 50,
+      "x4": 0,
+      "y4": 80
+     }
+    },
+    {
+     "id": "vph9kl715homy9zmd7u",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "polygon",
+     "color": "#FFE600",
+     "opacity": 100,
+     "params": {
+      "x1": 100,
+      "y1": 100,
+      "x2": 86,
+      "y2": 100,
+      "x3": 50,
+      "y3": 50,
+      "x4": 100,
+      "y4": 80
+     }
+    },
+    {
+     "id": "8u4n70c8i5my9zmd7u",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "polygon",
+     "color": "#FFE600",
+     "opacity": 100,
+     "params": {
+      "x1": 44,
+      "y1": 0,
+      "x2": 56,
+      "y2": 0,
+      "x3": 50,
+      "y3": 50,
+      "x4": 50,
+      "y4": 50
+     }
+    },
+    {
+     "id": "5h790ni1rkumy9zmd7u",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "polygon",
+     "color": "#FFE600",
+     "opacity": 100,
+     "params": {
+      "x1": 44,
+      "y1": 100,
+      "x2": 56,
+      "y2": 100,
+      "x3": 50,
+      "y3": 50,
+      "x4": 50,
+      "y4": 50
+     }
+    },
+    {
+     "id": "kjxnfsj7t3rmy9zmd7u",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "polygon",
+     "color": "#FFE600",
+     "opacity": 100,
+     "params": {
+      "x1": 0,
+      "y1": 39,
+      "x2": 50,
+      "y2": 50,
+      "x3": 0,
+      "y3": 61,
+      "x4": 0,
+      "y4": 61
+     }
+    },
+    {
+     "id": "8hmxexqkmfmy9zmd7u",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "polygon",
+     "color": "#FFE600",
+     "opacity": 100,
+     "params": {
+      "x1": 100,
+      "y1": 39,
+      "x2": 50,
+      "y2": 50,
+      "x3": 100,
+      "y3": 61,
+      "x4": 100,
+      "y4": 61
+     }
+    },
+    {
+     "id": "x9bgehcfhomy9zmd7u",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "arc",
+     "color": "#D20000",
+     "opacity": 100,
+     "params": {
+      "radius": 17,
+      "thickness": 17,
+      "start": 0,
+      "sweep": 360,
+      "offsetX": 0,
+      "offsetY": 0
+     }
+    },
+    {
+     "id": "yxmphrdkebjmy9zmd7u",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "arc",
+     "color": "#FFE600",
+     "opacity": 100,
+     "params": {
+      "radius": 14,
+      "thickness": 14,
+      "start": 0,
+      "sweep": 360,
+      "offsetX": 0,
+      "offsetY": 0
+     }
+    }
+   ],
+   "emblems": [],
+   "flagShape": "rect21",
+   "stackOrder": [
+    "h7z5svunsjomy9zmd7u",
+    "bk2fpqwp9ismy9zmd7u",
+    "9nhkk7kx3ebmy9zmd7u",
+    "98pugtpp1u7my9zmd7u",
+    "vph9kl715homy9zmd7u",
+    "8u4n70c8i5my9zmd7u",
+    "5h790ni1rkumy9zmd7u",
+    "kjxnfsj7t3rmy9zmd7u",
+    "8hmxexqkmfmy9zmd7u",
+    "x9bgehcfhomy9zmd7u",
+    "yxmphrdkebjmy9zmd7u"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

@@ -1,0 +1,300 @@
+{
+ "slug": "flag-of-brazil",
+ "title": "How to make the flag of Brazil",
+ "category": "Americas flags",
+ "description": "Build the flag of Brazil in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "A diamond, a globe, a curved banner, a motto and stars."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Keep the default 3:2 flag shape.",
+  "Open the Horizontal Stripes layer and set its colour to #009C3B.",
+  "Click Overlay, choose Rhombus, set the colour to #FFDF00 and set Width % 83, Height % 76.",
+  "Click Overlay, choose Ring / Arc, set the colour to #002776 and set Radius % 25, Thickness % 25.",
+  "Click Overlay, choose Ring / Arc, set the colour to #FFFFFF and set Radius % 60.6, Thickness % 4.5, Start angle ° 352, Sweep ° 48, Position X -9.5, Position Y 50.",
+  "Type “ORDEM E PROGRESSO” in the text box and click Add Text. Choose colour #009C3B, Size 3.6 and a text curve of 2.2. Place it at X 49.5, Y 43.2, rotation 9°. You can also drag the words into position.",
+  "In the Shapes tab, click Star 5pt. Set its colour to #FFFFFF and Size 2.8. Place it at X 41, Y 58.",
+  "In the Shapes tab, click Star 5pt. Set its colour to #FFFFFF and Size 2.2. Duplicate it (⊕) so there are 3, placed at: X 46, Y 63; X 52, Y 66; X 56, Y 60.",
+  "In the Shapes tab, click Star 5pt. Set its colour to #FFFFFF and Size 1.8. Place it at X 59, Y 64.",
+  "In the Shapes tab, click Star 5pt. Set its colour to #FFFFFF and Size 2.4. Place it at X 55, Y 39.",
+  "In the Shapes tab, click Star 5pt. Set its colour to #FFFFFF and Size 1.6. Place it at X 47, Y 57.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of Brazil",
+   "body": [
+    "A diamond, a globe, a curved banner, a motto and stars.",
+    "Work outwards in: diamond, disc, then the white ring segment. The motto is curved text, dragged onto the band and tilted to match.",
+    "The finished design uses 4 layers and 8 symbols."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><defs><path id=\"tp_lknj50q9fijmy9zmd8s\" d=\"M -181.8181818181818,186.0517818181818 A 181.8181818181818,181.8181818181818 0 0 1 181.8181818181818,186.0517818181818\"/></defs><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"320\" fill=\"#009C3B\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"rhombus\"><polygon points=\"240,38.400000000000006 439.2,160 240,281.6 40.80000000000001,160\" fill=\"#FFDF00\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"arc\"><path d=\"M 160,160 A 80,80 0 1,0 320,160 A 80,80 0 1,0 160,160 Z\" fill=\"#002776\" fill-rule=\"evenodd\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"arc\"><path d=\"M 167.41,127.97 A 193.92,193.92 0 0,1 319.05,171.45 L 309.79,182.48 A 179.52,179.52 0 0,0 169.42,142.23 Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"lknj50q9fijmy9zmd8s\" transform=\"translate(237.6,138.24) rotate(9) scale(1,1)\"><text fill=\"#009C3B\" font-family=\"Bebas Neue\" font-size=\"12.096\" font-weight=\"700\"><textPath href=\"#tp_lknj50q9fijmy9zmd8s\" startOffset=\"50%\" text-anchor=\"middle\">ORDEM E PROGRESSO</textPath></text><rect x=\"-80.784\" y=\"-8.64\" width=\"161.568\" height=\"17.28\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"osmxzupioyomy9zmd8s\" transform=\"translate(196.79999999999998,185.6) rotate(0) scale(1,1)\"><svg x=\"-6.719999999999999\" y=\"-6.719999999999999\" width=\"13.439999999999998\" height=\"13.439999999999998\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFFFFF\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-6.719999999999999\" y=\"-6.719999999999999\" width=\"13.439999999999998\" height=\"13.439999999999998\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"jsmavdc6ldgmy9zmd8s\" transform=\"translate(220.8,201.6) rotate(0) scale(1,1)\"><svg x=\"-5.28\" y=\"-5.28\" width=\"10.56\" height=\"10.56\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFFFFF\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-5.28\" y=\"-5.28\" width=\"10.56\" height=\"10.56\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"r8dibq23vcmy9zmd8s\" transform=\"translate(249.60000000000002,211.20000000000002) rotate(0) scale(1,1)\"><svg x=\"-5.28\" y=\"-5.28\" width=\"10.56\" height=\"10.56\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFFFFF\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-5.28\" y=\"-5.28\" width=\"10.56\" height=\"10.56\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"mk7o5zgyn2emy9zmd8s\" transform=\"translate(268.8,192) rotate(0) scale(1,1)\"><svg x=\"-5.28\" y=\"-5.28\" width=\"10.56\" height=\"10.56\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFFFFF\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-5.28\" y=\"-5.28\" width=\"10.56\" height=\"10.56\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"7ao4hp2wtd5my9zmd8s\" transform=\"translate(283.2,204.8) rotate(0) scale(1,1)\"><svg x=\"-4.32\" y=\"-4.32\" width=\"8.64\" height=\"8.64\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFFFFF\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-4.32\" y=\"-4.32\" width=\"8.64\" height=\"8.64\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"f263q1jwhv6my9zmd8s\" transform=\"translate(264,124.80000000000001) rotate(0) scale(1,1)\"><svg x=\"-5.76\" y=\"-5.76\" width=\"11.52\" height=\"11.52\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFFFFF\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-5.76\" y=\"-5.76\" width=\"11.52\" height=\"11.52\" fill=\"transparent\" class=\"emblem-hitbox\"/></g><g class=\"render-emblem\" data-emblem-id=\"eyheohp1cqmy9zmd8s\" transform=\"translate(225.6,182.39999999999998) rotate(0) scale(1,1)\"><svg x=\"-3.84\" y=\"-3.84\" width=\"7.68\" height=\"7.68\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#FFFFFF\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-3.84\" y=\"-3.84\" width=\"7.68\" height=\"7.68\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "drmhgwxd2wmmy9zmd8s",
+   "ver": 2,
+   "name": "Brazil",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "zifbjjlwnvrmy9zmd8s",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#009C3B",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "id": "4gxbg4fkrqsmy9zmd8s",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "rhombus",
+     "color": "#FFDF00",
+     "opacity": 100,
+     "params": {
+      "width": 83,
+      "height": 76
+     }
+    },
+    {
+     "id": "q7n1o2gyggamy9zmd8s",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "arc",
+     "color": "#002776",
+     "opacity": 100,
+     "params": {
+      "radius": 25,
+      "thickness": 25,
+      "start": 0,
+      "sweep": 360,
+      "offsetX": 0,
+      "offsetY": 0
+     }
+    },
+    {
+     "id": "y208w32f4gmy9zmd8s",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "arc",
+     "color": "#FFFFFF",
+     "opacity": 100,
+     "params": {
+      "radius": 60.6,
+      "thickness": 4.5,
+      "start": 352,
+      "sweep": 48,
+      "offsetX": -9.5,
+      "offsetY": 50
+     }
+    }
+   ],
+   "emblems": [
+    {
+     "id": "lknj50q9fijmy9zmd8s",
+     "x": 49.5,
+     "y": 43.2,
+     "rotate": 9,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#009C3B",
+     "bg": "transparent",
+     "type": "text",
+     "text": "ORDEM E PROGRESSO",
+     "fontFamily": "Bebas Neue",
+     "label": "Motto",
+     "category": "Text",
+     "size": 3.6,
+     "textArc": 2.2,
+     "_svgContent": null
+    },
+    {
+     "id": "osmxzupioyomy9zmd8s",
+     "x": 41,
+     "y": 58,
+     "rotate": 0,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#FFFFFF",
+     "bg": "transparent",
+     "type": "shape",
+     "shapeKey": "star5",
+     "label": "Star 5pt",
+     "category": "Shape",
+     "size": 2.8,
+     "_svgContent": null
+    },
+    {
+     "id": "jsmavdc6ldgmy9zmd8s",
+     "x": 46,
+     "y": 63,
+     "rotate": 0,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#FFFFFF",
+     "bg": "transparent",
+     "type": "shape",
+     "shapeKey": "star5",
+     "label": "Star 5pt",
+     "category": "Shape",
+     "size": 2.2,
+     "_svgContent": null
+    },
+    {
+     "id": "r8dibq23vcmy9zmd8s",
+     "x": 52,
+     "y": 66,
+     "rotate": 0,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#FFFFFF",
+     "bg": "transparent",
+     "type": "shape",
+     "shapeKey": "star5",
+     "label": "Star 5pt",
+     "category": "Shape",
+     "size": 2.2,
+     "_svgContent": null
+    },
+    {
+     "id": "mk7o5zgyn2emy9zmd8s",
+     "x": 56,
+     "y": 60,
+     "rotate": 0,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#FFFFFF",
+     "bg": "transparent",
+     "type": "shape",
+     "shapeKey": "star5",
+     "label": "Star 5pt",
+     "category": "Shape",
+     "size": 2.2,
+     "_svgContent": null
+    },
+    {
+     "id": "7ao4hp2wtd5my9zmd8s",
+     "x": 59,
+     "y": 64,
+     "rotate": 0,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#FFFFFF",
+     "bg": "transparent",
+     "type": "shape",
+     "shapeKey": "star5",
+     "label": "Star 5pt",
+     "category": "Shape",
+     "size": 1.8,
+     "_svgContent": null
+    },
+    {
+     "id": "f263q1jwhv6my9zmd8s",
+     "x": 55,
+     "y": 39,
+     "rotate": 0,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#FFFFFF",
+     "bg": "transparent",
+     "type": "shape",
+     "shapeKey": "star5",
+     "label": "Star 5pt",
+     "category": "Shape",
+     "size": 2.4,
+     "_svgContent": null
+    },
+    {
+     "id": "eyheohp1cqmy9zmd8s",
+     "x": 47,
+     "y": 57,
+     "rotate": 0,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#FFFFFF",
+     "bg": "transparent",
+     "type": "shape",
+     "shapeKey": "star5",
+     "label": "Star 5pt",
+     "category": "Shape",
+     "size": 1.6,
+     "_svgContent": null
+    }
+   ],
+   "flagShape": "rect32",
+   "stackOrder": [
+    "zifbjjlwnvrmy9zmd8s",
+    "4gxbg4fkrqsmy9zmd8s",
+    "q7n1o2gyggamy9zmd8s",
+    "y208w32f4gmy9zmd8s",
+    "lknj50q9fijmy9zmd8s",
+    "osmxzupioyomy9zmd8s",
+    "jsmavdc6ldgmy9zmd8s",
+    "r8dibq23vcmy9zmd8s",
+    "mk7o5zgyn2emy9zmd8s",
+    "7ao4hp2wtd5my9zmd8s",
+    "f263q1jwhv6my9zmd8s",
+    "eyheohp1cqmy9zmd8s"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

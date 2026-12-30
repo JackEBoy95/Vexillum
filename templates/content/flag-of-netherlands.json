@@ -1,0 +1,70 @@
+{
+ "slug": "flag-of-netherlands",
+ "title": "How to make the flag of the Netherlands",
+ "category": "Europe flags",
+ "description": "Build the flag of the Netherlands in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "A horizontal tricolour in red, white and blue."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Keep the default 3:2 flag shape.",
+  "Open the Horizontal Stripes layer and use “+ Add band” until there are 3. From the top set #AE1C28, #FFFFFF, #21468B.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of the Netherlands",
+   "body": [
+    "A horizontal tricolour in red, white and blue.",
+    "The job is mostly choosing a deep red and a deep blue so the white band stands out.",
+    "The finished design uses 1 layer."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"106.66666666666666\" fill=\"#AE1C28\" opacity=\"1\"/><rect x=\"0\" y=\"106.66666666666666\" width=\"480\" height=\"106.66666666666666\" fill=\"#FFFFFF\" opacity=\"1\"/><rect x=\"0\" y=\"213.33333333333331\" width=\"480\" height=\"106.66666666666666\" fill=\"#21468B\" opacity=\"1\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "6jv5osjaze8my9zmd6o",
+   "ver": 2,
+   "name": "Netherlands",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "kktxwevbhsimy9zmd6o",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#AE1C28",
+       "weight": 1
+      },
+      {
+       "color": "#FFFFFF",
+       "weight": 1
+      },
+      {
+       "color": "#21468B",
+       "weight": 1
+      }
+     ]
+    }
+   ],
+   "emblems": [],
+   "flagShape": "rect32",
+   "stackOrder": [
+    "kktxwevbhsimy9zmd6o"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

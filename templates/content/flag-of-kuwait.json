@@ -1,0 +1,91 @@
+{
+ "slug": "flag-of-kuwait",
+ "title": "How to make the flag of Kuwait",
+ "category": "Asia flags",
+ "description": "Build the flag of Kuwait in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "Three bands with a black trapezium at the hoist."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Click the flag shape button and choose Wide 2:1.",
+  "Open the Horizontal Stripes layer and use “+ Add band” until there are 3. From the top set #007A3D, #FFFFFF, #CE1126.",
+  "Click Overlay, choose Polygon, set the colour to #000000 and set the corner points (X %, Y %) to (0, 0), (25, 33.3), (25, 66.7), (0, 100).",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of Kuwait",
+   "body": [
+    "Three bands with a black trapezium at the hoist.",
+    "One four-point polygon makes the trapezium.",
+    "The finished design uses 2 layers."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"240\" viewBox=\"0 0 480 240\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"240\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"80\" fill=\"#007A3D\" opacity=\"1\"/><rect x=\"0\" y=\"80\" width=\"480\" height=\"80\" fill=\"#FFFFFF\" opacity=\"1\"/><rect x=\"0\" y=\"160\" width=\"480\" height=\"80\" fill=\"#CE1126\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"0,0 120,79.99 120,160.01 0,240\" fill=\"#000000\" opacity=\"1\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "yg51j1xg02my9zmdcj",
+   "ver": 2,
+   "name": "Kuwait",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "fm5sut3mmamy9zmdcj",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#007A3D",
+       "weight": 1
+      },
+      {
+       "color": "#FFFFFF",
+       "weight": 1
+      },
+      {
+       "color": "#CE1126",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "id": "n4ot9sluf8kmy9zmdcj",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "polygon",
+     "color": "#000000",
+     "opacity": 100,
+     "params": {
+      "x1": 0,
+      "y1": 0,
+      "x2": 25,
+      "y2": 33.33,
+      "x3": 25,
+      "y3": 66.67,
+      "x4": 0,
+      "y4": 100
+     }
+    }
+   ],
+   "emblems": [],
+   "flagShape": "rect21",
+   "stackOrder": [
+    "fm5sut3mmamy9zmdcj",
+    "n4ot9sluf8kmy9zmdcj"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

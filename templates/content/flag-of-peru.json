@@ -1,0 +1,70 @@
+{
+ "slug": "flag-of-peru",
+ "title": "How to make the flag of Peru",
+ "category": "Americas flags",
+ "description": "Build the flag of Peru in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "Red, white and red columns."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Keep the default 3:2 flag shape.",
+  "Click V Stripes and make 3 bands. From the left set #D91023, #FFFFFF, #D91023.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of Peru",
+   "body": [
+    "Red, white and red columns.",
+    "One vertical stripe layer with matching outer colours.",
+    "The finished design uses 1 layer."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"vstripes\"><rect x=\"0\" y=\"0\" width=\"160\" height=\"320\" fill=\"#D91023\" opacity=\"1\"/><rect x=\"160\" y=\"0\" width=\"160\" height=\"320\" fill=\"#FFFFFF\" opacity=\"1\"/><rect x=\"320\" y=\"0\" width=\"160\" height=\"320\" fill=\"#D91023\" opacity=\"1\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "n9mg0khxqvmy9zmd9l",
+   "ver": 2,
+   "name": "Peru",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "cgoark6lv8bmy9zmd9l",
+     "visible": true,
+     "expanded": false,
+     "type": "vstripes",
+     "bands": [
+      {
+       "color": "#D91023",
+       "weight": 1
+      },
+      {
+       "color": "#FFFFFF",
+       "weight": 1
+      },
+      {
+       "color": "#D91023",
+       "weight": 1
+      }
+     ]
+    }
+   ],
+   "emblems": [],
+   "flagShape": "rect32",
+   "stackOrder": [
+    "cgoark6lv8bmy9zmd9l"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

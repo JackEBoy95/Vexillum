@@ -1,0 +1,77 @@
+{
+ "slug": "flag-of-finland",
+ "title": "How to make the flag of Finland",
+ "category": "Europe flags",
+ "description": "Build the flag of Finland in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "A broad blue cross on white."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Keep the default 3:2 flag shape.",
+  "Open the Horizontal Stripes layer and set its colour to #FFFFFF.",
+  "Click Overlay, choose Nordic Cross, set the colour to #002F6C and set Thickness % 27, Offset % 36.1.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of Finland",
+   "body": [
+    "A broad blue cross on white.",
+    "The cross is much heavier than Denmark’s, so raise the thickness well above the default.",
+    "The finished design uses 2 layers."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"320\" fill=\"#FFFFFF\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"nordic\">\n        <rect x=\"130.07999999999998\" y=\"0\" width=\"86.4\" height=\"320\" fill=\"#002F6C\" opacity=\"1\"/>\n        <rect x=\"0\" y=\"116.8\" width=\"480\" height=\"86.4\" fill=\"#002F6C\" opacity=\"1\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "ucapmxbuj6tmy9zmd75",
+   "ver": 2,
+   "name": "Finland",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "mysgxd32v7my9zmd75",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#FFFFFF",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "id": "faowf7lgh8my9zmd75",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "nordic",
+     "color": "#002F6C",
+     "opacity": 100,
+     "params": {
+      "thickness": 27,
+      "offset": 36.1
+     }
+    }
+   ],
+   "emblems": [],
+   "flagShape": "rect32",
+   "stackOrder": [
+    "mysgxd32v7my9zmd75",
+    "faowf7lgh8my9zmd75"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

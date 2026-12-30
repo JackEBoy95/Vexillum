@@ -24,6 +24,16 @@
   const star = (x, y, size, fg, extra) => sh('star5', x, y, size, fg, extra);
   const icon = (slug, label, x, y, size, fg) => ({ ...base(), slug, label, category: 'Icon', x, y, size, fg, _svgContent: getIconSvg(slug) });
 
+  // Symbols from the heraldic library are fetched, so load them up front for thumbnails
+  const LIB = ['celestial/sun-in-glory', 'cross/cossack', 'armoria/mullet-7', 'eagle/eagle-of-saladin'];
+  const art = {};
+  LIB.forEach(k => { const [c, s] = k.split('/'); fetchHeraldicSvg(c, s).then(svg => { if (svg) art[k] = svg; }); });
+  const lib = (key, label, x, y, size, color) => {
+    const [heraldCat, heraldSlug] = key.split('/');
+    return { ...base(), slug: `heraldic:${key}`, label, category: 'Heraldic', heraldic: true, heraldCat, heraldSlug,
+      x, y, size, tintColor: color, _svgContent: art[key] || null };
+  };
+
   const R = '#C8102E', B = '#012169', W = '#FFFFFF', K = '#000000', Y = '#FCD116', G = '#007A3D';
 
   const unionJack = () => [bg(B), ov('saltire', W, { thickness: 20 }),
@@ -63,7 +73,7 @@
     box('#0D5EAF', 37.04, 55.56, -31.48, -22.22), box(W, 37.04, 11.11, -31.48, -22.22), box(W, 7.41, 55.56, -31.48, -22.22)]);
   add('Europe', 'Czechia', 'rect32', () => [hs(W, '#D7141A'), tri('#11457E', 50)]);
   add('Europe', 'Georgia', 'rect32', () => [bg(W), ov('cross', '#DA291C', { thickness: 20 })],
-    () => [[21.7, 20], [78.3, 20], [21.7, 80], [78.3, 80]].map(p => sh('crossbold', p[0], p[1], 13, '#DA291C')));
+    () => [[21.7, 20], [78.3, 20], [21.7, 80], [78.3, 80]].map(p => lib('cross/cossack', 'cossack', p[0], p[1], 13, '#DA291C')));
   add('Europe', 'North Macedonia', 'rect21', () => [bg('#D20000'),
     poly('#FFE600', 0,0, 14,0, 50,50, 0,20), poly('#FFE600', 100,0, 86,0, 50,50, 100,20),
     poly('#FFE600', 0,100, 14,100, 50,50, 0,80), poly('#FFE600', 100,100, 86,100, 50,50, 100,80),
@@ -85,7 +95,7 @@
     poly(W, 0,0, 28,0, 100,100, 72,100), poly(K, 4.7,0, 23.3,0, 95.3,100, 76.7,100)]);
   add('Americas', 'Bahamas', 'rect21', () => [hs('#00778B', '#FFC72C', '#00778B'), tri(K, 43.3)]);
   add('Americas', 'Jamaica', 'rect21', () => [bg('#009B3A'), tri(K, 50, 0), tri(K, 50, 1), ov('saltire', '#FED100', { thickness: 16 })]);
-  add('Americas', 'Argentina', 'rect32', () => [hs('#74ACDF', W, '#74ACDF')], () => [icon('sun', 'Sun', 50, 50, 17, '#F6B40E')], true);
+  add('Americas', 'Argentina', 'rect32', () => [hs('#74ACDF', W, '#74ACDF')], () => [lib('celestial/sun-in-glory', 'sun in glory', 50, 50, 19, '#F6B40E')]);
   add('Americas', 'Colombia', 'rect32', () => [hs(['#FCD116', 2], ['#003893', 1], ['#CE1126', 1])]);
   add('Americas', 'Peru', 'rect32', () => [vs('#D91023', W, '#D91023')]);
   add('Americas', 'Chile', 'rect32', () => [hs(W, '#D52B1E'), ov('canton', '#0039A6', { width: 33.3, height: 50, quadrant: 0 })],
@@ -94,7 +104,6 @@
   add('Americas', 'Panama', 'rect32', () => [bg(W), box('#D21034', 50, 50, 25, -25), box('#005293', 50, 50, -25, 25)],
     () => [star(25, 25, 13, '#005293'), star(75, 75, 13, '#D21034')]);
   add('Americas', 'Guyana', 'rect32', () => [bg('#009E49'), tri(W, 100), tri('#FCD116', 95, 0, 92), tri(K, 50), tri('#CE1126', 45, 0, 90)]);
-  add('Americas', 'Mexico', 'rect32', () => [vs('#006847', W, '#CE1126')], () => [icon('eagle-emblem', 'Eagle', 50, 50, 20, '#8C6239')], true);
 
   // ---- Africa ----
   add('Africa', 'South Africa', 'rect32', () => [hs('#E03C31', '#001489'),
@@ -105,10 +114,7 @@
   add('Africa', 'Nigeria', 'rect21', () => [vs('#008751', W, '#008751')]);
   add('Africa', 'Botswana', 'rect32', () => [hs(['#6DA9D2', 9], [W, 1], [K, 4], [W, 1], ['#6DA9D2', 9])]);
   add('Africa', 'Benin', 'rect32', () => [hs('#FCD116', '#E8112D'), box('#008751', 40, 100, -30)]);
-  add('Africa', 'Kenya', 'rect32', () => [hs([K, 6], [W, 1], ['#BB0000', 4], [W, 1], ['#006600', 6])],
-    () => [sh('rect', 50, 50, 46, W, { rotate: 58, scaleY: 0.035 }), sh('rect', 50, 50, 46, W, { rotate: -58, scaleY: 0.035 }),
-      sh('oval', 50, 50, 34, '#BB0000', { rotate: 90, strokeColor: K, strokeWidth: 3 }), sh('oval', 50, 50, 18, W, { rotate: 90, scaleY: 0.3 })], true);
-  add('Africa', 'Egypt', 'rect32', () => [hs('#CE1126', W, K)], () => [icon('eagle-emblem', 'Eagle', 50, 50, 19, '#C09300')], true);
+  add('Africa', 'Egypt', 'rect32', () => [hs('#CE1126', W, K)], () => [lib('eagle/eagle-of-saladin', 'eagle of saladin', 50, 50, 15, '#C09300')]);
   add('Africa', 'Algeria', 'rect32', () => [vs('#006233', W), disc('#D21034', 25), disc(W, 20, 4.2)],
     () => [star(55.5, 50, 15, '#D21034', { rotate: -90 })]);
   add('Africa', 'Somalia', 'rect32', () => [bg('#4189DD')], () => [star(50, 50, 30, W)]);
@@ -130,15 +136,11 @@
     () => [star(54.7, 50, 16.7, W, { rotate: -90 })]);
   add('Asia', 'Pakistan', 'rect32', () => [vs([W, 1], ['#01411C', 3]), disc(W, 28, 12.5), disc('#01411C', 26, 17, -6)],
     () => [star(71, 34, 11, W, { rotate: 40 })]);
-  add('Asia', 'Jordan', 'rect21', () => [hs(K, W, '#007A3D'), tri('#CE1126', 50)], () => [sh('star8', 16, 50, 6, W)], true);
+  add('Asia', 'Jordan', 'rect21', () => [hs(K, W, '#007A3D'), tri('#CE1126', 50)], () => [lib('armoria/mullet-7', 'mullet 7', 16.5, 50, 7, W)]);
   add('Asia', 'Kuwait', 'rect21', () => [hs('#007A3D', W, '#CE1126'), poly(K, 0,0, 25,33.33, 25,66.67, 0,100)]);
   add('Asia', 'Nepal', 'nepal', () => [bg('#003893'),
     poly('#DC143C', 3.3,3.4, 79,44.8, 3.3,44.8), poly('#DC143C', 3.3,44.4, 26.6,44.4, 90,97.4, 3.3,97.4)],
     () => [sh('halfdisc', 27, 29, 24, W, { rotate: -90 }), sh('starburst4', 27, 27, 13, W), sh('sunrays16', 29, 74, 30, W)]);
-  add('Asia', 'Sri Lanka', 'rect21', () => [bg('#FFBE29'), box('#00534E', 12, 86, -41.5), box('#FF7F00', 12, 86, -29), box('#8D153A', 62, 86, 16)],
-    () => [icon('lion', 'Lion', 66, 50, 30, '#FFBE29')], true);
-  add('Asia', 'Bhutan', 'rect32', () => [bg('#FF4E12'), poly('#FFD520', 0,0, 100,0, 0,100)],
-    () => [icon('dragon-head', 'Dragon', 50, 50, 36, '#FFFFFF')], true);
 
   // ---- Oceania ----
   add('Oceania', 'Australia', 'rect21', () => [bg('#012169')], () => [inset(),
@@ -147,10 +149,8 @@
     ...[[75, 20, 7], [65.5, 45, 6], [84.5, 41, 5], [75, 80, 8]].map(p => star(p[0], p[1], p[2], '#C8102E', { strokeColor: W, strokeWidth: 8 }))]);
   add('Oceania', 'Palau', 'rect32', () => [bg('#0099FF'), disc('#FFFF00', 30, -5)]);
   add('Oceania', 'Marshall Islands', 'rect21', () => [bg('#003893'),
-    poly('#DD7500', 0,100, 100,10, 100,24), poly(W, 0,100, 100,24, 100,40)], () => [sh('starburst4', 18, 27, 17, W)], true);
-  add('Oceania', 'Kiribati', 'rect21', () => [bg('#CE1126'), box('#003F87', 100, 50, 0, 25),
-    ...[52, 68, 84].map(y => ov('wavyh', W, { position: y, thickness: 8, waves: 4 }))],
-    () => [sh('sunrays16', 50, 38, 24, '#FCD116'), icon('eagle-emblem', 'Bird', 50, 17, 14, '#FCD116')], true);
+    poly('#DD7500', 0,100, 100,10, 100,24), poly(W, 0,100, 100,24, 100,40)], // 24 points = three 8-point stars turned 15 degrees apart, with four long rays on top
+    () => [...[0, 15, 30].map(r => sh('star8', 19, 29, 17, W, { rotate: r })), sh('starburst4', 19, 29, 24, W)]);
 
   // ---- Add to the menu ----
   T.forEach(t => FLAG_TEMPLATES.push({

@@ -2794,3 +2794,5 @@ input.ec-num-input.ec-pos-input { width: 46px; }
 /* ---- Templates menu with many flags ---- */
 #templates-grid { max-height: 68vh; overflow-y: auto; align-content: start; }
 .template-group { grid-column: 1 / -1; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin-top: 6px; }
+/* rows keep their natural height and the list scrolls (they were being squashed on shorter screens) */
+#templates-grid { grid-auto-rows: max-content; min-height: 0; overscroll-behavior: contain; }

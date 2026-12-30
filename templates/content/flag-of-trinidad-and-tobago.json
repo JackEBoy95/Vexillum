@@ -1,0 +1,104 @@
+{
+ "slug": "flag-of-trinidad-and-tobago",
+ "title": "How to make the flag of Trinidad and Tobago",
+ "category": "Americas flags",
+ "description": "Build the flag of Trinidad and Tobago in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "A black diagonal band edged in white."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Keep the default 3:2 flag shape.",
+  "Open the Horizontal Stripes layer and set its colour to #CE1126.",
+  "Click Overlay, choose Polygon, set the colour to #FFFFFF and set the corner points (X %, Y %) to (0, 0), (28, 0), (100, 100), (72, 100).",
+  "Click Overlay, choose Polygon, set the colour to #000000 and set the corner points (X %, Y %) to (4.7, 0), (23.3, 0), (95.3, 100), (76.7, 100).",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of Trinidad and Tobago",
+   "body": [
+    "A black diagonal band edged in white.",
+    "Two slanted polygons do it: a wide white one first, then a narrower black one inside.",
+    "The finished design uses 3 layers."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"hstripes\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"320\" fill=\"#CE1126\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"0,0 134.4,0 480,320 345.6,320\" fill=\"#FFFFFF\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"polygon\"><polygon points=\"22.56,0 111.84,0 457.44,320 368.16,320\" fill=\"#000000\" opacity=\"1\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "u9faxxgy10smy9zmd95",
+   "ver": 2,
+   "name": "Trinidad and Tobago",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "9lffftlce0umy9zmd95",
+     "visible": true,
+     "expanded": false,
+     "type": "hstripes",
+     "bands": [
+      {
+       "color": "#CE1126",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "id": "kugg5t05vcfmy9zmd95",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "polygon",
+     "color": "#FFFFFF",
+     "opacity": 100,
+     "params": {
+      "x1": 0,
+      "y1": 0,
+      "x2": 28,
+      "y2": 0,
+      "x3": 100,
+      "y3": 100,
+      "x4": 72,
+      "y4": 100
+     }
+    },
+    {
+     "id": "nzezg001qapmy9zmd95",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "polygon",
+     "color": "#000000",
+     "opacity": 100,
+     "params": {
+      "x1": 4.7,
+      "y1": 0,
+      "x2": 23.3,
+      "y2": 0,
+      "x3": 95.3,
+      "y3": 100,
+      "x4": 76.7,
+      "y4": 100
+     }
+    }
+   ],
+   "emblems": [],
+   "flagShape": "rect32",
+   "stackOrder": [
+    "9lffftlce0umy9zmd95",
+    "kugg5t05vcfmy9zmd95",
+    "nzezg001qapmy9zmd95"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}

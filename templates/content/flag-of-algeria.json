@@ -1,0 +1,128 @@
+{
+ "slug": "flag-of-algeria",
+ "title": "How to make the flag of Algeria",
+ "category": "Africa flags",
+ "description": "Build the flag of Algeria in the Quick Flags editor, step by step, or open the finished template and make it your own.",
+ "intro": [
+  "A green and white split with a red crescent and star."
+ ],
+ "howTo": [
+  "Open Templates and load Blank Canvas, which gives you a single white stripe layer.",
+  "Keep the default 3:2 flag shape.",
+  "Click V Stripes and make 2 bands. From the left set #006233, #FFFFFF.",
+  "Click Overlay, choose Ring / Arc, set the colour to #D21034 and set Radius % 25, Thickness % 25.",
+  "Click Overlay, choose Ring / Arc, set the colour to #FFFFFF and set Radius % 20, Thickness % 20, Position X 4.2.",
+  "In the Shapes tab, click Star 5pt. Set its colour to #D21034 and Size 15. Place it at X 55.5, Y 50, rotation -90°.",
+  "Check it with Preview, then export as SVG or PNG."
+ ],
+ "updated": "2026-12-30",
+ "posts": [
+  {
+   "date": "2026-12-30",
+   "title": "Building the flag of Algeria",
+   "body": [
+    "A green and white split with a red crescent and star.",
+    "The crescent is two discs: a red one, then a smaller white one shifted towards the fly. On the green half the cut-out shows white, matching the official design only approximately.",
+    "The finished design uses 3 layers and 1 symbol."
+   ]
+  }
+ ],
+ "previewSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"320\" viewBox=\"0 0 480 320\"><defs><clipPath id=\"flag-clip\"><rect width=\"480\" height=\"320\"/></clipPath></defs><g clip-path=\"url(#flag-clip)\"><g data-layer-type=\"vstripes\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"320\" fill=\"#006233\" opacity=\"1\"/><rect x=\"240\" y=\"0\" width=\"240\" height=\"320\" fill=\"#FFFFFF\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"arc\"><path d=\"M 160,160 A 80,80 0 1,0 320,160 A 80,80 0 1,0 160,160 Z\" fill=\"#D21034\" fill-rule=\"evenodd\" opacity=\"1\"/></g><g data-layer-type=\"overlay\" data-shape=\"arc\"><path d=\"M 196.16,160 A 64,64 0 1,0 324.16,160 A 64,64 0 1,0 196.16,160 Z\" fill=\"#FFFFFF\" fill-rule=\"evenodd\" opacity=\"1\"/></g><g class=\"render-emblem\" data-emblem-id=\"4fiunmicgl9my9zmdb4\" transform=\"translate(266.40000000000003,160) rotate(-90) scale(1,1)\"><svg x=\"-36\" y=\"-36\" width=\"72\" height=\"72\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" overflow=\"visible\" fill=\"#D21034\"><polygon points=\"50,5 62,34 95,36 70,57 77,88 50,71 23,88 30,57 5,36 38,34\"/></svg><rect x=\"-36\" y=\"-36\" width=\"72\" height=\"72\" fill=\"transparent\" class=\"emblem-hitbox\"/></g></g></svg>",
+ "template": {
+  "format": "quickflags-template",
+  "formatVersion": 1,
+  "app": "quickflags.app",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
+  "design": {
+   "id": "18s1hpht0n9my9zmdb4",
+   "ver": 2,
+   "name": "Algeria",
+   "canvasRatio": "3:2",
+   "layers": [
+    {
+     "id": "afilvfn54utmy9zmdb4",
+     "visible": true,
+     "expanded": false,
+     "type": "vstripes",
+     "bands": [
+      {
+       "color": "#006233",
+       "weight": 1
+      },
+      {
+       "color": "#FFFFFF",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "id": "s7x2c6pmhpmy9zmdb4",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "arc",
+     "color": "#D21034",
+     "opacity": 100,
+     "params": {
+      "radius": 25,
+      "thickness": 25,
+      "start": 0,
+      "sweep": 360,
+      "offsetX": 0,
+      "offsetY": 0
+     }
+    },
+    {
+     "id": "4fkcjj423qlmy9zmdb4",
+     "visible": true,
+     "expanded": false,
+     "type": "overlay",
+     "shape": "arc",
+     "color": "#FFFFFF",
+     "opacity": 100,
+     "params": {
+      "radius": 20,
+      "thickness": 20,
+      "start": 0,
+      "sweep": 360,
+      "offsetX": 4.2,
+      "offsetY": 0
+     }
+    }
+   ],
+   "emblems": [
+    {
+     "id": "4fiunmicgl9my9zmdb4",
+     "x": 55.5,
+     "y": 50,
+     "rotate": -90,
+     "flipX": false,
+     "flipY": false,
+     "scaleX": 1,
+     "scaleY": 1,
+     "opacity": 100,
+     "strokeColor": "#000000",
+     "strokeWidth": 0,
+     "fg": "#D21034",
+     "bg": "transparent",
+     "type": "shape",
+     "shapeKey": "star5",
+     "label": "Star 5pt",
+     "category": "Shape",
+     "size": 15,
+     "_svgContent": null
+    }
+   ],
+   "flagShape": "rect32",
+   "stackOrder": [
+    "afilvfn54utmy9zmdb4",
+    "s7x2c6pmhpmy9zmdb4",
+    "4fkcjj423qlmy9zmdb4",
+    "4fiunmicgl9my9zmdb4"
+   ]
+  },
+  "assets": {
+   "customIcons": []
+  }
+ }
+}
