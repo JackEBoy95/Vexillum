@@ -2765,7 +2765,7 @@ input.ec-num-input.ec-pos-input { width: 46px; }
 .template-file-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* ---- Header fits smaller desktops: icon-only buttons (names show on hover via title) ---- */
-@media (min-width: 769px) and (max-width: 1699px) {
+@media (min-width: 769px) and (max-width: 1799px) {
   #header .header-btn:not(.mobile-menu-btn):not(.primary) { font-size: 0; gap: 0; padding-left: 9px; padding-right: 9px; }
   #header #logo { white-space: nowrap; flex-shrink: 0; }
   #header #design-name { min-width: 0; flex: 0 1 160px; }
@@ -2778,3 +2778,5 @@ input.ec-num-input.ec-pos-input { width: 46px; }
 @media (min-width: 769px) and (max-width: 899px) {
   #header .header-nav-link:not(#bmc-header) { display: none; } /* still reachable below the editor / by widening */
 }
+#bmc-header { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 1099px) { #bmc-header .bmc-text { display: none; } } /* cup only when space is tight */
